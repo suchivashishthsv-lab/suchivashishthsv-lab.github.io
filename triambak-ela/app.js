@@ -150,21 +150,17 @@ function vocabHTML(){
  WORDS.map((w,i)=>questionHTML({q:w.q,o:w.o,a:w.a,why:w.word+": "+w.meaning},"vocab-"+i,i,12,"VOCAB QUESTION")).join("")+
  '</section>';
 }
-function writingHTML(wantedIds){
- const list=WRITING.filter(w=>wantedIds.includes(w.id));
- return list.map(w=>{
- const i=WRITING.findIndex(item=>item.id===w.id);
- const value=state.writing[w.id]||"";
- const wc=value.trim()?value.trim().split(/\s+/).length:0;
- return '<article class="writingcard" id="writing-'+w.id+'"><div class="qtop"><span>✍️ WRITTEN QUESTION '+(i+1)+' · MISSION 1</span><span>'+(state.writingDone[w.id]?"✅ SAVED":"⭐ 1 STAR")+'</span></div>'+
- '<h3>'+escaped(w.title)+'</h3><p class="prompt">'+escaped(w.prompt)+'</p>'+
- '<button class="hint-button" data-hint="'+w.id+'">💡 Sentence starters</button>'+
- (hintOpen[w.id]?'<div class="hint">'+escaped(w.starter)+'</div>':"")+
- '<label for="response-'+w.id+'">My written answer</label>'+
- '<textarea maxlength="8000" id="response-'+w.id+'" data-writing="'+w.id+'" placeholder="Explain your thinking in complete sentences...">'+escaped(value)+'</textarea>'+
- '<div class="writingfoot"><small id="count-'+w.id+'">'+wc+' words · Aim for '+w.min+'+</small><button data-submit="'+w.id+'">'+(state.writingDone[w.id]?"✓ Saved":"Check & submit")+'</button></div>'+
- (state.writingDone[w.id]?'<div class="feedback success"><b>⭐ Writing saved!</b><p>Completion recorded. Your teacher can review the ideas and evidence.</p></div>':"")+
- '</article>';
+function writingHTML(ids){
+ return WRITING.filter(w=>ids.includes(w.id)).map(w=>{
+  const i=WRITING.indexOf(w),value=state.writing[w.id]||"",wc=value.trim()?value.trim().split(/\s+/).length:0;
+  const feedback=state.writingChecks&&state.writingChecks[w.id];
+  return '<article class="writingcard" id="writing-'+w.id+'"><div class="qtop"><span>✍️ WRITTEN QUESTION '+(i+1)+' · MISSION 1</span><span>'+(state.writingDone[w.id]?"✅ CHECKED":"⭐ 1 STAR")+'</span></div>'+
+  '<h3>'+escaped(w.title)+'</h3><p class="prompt">'+escaped(w.prompt)+'</p><button class="hint-button" data-hint="'+w.id+'">💡 Sentence starters</button>'+
+  (hintOpen[w.id]?'<div class="hint">'+escaped(w.starter)+'</div>':"")+
+  '<label for="response-'+w.id+'">My written answer</label><textarea maxlength="8000" spellcheck="true" id="response-'+w.id+'" data-writing="'+w.id+'" placeholder="Explain your thinking in complete sentences...">'+escaped(value)+'</textarea>'+
+  '<div class="writingfoot"><small id="count-'+w.id+'">'+wc+' words · Aim for '+w.min+'+</small><button data-submit="'+w.id+'">🔍 Check My Answer</button></div>'+
+  (feedback?writingFeedbackHTML(feedback):state.writingDone[w.id]?'<div class="feedback success"><b>Earlier writing saved.</b> Use Check My Answer for the new detailed feedback.</div>':"")+
+  '</article>';
  }).join("");
 }
 function missionHTML(){
@@ -182,6 +178,69 @@ function missionHTML(){
  vocabHTML()+
  '<div class="mission-finish"><h2>🏆 Mission 1 completed?</h2><p>Check that every passage question, writing response, and vocabulary question has been answered. Your progress saves automatically.</p><button class="primary" data-screen="report">See My Report Card →</button></div>';
 }
+
+function writingEvidenceCheck(id,raw){
+ const norm=v=>String(v||"").toLowerCase().normalize("NFKD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9\s]/g," ").replace(/\s+/g," ").trim();
+ const text=norm(raw),tokens=text.split(" ").filter(Boolean);
+ const near=(a,b)=>{if(Math.abs(a.length-b.length)>1)return false;let i=0,j=0,k=0;while(i<a.length&&j<b.length){if(a[i]===b[j]){i++;j++;continue}if(++k>1)return false;if(a.length>b.length)i++;else if(a.length<b.length)j++;else{i++;j++;}}return k+(a.length-i)+(b.length-j)<=1};
+ const match=(lex,terms)=>terms.some(t=>t.includes(" ")?(" "+lex.text+" ").includes(" "+t+" "):lex.tokens.some(w=>w===t||(t.length>=4&&w.startsWith(t))||(t.length>=6&&near(w,t))));
+ const lex={text,tokens},has=(...t)=>match(lex,t);
+ const sentences=String(raw).split(/[.!?]+/).filter(p=>p.trim().split(/\s+/).length>=4).length,words=tokens.length;
+ const rule=(label,ok,tip)=>({label,ok:!!ok,tip});let checks=[];
+ if(id==="w1"){
+  const examples=[
+   has("donat","give","gave","share","provid","deliver")&&has("food","vegetable","produce","famil","pantry","people","needy"),
+   has("compost","scrap","leaves","soil","enrich","decompos","fertiliz"),
+   has("teamwork","team","responsib","learn","cooperat","work together"),
+   has("water","weed","tomato","carrot","spinach","planting"),
+   has("reduc","waste","environment")&&has("garden","compost","scrap")
+  ].filter(Boolean).length;
+  checks=[
+   rule("Explains the garden’s main idea",has("garden","gardening","cultivat","vegetable","planting","grow")&&has("help","benefit","learn","teach","support","famil","community","people","food"),"Explain how the school garden helps others and teaches students."),
+   rule("Includes one text-based detail",examples>=1,"Include an example such as donating vegetables or making compost."),
+   rule("Includes a different second detail",examples>=2,"Add a second, different detail from Passage A."),
+   rule("Explains the idea in complete sentences",words>=20&&sentences>=2,"Explain how the examples prove the main idea in at least two sentences.")
+  ];
+ }else if(id==="w2"){
+  checks=[
+   rule("Octopus main idea identified",has("octopus","octopi")&&has("surviv","escape","defend","protect","adapt","smart","clever","predator"),"Explain how the octopus uses special skills to survive."),
+   rule("Octopus detail supplied",has("ink","camouflag","blend","hide","color","squeez","puzzle","container","arms"),"Include a detail about ink, camouflage, hiding, or problem-solving."),
+   rule("Mobile library main idea identified",has("librar","bus","mobile")&&has("book","read","access","reach","borrow","resource","famil","children"),"Explain how the mobile library makes books easier to access."),
+   rule("Library supporting detail supplied",has("park","neighborhood","visit","travel","bus","borrow","tablet","game","read aloud","free","librarian"),"Include a specific library-bus activity or service."),
+   rule("Clear two-text explanation",words>=25&&sentences>=2,"Explain both main ideas in two or more connected sentences.")
+  ];
+ }else if(id==="w3"){
+  const first={text:norm(String(raw).split(/[.!?]/)[0]),tokens:norm(String(raw).split(/[.!?]/)[0]).split(" ")};
+  const topics=match(first,["recycl","eco club","club","environment","waste"])&&match(first,["help","protect","clean","reduc","improv","save","recycl"]);
+  const examples=[
+   has("sort","separat","bin","paper","plastic","cardboard"),
+   has("reus","refill","bottle","bag","lunchbox"),
+   has("collect","pick up","trash","litter","clean","waste"),
+   has("poster","teach","educat","announc","inform","remind"),
+   has("reduc","save","protect","landfill","planet","environment"),
+   has("compost","organic","scrap")
+  ].filter(Boolean).length;
+  checks=[
+   rule("Starts with a main idea about the recycling club",topics,"Begin with a topic sentence explaining how the club helps the environment."),
+   rule("Provides three different supporting details",examples>=3,"Give three different actions: sorting recycling, using reusable containers, teaching classmates, or cleaning litter."),
+   rule("Uses connected, complete sentences",words>=35&&sentences>=4,"Write at least four connected sentences, preferably the requested five or six.")
+  ];
+ }
+ return {accepted:checks.every(c=>c.ok),checks};
+}
+function writingFeedbackHTML(f){
+ if(!f)return "";
+ return '<div class="writing-check '+(f.accepted?"is-ready":"needs-revision")+'"><h4>'+(f.accepted?"✅ Answer meets the practice checklist":"🔍 Answer saved. Review these suggestions")+'</h4><p>Feedback on the main idea and evidence. Not a teacher grade.</p><ul>'+
+ f.checks.map(c=>'<li class="'+(c.ok?"check-pass":"check-review")+'"><b>'+(c.ok?"✓ ":"○ ")+escaped(c.label)+'</b>'+(c.ok?"":'<span>'+escaped(c.tip)+'</span>')+'</li>').join("")+
+ '</ul><p class="spelling-note">📝 Spelling is reviewed separately. Minor spelling differences do not automatically reduce this meaning check. If your explanation is correct but worded differently, your teacher can approve it.</p></div>';
+}
+function grammarHTML(){
+ const s=score();let num=0;
+ return '<section id="mission-grammar" class="mission-unit grammar-corner"><div class="mission-unit-head"><span>✏️</span><div><small>CHAPTER 1 · MISSION 1 · GRADE 5 GRAMMAR</small><h2>Grammar Corner</h2><p>Three grammar topics, notes, short YouTube videos, and 12 interactive questions.</p></div><b>'+s.grammar+'/12 ⭐</b></div>'+
+ GRAMMAR.map((g,i)=>'<article class="grammar-topic"><div class="grammar-title"><span>'+g.icon+'</span><div><small>TOPIC '+(i+1)+' · '+g.standard+'</small><h3>'+escaped(g.title)+'</h3></div></div><div class="grammar-notes"><strong>💡 Rule</strong><p>'+escaped(g.note)+'</p><strong>✅ Example</strong><p>'+escaped(g.example)+'</p></div>'+
+ videoHTML(g.video)+'<div class="section-heading"><h3>✍️ Grammar Practice</h3><span>4 questions</span></div>'+g.questions.map((q,j)=>questionHTML(q,"grammar-"+(num++),j,4,"GRAMMAR QUESTION")).join("")+'</article>').join("")+'</section>';
+}
+
 function reportHTML(){
  const s=score();
  const next=s.reading<12?"Retry any reading questions you missed. All passages are inside Mission 1.":s.writing<3?"Finish your written responses within Mission 1.":s.vocab<12?"Review your 12 vocabulary words inside Mission 1.":"Fantastic work! Ask your teacher to review your explanations before beginning the next chapter.";
