@@ -50,16 +50,59 @@ const WRITING=[
 {id:"w2",title:"Compare the central ideas",prompt:"How is the main idea of “The Ocean’s Clever Escape Artist” different from the main idea of “The Library on Wheels”? Include one detail from EACH passage.",min:40,starter:"The octopus passage focuses on... For example... In contrast, the library passage is about..."},
 {id:"w3",title:"Become the author",prompt:"Write a 5–6 sentence informational paragraph about a school recycling club. Begin with a clear main-idea sentence and include at least THREE supporting details.",min:45,starter:"A recycling club helps... First... Another way... For example... Finally... This shows..."}
 ];
+
+const VIDEOS={
+main:{id:"hMh5dkDSPlw",title:"Main Idea and Supporting Details",duration:"1:58",prompt:"What is the big idea, and which facts help prove it?"},
+details:{id:"fUiSuV8hQRk",title:"Finding Key Details",duration:"1:41",prompt:"What evidence supports your answer?"},
+context:{id:"qyiCH2FOkxQ",title:"Context Clues: Word Detective",duration:"2:06",prompt:"Which nearby words helped you figure out a meaning?"},
+conjunction:{id:"euEIOMJGY0w",title:"Conjunctions: And, But, Or, So",duration:"2:18",prompt:"What does each joining word tell the reader?"},
+agreement:{id:"tySLFboxzyM",title:"Subject–Verb Agreement (Grade 5)",duration:"Quick grammar lesson",prompt:"Why does the verb change when the subject is singular?"},
+sentence:{id:"II5tKIXEm2c",title:"Sentence Fragments and Run-ons",duration:"~1 min",prompt:"What makes a sentence express a complete thought?"},
+paragraph:{id:"kw9GOUqSc5M",title:"Writing a Paragraph (Grades 3–5)",duration:"Short lesson",prompt:"How do a topic sentence and evidence work together?"}
+};
+const GRAMMAR=[
+{title:"Conjunctions & Transitions",icon:"🔗",video:"conjunction",standard:"L.5.1",note:"A conjunction joins ideas. Use and to add, but to contrast, so to show a result, and because to explain a reason.",example:"The garden was small, but it supplied food for families.",questions:[
+{q:"Choose the best word: The garden was dry, ___ students collected rainwater.",o:["but","so","or","although"],a:1,why:"So shows the result of a problem: the soil was dry, so students collected rainwater."},
+{q:"Which sentence uses a contrast transition correctly?",o:["Both clubs help nature, but they do it in different ways.","The students planted, so they were planting.","While the octopus has eight arms because.","However the school blue."],a:0,why:"But compares two different ways of helping the environment."},
+{q:"Complete: Students read the passage ___ they wanted to understand its main idea.",o:["although","or","because","yet"],a:2,why:"Because introduces a reason."},
+{q:"Which sentence correctly joins two complete ideas?",o:["The children sorted paper, and they reused bottles.","Because the recycling bins.","The club helped, the garden grew.","The flowers, but the bees."],a:0,why:"And joins two complete clauses, and a comma is placed before it."}
+]},
+{title:"Subject–Verb Agreement & Tense",icon:"⏳",video:"agreement",standard:"L.5.1",note:"Singular subjects usually take a verb ending in -s in the simple present; plural subjects usually use the base form. Keep verb tense consistent unless time changes.",example:"The student reads. The students read. Yesterday, the student read.",questions:[
+{q:"Choose the correct sentence.",o:["The students grows vegetables.","The students grow vegetables.","The student grow vegetables.","The student growing vegetables."],a:1,why:"Students is plural, so use grow."},
+{q:"Choose the correct verb: Every Friday, the librarian ___ the mobile bus.",o:["drive","drives","driving","drove tomorrow"],a:1,why:"Librarian is singular, so use drives for a regular habit."},
+{q:"Fix the unnecessary tense shift: Yesterday, Maya watered the plants and ___ the weeds.",o:["pulls","pull","pulled","will pull"],a:2,why:"Watered and pulled are both past tense."},
+{q:"Which sentence correctly changes time?",o:["Yesterday we planted seeds, and tomorrow we will water them.","Yesterday we plant seeds, tomorrow we water them.","Yesterday we planted and waters them.","We will planted seeds tomorrow."],a:0,why:"Past and future are different times, so the tense change is appropriate."}
+]},
+{title:"Complete Sentences & Punctuation",icon:"✍️",video:"sentence",standard:"L.5.2",note:"A complete sentence has a subject and a predicate and expresses a complete idea. Avoid fragments and run-ons. Use commas after introductory phrases and between items in a series.",example:"After the lesson, Triambak wrote a clear answer with two supporting details.",questions:[
+{q:"Which is a complete sentence?",o:["Because the bus visited our park.","The clever octopus escaped from a predator.","After the reading lesson.","With its eight long arms."],a:1,why:"It has a subject (octopus), a verb (escaped), and a complete thought."},
+{q:"Choose the best correction: 'The students sorted paper they collected bottles.'",o:["The students sorted paper, and they collected bottles.","The students, sorted paper they collected bottles.","The students sorted paper they, collected bottles.","The students sorted, paper collected bottles."],a:0,why:"The comma plus and correctly joins the two independent clauses."},
+{q:"Which sentence correctly uses an introductory comma?",o:["After the class students shared their answers.","After the class, students shared their answers.","After, the class students shared their answers.","After the class students, shared their answers."],a:1,why:"The comma separates the introductory phrase from the main clause."},
+{q:"Which list uses commas correctly?",o:["We packed pencils notebooks and markers.","We packed, pencils notebooks, and markers.","We packed pencils, notebooks, and markers.","We packed pencils, notebooks and, markers."],a:2,why:"Commas separate each item in a series."}
+]}
+];
+function videoHTML(ref){
+ const v=VIDEOS[ref];if(!v)return "";
+ return '<section class="video-mini" aria-label="Short YouTube video"><div class="video-graphic">🎬</div><div class="video-info"><small>SHORT YOUTUBE LESSON · '+escaped(v.duration)+'</small><strong>'+escaped(v.title)+'</strong><p>'+escaped(v.prompt)+'</p></div><div class="video-actions"><button class="video-play" type="button" data-video="'+v.id+'">▶ Play video</button><a href="https://www.youtube.com/watch?v='+v.id+'" target="_blank" rel="noopener noreferrer">Open YouTube ↗</a></div><div class="video-frame" id="player-'+v.id+'" hidden></div></section>';
+}
+
 const KEY="triambak-ela-main-idea-public-v1";
-let state={answers:{},attempts:{},writing:{},writingDone:{}};
+let state={answers:{},attempts:{},writing:{},writingDone:{},writingChecks:{}};
 let screen="home";let storageOk=true;let hintOpen={};let toastTimeout;
 const main=document.getElementById("main");
 const nav=document.getElementById("nav");
 const escaped=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-function importState(x){if(!x||typeof x!=="object")return null;const d={answers:{},attempts:{},writing:{},writingDone:{}};for(const [k,v] of Object.entries(x.answers||{})){if(/^(garden|octopus|library)-[0-3]$|^vocab-(?:[0-9]|1[01])$/.test(k)&&Number.isInteger(v)&&v>=0&&v<4)d.answers[k]=v}for(const [k,v]of Object.entries(x.attempts||{})){if(k in d.answers&&Number.isInteger(v)&&v>=0&&v<9999)d.attempts[k]=v}for(const [k,v] of Object.entries(x.writing||{})){if(/^w[1-3]$/.test(k)&&typeof v==="string")d.writing[k]=v.slice(0,8000)}for(const [k,v] of Object.entries(x.writingDone||{})){if(/^w[1-3]$/.test(k)&&typeof v==="boolean")d.writingDone[k]=v}return d}
+function importState(x){if(!x||typeof x!=="object")return null;const d={answers:{},attempts:{},writing:{},writingDone:{},writingChecks:{}};for(const [k,v] of Object.entries(x.answers||{})){if(/^(garden|octopus|library)-[0-3]$|^vocab-(?:[0-9]|1[01])$|^grammar-(?:[0-9]|1[01])$/.test(k)&&Number.isInteger(v)&&v>=0&&v<4)d.answers[k]=v}for(const [k,v]of Object.entries(x.attempts||{})){if(k in d.answers&&Number.isInteger(v)&&v>=0&&v<9999)d.attempts[k]=v}for(const [k,v] of Object.entries(x.writing||{})){if(/^w[1-3]$/.test(k)&&typeof v==="string")d.writing[k]=v.slice(0,8000)}for(const [k,v] of Object.entries(x.writingDone||{})){if(/^w[1-3]$/.test(k)&&typeof v==="boolean")d.writingDone[k]=v}for(const [k,v] of Object.entries(x.writingChecks||{})){if(/^w[1-3]$/.test(k)&&v&&typeof v==="object"&&Array.isArray(v.checks))d.writingChecks[k]={accepted:!!v.accepted,checks:v.checks.slice(0,6).map(x=>({ok:!!x.ok,label:String(x.label||"").slice(0,130),tip:String(x.tip||"").slice(0,200)}))}}return d}
 try{const x=window.localStorage.getItem(KEY);if(x){const parsed=JSON.parse(x);state=importState(parsed)||state}}catch(e){storageOk=false}
 function save(){try{window.localStorage.setItem(KEY,JSON.stringify(state));storageOk=true;const el=document.getElementById("save-status");if(el)el.textContent="✓ Saved on this device"}catch(e){storageOk=false;const el=document.getElementById("save-status");if(el)el.textContent="⚠ Save blocked: download a backup"}}
-function score(){let reading=0,vocab=0,writing=0;for(const p of PASSAGES)p.questions.forEach((q,i)=>{if(state.answers[p.id+"-"+i]===q.a)reading++});WORDS.forEach((w,i)=>{if(state.answers["vocab-"+i]===w.a)vocab++});WRITING.forEach(w=>{if(state.writingDone[w.id])writing++});return {reading,vocab,writing,points:reading+vocab+writing,percent:Math.round((reading+vocab+writing)/27*100)}}
+function score(){
+ let reading=0,vocab=0,writing=0,grammar=0;
+ for(const p of PASSAGES)p.questions.forEach((q,i)=>{if(state.answers[p.id+"-"+i]===q.a)reading++});
+ WORDS.forEach((w,i)=>{if(state.answers["vocab-"+i]===w.a)vocab++});
+ GRAMMAR.flatMap(g=>g.questions).forEach((q,i)=>{if(state.answers["grammar-"+i]===q.a)grammar++});
+ WRITING.forEach(w=>{if(state.writingDone[w.id])writing++});
+ const points=reading+vocab+grammar+writing;
+ return {reading,vocab,grammar,writing,points,percent:Math.round(points/39*100)};
+}
 function toast(message){const el=document.getElementById("toast");el.textContent=message;el.classList.add("show");clearTimeout(toastTimeout);toastTimeout=setTimeout(()=>el.classList.remove("show"),3300)}
 const btn=(page,icon,title,note,meta="")=>'<button type="button" data-screen="'+page+'"><span class="trail-icon">'+icon+'</span><div><small>'+meta+'</small><h3>'+title+'</h3><p>'+note+'</p></div><span class="chevron">›</span></button>';
 const pageTitle=(label,title,subtitle)=>'<div class="page-title"><span class="eyebrow">'+label+'</span><h1>'+title+'</h1><p>'+subtitle+'</p></div>';
@@ -72,14 +115,14 @@ function navHTML(s){
  ];
  return '<div class="student"><div class="avatar">🦊</div><div><strong>Hey, Triambak!</strong><small>Grade 5 · Reading Explorer</small></div></div><p class="side-label">MY LEARNING ADVENTURE</p>'+
  rows.map(r=>'<button class="navbtn '+(r[0]===screen?"active":"")+'" type="button" data-screen="'+r[0]+'" '+(r[0]===screen?'aria-current="page"':'')+'><span>'+r[1]+'</span>'+r[2]+(r[3]?'<b>'+r[3]+'</b>':"")+'</button>').join("")+
- '<div class="side-progress"><p><span>Chapter 1 Progress</span><strong>'+s.percent+'%</strong></p><div class="progress-track" role="progressbar" aria-label="Chapter progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="'+s.percent+'"><div style="width:'+s.percent+'%"></div></div><small>'+s.points+'/27 stars across Mission 1</small><div class="side-locked">🔒 Chapter 2: Coming later.<br><b>Only Main Idea is open today.</b></div></div>';
+ '<div class="side-progress"><p><span>Chapter 1 Progress</span><strong>'+s.percent+'%</strong></p><div class="progress-track" role="progressbar" aria-label="Chapter progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="'+s.percent+'"><div style="width:'+s.percent+'%"></div></div><small>'+s.points+'/39 stars across Mission 1</small><div class="side-locked">🔒 Chapter 2: Coming later.<br><b>Only Main Idea is open today.</b></div></div>';
 }
 function homeHTML(){
  const s=score();
  return '<section class="hero"><div class="hero-copy"><span class="eyebrow">GRADE 5 · CHAPTER 1 IS OPEN</span><h1>Main Idea <span>& Details</span></h1><p>Learn to find the big idea of a passage, then use text clues to prove your answer.</p><button class="primary" data-screen="learn">Open Chapter 1 →</button><div class="mini-note">📚 1 chapter · 1 mission · 3 passages · All questions together</div></div><div class="hero-scene"><span class="spark">✦</span><span class="book">📖</span><span class="glass">🔎</span></div></section>'+
  '<div class="section-heading"><h2>Chapter 1: Main Idea & Supporting Details</h2><span>'+s.percent+'% completed</span></div>'+
  '<div class="chapter-path"><button class="chapter-step" data-screen="learn"><span class="chapter-number">1</span><span><small>CHAPTER 1 · LEARN FIRST</small><b>What is a main idea?</b><em>Notes, examples, and a simple detective trick</em></span><span>›</span></button>'+
- '<button class="chapter-step featured" data-screen="mission"><span class="chapter-number">🕵️</span><span><small>MISSION 1 · ALL CONTENT INSIDE</small><b>The Main Idea Detective</b><em>3 passages · 12 reading MCQs · 3 written answers · 12 vocabulary questions</em></span><span>›</span></button></div>'+
+ '<button class="chapter-step featured" data-screen="mission"><span class="chapter-number">🕵️</span><span><small>MISSION 1 · ALL CONTENT INSIDE</small><b>The Main Idea Detective</b><em>3 passages · 12 reading MCQs · 3 written answers · vocabulary · grammar · 12 grammar questions</em></span><span>›</span></button></div>'+
  '<div class="mission-summary"><h3>Inside Mission 1</h3><div class="mission-items"><div>🌱 <strong>Passage A</strong><span>A Garden That Gives Back</span></div><div>🐙 <strong>Passage B</strong><span>The Ocean’s Clever Escape Artist</span></div><div>📚 <strong>Passage C</strong><span>The Library on Wheels</span></div></div><p>Each passage has its questions right below it. All writing tasks and the 12-word vocabulary challenge are inside the same mission.</p></div>'+
  '<div class="lock-note">🔒 Chapter 2 will appear later. For today, only <strong>Chapter 1: Main Idea</strong> is available.</div>'+
  '<section class="practice-intro"><h3>💾 Your answers stay saved</h3><p>Learning progress automatically saves in this browser. Keep using the same device to continue later, or use the backup tool under My Report Card.</p><button class="ghost" data-screen="report">My Report Card</button></section>';
@@ -143,7 +186,7 @@ function reportHTML(){
  const s=score();
  const next=s.reading<12?"Retry any reading questions you missed. All passages are inside Mission 1.":s.writing<3?"Finish your written responses within Mission 1.":s.vocab<12?"Review your 12 vocabulary words inside Mission 1.":"Fantastic work! Ask your teacher to review your explanations before beginning the next chapter.";
  return pageTitle("🏆 CHAPTER 1 · REPORT CARD","Look how far you have come!","All your questions are in Mission 1. Your saved results appear below.")+
- '<div class="report-hero"><span class="emoji">🏆</span><div><span class="eyebrow">CHAPTER 1 · MISSION 1</span><h2>Main Idea & Supporting Details</h2><p>'+s.points+'/27 stars earned</p></div><span class="percent">'+s.percent+'%</span></div>'+
+ '<div class="report-hero"><span class="emoji">🏆</span><div><span class="eyebrow">CHAPTER 1 · MISSION 1</span><h2>Main Idea & Supporting Details</h2><p>'+s.points+'/39 stars earned</p></div><span class="percent">'+s.percent+'%</span></div>'+
  PASSAGES.map(p=>'<button class="report-row" data-jump="passage-'+p.id+'"><span>'+p.icon+' '+p.title+'</span><b>'+p.questions.filter((q,i)=>state.answers[p.id+"-"+i]===q.a).length+'/4 ⭐</b></button>').join("")+
  '<button class="report-row" data-jump="mission-writing"><span>✍️ Written Responses</span><b>'+s.writing+'/3 ⭐</b></button>'+
  '<button class="report-row" data-jump="mission-vocab"><span>🗝️ Word Bank & Vocabulary Quiz</span><b>'+s.vocab+'/12 ⭐</b></button>'+
@@ -155,7 +198,7 @@ function backupHTML(){return '<section class="backup-box"><h3>💾 Save and rest
 function render(){
  const s=score();
  nav.innerHTML=navHTML(s);
- document.getElementById("header-stars").textContent="⭐ "+s.points+"/27 stars";
+ document.getElementById("header-stars").textContent="⭐ "+s.points+"/39 stars";
  document.getElementById("save-status").textContent=storageOk?"✓ Saved on this device":"⚠ Saving blocked";
  main.innerHTML=(screen==="home"?homeHTML():screen==="learn"?learnHTML():screen==="mission"?missionHTML():reportHTML())+
  '<footer class="footer"><span>📚 Triambak’s ELA Explorer · Chapter 1: Main Idea</span><span>💾 Same-browser saving · No sign-in required</span></footer>';
