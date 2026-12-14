@@ -50,3 +50,42 @@
 .mission-finish .primary{margin-top:7px}
 @media(max-width:850px){.mission-items{grid-template-columns:1fr}.mission-items>div{display:flex;align-items:center;gap:5px}.mission-items span{margin:0 0 0 auto;text-align:right}.mission-passage-title h2,.mission-unit-head h2{font-size:23px}}
 @media(max-width:600px){.mission-outline{padding:17px}.mission-passage-title,.mission-unit-head{align-items:flex-start;gap:11px}.passage-icon,.mission-unit-head>span:first-child{width:47px;height:47px;font-size:28px}.mission-passage-title h2,.mission-unit-head h2{font-size:20px}.mission-passage-title>b,.mission-unit-head>b{font-size:10px}.mission-jumps button{flex-grow:1}.chapter-step{padding:17px;gap:10px}.chapter-step b{font-size:17px}.chapter-number{width:43px;height:43px;font-size:21px}.mission-summary{padding:18px}.mission-items{gap:8px}.mission-items>div{font-size:16px;padding:10px}.mission-items span{font-size:10px}.mission-passage .reading-card{margin-top:10px}.mission-finish{padding:20px}}
+
+
+/* Bite-sized educational videos and formative ELA writing feedback */
+.video-mini{background:#edf7f7;border:1px solid #bddde2;border-radius:17px;padding:17px 19px;margin:19px 0 23px;display:grid;grid-template-columns:47px minmax(0,1fr) auto;align-items:center;column-gap:14px;row-gap:10px}
+.video-graphic{width:47px;height:47px;border-radius:12px;background:#d9ebeb;display:grid;place-items:center;font-size:23px}
+.video-info small{display:block;color:#227f89;font-size:10px;font-weight:900;letter-spacing:.7px}
+.video-info strong{display:block;font-size:16px;letter-spacing:-.3px;margin:3px 0}
+.video-info p{font-size:12px;color:#607d88;margin:4px 0;line-height:1.6}
+.video-actions{display:flex;flex-direction:column;gap:6px;align-items:center}
+.video-play{background:#147b8d;color:#fff;border:0;padding:10px 15px;border-radius:11px;font-size:12px;font-weight:900;white-space:nowrap}
+.video-play:hover{background:#0c6376}
+.video-actions a{color:#247c87;font-size:11px;font-weight:700;text-decoration:underline}
+.video-frame{grid-column:1/-1;border-radius:13px;overflow:hidden;aspect-ratio:16/9;background:#1c3640}
+.video-frame[hidden]{display:none}
+.video-frame iframe{display:block;width:100%;height:100%;border:0}
+.grammar-corner{padding:12px 0 0;margin-top:30px}
+.grammar-topic{padding:19px 24px 23px;border:1px solid #dbe7eb;background:#fff;border-radius:17px;margin:20px 0 23px}
+.grammar-title{display:flex;gap:13px;align-items:center;margin-bottom:12px}
+.grammar-title>span{font-size:29px;background:#ecf6f5;border-radius:12px;padding:10px}
+.grammar-title small{color:#267e89;font-size:10px;font-weight:900;letter-spacing:.8px}
+.grammar-title h3{font-size:21px;margin:5px 0}
+.grammar-notes{background:#f1f8f5;border-radius:12px;padding:18px 19px;line-height:1.7}
+.grammar-notes strong{color:#18737b;font-size:13px}
+.grammar-notes p{font-size:13px;color:#52747d;margin:5px 0 13px}
+.grammar-topic .section-heading{margin:26px 0 12px}
+.grammar-topic .section-heading h3{margin:0;font-size:19px}
+.grammar-topic .question{background:#fcfefe;box-shadow:none}
+.writing-check{border:1px solid #c6ded5;border-radius:13px;padding:17px 18px;margin-top:17px;font-size:13px}
+.writing-check.is-ready{background:#eaf8f0;border-color:#b4d9c6}
+.writing-check.needs-revision{background:#fffaf1;border-color:#efd8b2}
+.writing-check h4{margin:0 0 5px;font-size:16px;color:#276f6c}
+.writing-check.needs-revision h4{color:#946139}
+.writing-check>p{color:#637d85;margin:7px 0 13px}
+.writing-check ul{margin:0;padding-left:18px;display:grid;gap:12px}
+.writing-check li{padding:3px 0;color:#385b61}
+.writing-check li b{display:block;font-weight:800}
+.writing-check li span{display:block;margin-top:4px;color:#9a684a;line-height:1.7}
+.writing-check .spelling-note{font-size:12px;background:#fff;padding:11px;border-radius:10px;border:1px solid #e5eced;line-height:1.7;margin-top:17px}
+@media(max-width:750px){.video-mini{grid-template-columns:43px 1fr}.video-actions{grid-column:1/-1;flex-direction:row;align-items:center;justify-content:space-between}.video-graphic{height:43px;width:43px}.video-frame{grid-column:1/-1}.grammar-topic{padding:15px}.grammar-title h3{font-size:18px}.grammar-notes{padding:14px}}
