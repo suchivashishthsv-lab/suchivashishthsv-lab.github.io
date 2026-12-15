@@ -1,0 +1,163 @@
+
+/* Chapter 2 additions. Shared site.css preserves Aarav's established Suchistyle. */
+#chapter2-root{width:100%;min-height:100dvh}
+#chapter2-root .ela-app{width:100%}
+#chapter2-root .ela-app a{color:inherit}
+#chapter2-root .ela-app button:focus-visible,#chapter2-root .ela-app a:focus-visible,
+#chapter2-root .ela-app textarea:focus-visible,#chapter2-root .ela-app input:focus-visible{outline:3px solid #9b7fea;outline-offset:3px}
+#chapter2-root .side-return,#chapter2-root .sidebar nav a{display:flex;align-items:center;gap:12px;text-decoration:none;color:#75819b;padding:12px 15px;border-radius:15px;font-size:14px;font-weight:800}
+#chapter2-root .sidebar nav a:hover,#chapter2-root .side-return:hover{background:#f1eaff;color:#6654a0}
+#chapter2-root .sidebar nav a .em{font-size:21px}
+#chapter2-root .ch2-nav{background:#f2ecff!important;color:#6e53af!important;border-left:4px solid #9776d1;border-radius:13px}
+#chapter2-root .side-return{margin:14px 3px 0}
+#chapter2-root .mobile-nav a{display:grid;gap:0;place-items:center;text-decoration:none;color:#9298ac;font-weight:800}
+#chapter2-root .mobile-nav a span{font-size:22px}
+#chapter2-root .mobile-nav a small{font-size:10px}
+#chapter2-root .ch2-hero{position:relative;display:grid;grid-template-columns:1.2fr .8fr;overflow:hidden;min-height:290px;border-radius:29px;background:linear-gradient(116deg,#e8e3ff 0%,#e1edff 50%,#fff0e0 100%);box-shadow:0 16px 28px #afa7ce18;margin:19px 0 21px}
+#chapter2-root .ch2-hero-copy{padding:36px 34px;z-index:1}
+#chapter2-root .ch2-hero-copy h1{margin:10px 0 13px;color:#343969;font-size:clamp(29px,3.5vw,43px)}
+#chapter2-root .ch2-hero-copy h1 em{font-style:normal;color:#8660b4}
+#chapter2-root .ch2-hero-copy p{font-size:14px;max-width:480px;color:#757c9b;line-height:1.65}
+#chapter2-root .ch2-hero-art{position:relative;display:flex;align-items:center;justify-content:center;background:radial-gradient(ellipse at 45% 50%,#b9cafa88 1%,transparent 64%);font-size:122px}
+#chapter2-root .ch2-hero-art:before{content:'✦';position:absolute;top:14%;right:19%;font-size:48px;color:#f7ca61}
+#chapter2-root .ch2-hero-art:after{content:'✦';position:absolute;bottom:11%;left:14%;font-size:33px;color:white}
+#chapter2-root .ch2-hero-art span{filter:drop-shadow(0 12px 2px #8573ab33);transform:rotate(-8deg)}
+#chapter2-root .ch2-hero .primary{margin-top:9px;display:inline-block;text-decoration:none}
+#chapter2-root .ch2-status{font-size:11px;font-weight:900;color:#5d8b77;background:#e5f6eb;border-radius:40px;padding:7px 12px;display:inline-flex;margin-bottom:3px}
+#chapter2-root .ch2-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:16px 0 28px}
+#chapter2-root .ch2-stats>div{background:white;border:1px solid #e8e9f4;padding:19px 16px;border-radius:18px;display:grid;grid-template-columns:35px 1fr;gap:1px 7px}
+#chapter2-root .ch2-stats span{font-size:27px;grid-row:span 2}
+#chapter2-root .ch2-stats strong{font-size:23px;line-height:1.1}
+#chapter2-root .ch2-stats small{color:#8894ab;font-size:11px}
+#chapter2-root .ch2-levels{display:grid;gap:11px}
+#chapter2-root .ch2-level{width:100%;border:1px solid #e6e8f4;background:white;border-radius:19px;min-height:87px;display:flex;align-items:center;gap:16px;text-align:left;padding:14px 19px;transition:transform .15s,border-color .15s}
+#chapter2-root .ch2-level:hover{transform:translateY(-2px);border-color:#bdb0df}
+#chapter2-root .ch2-level>span:first-child{font-size:32px;width:58px;height:58px;display:grid;place-items:center;background:#f2ecff;border-radius:17px}
+#chapter2-root .ch2-level.l1>span:first-child{background:#e2f6e7}
+#chapter2-root .ch2-level.l2>span:first-child{background:#ffece0}
+#chapter2-root .ch2-level.l3>span:first-child{background:#ddf1ff}
+#chapter2-root .ch2-level.l4>span:first-child{background:#faeafd}
+#chapter2-root .ch2-level.l5>span:first-child{background:#fff2cc}
+#chapter2-root .ch2-level-detail{display:grid;gap:4px;flex:1}
+#chapter2-root .ch2-level-detail strong{font-weight:900;font-size:16px;color:#28375c}
+#chapter2-root .ch2-level-detail small{font-size:12px;color:#8e98ad}
+#chapter2-root .ch2-level-detail em{font-size:10px;color:#9ea4b3;font-style:normal}
+#chapter2-root .ch2-pill{font-size:11px;font-weight:900;padding:10px 12px;background:#efe9ff;color:#7959b6;border-radius:11px}
+#chapter2-root .ch2-pill.done{background:#e2f5e8;color:#347e61}
+#chapter2-root .ch2-bottom{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:25px}
+#chapter2-root .ch2-bottom button{display:block;border:0;background:transparent;color:#6f55ae;font-weight:900;padding:0;margin-top:15px}
+#chapter2-root .ch2-split{display:grid;grid-template-columns:1.15fr .85fr;gap:18px}
+#chapter2-root .ch2-pie{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;margin-top:19px}
+#chapter2-root .ch2-pie>div{background:#f4efff;padding:18px;border-radius:15px;text-align:center}
+#chapter2-root .ch2-pie strong{display:block;font-size:25px;color:#6650a5}
+#chapter2-root .ch2-pie b{display:block;font-size:13px;margin:8px 0 6px}
+#chapter2-root .ch2-pie span{display:block;color:#7d7e9d;font-size:12px}
+#chapter2-root .ch2-tip{padding:21px;background:#e8f7f0;border:1px solid #ccebd9;border-radius:20px}
+#chapter2-root .ch2-tip h3{font-size:17px;color:#347459}
+#chapter2-root .ch2-tip p{font-size:13px;color:#5b7868;line-height:1.7}
+#chapter2-root .ch2-comparison{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+#chapter2-root .ch2-example{background:#fff;border:1px solid #e5e8f5;padding:20px;border-radius:20px}
+#chapter2-root .ch2-example h3{font-size:17px}
+#chapter2-root .ch2-example p{font-size:14px;color:#5c6b87;line-height:1.75}
+#chapter2-root .ch2-example .subtle-caption{font-size:10px;font-weight:900;letter-spacing:1.3px;color:#9e8bb9}
+#chapter2-root .ch2-objective{background:#fff9e9;border:1px solid #f0e2bf;border-radius:21px;padding:24px}
+#chapter2-root .ch2-objective>strong{font-size:12px;letter-spacing:1px;color:#b18642}
+#chapter2-root .ch2-objective p{color:#6e748d;margin:8px 0 0}
+#chapter2-root .ch2-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:11px;margin-top:17px}
+#chapter2-root .ch2-steps>div{border-radius:15px;background:#f1effd;padding:16px;font-size:12px}
+#chapter2-root .ch2-steps strong{display:block;font-size:15px;color:#69569c;margin-bottom:5px}
+#chapter2-root .ch2-lesson-nav{display:flex;justify-content:center;gap:11px;margin:18px 0 23px;flex-wrap:wrap}
+#chapter2-root .ch2-lesson-nav button{width:43px;height:43px;border-radius:50%;border:2px solid #ddd5ef;background:#fff;color:#7467a6;font-weight:900}
+#chapter2-root .ch2-lesson-nav button.active{background:#775ec0;color:#fff;border-color:#775ec0}
+#chapter2-root .ch2-lesson-nav button.finished{background:#dff2e6;color:#2e7a5b;border-color:#b4dcc8}
+#chapter2-root .ch2-lesson-banner{background:linear-gradient(105deg,#e8e6ff,#e6f6fa);padding:27px;border-radius:21px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+#chapter2-root .ch2-lesson-banner h1{font-size:clamp(24px,3vw,37px);margin:8px 0}
+#chapter2-root .ch2-lesson-banner p{color:#818ba3;margin:0}
+#chapter2-root .ch2-lesson-banner>span{font-size:72px}
+#chapter2-root .ch2-note{background:#f6f1ff;border:1px solid #e6dcf8;padding:23px;border-radius:21px}
+#chapter2-root .ch2-note h3{margin:0 0 10px}
+#chapter2-root .ch2-note p{font-size:14px;color:#66728a}
+#chapter2-root .ch2-writing-space{width:100%;border:1.5px solid #cfe5f6;border-radius:0 0 13px 13px;background:#fff;color:#27365a;resize:vertical;min-height:153px;padding:14px;font:inherit;line-height:1.7}
+#chapter2-root .ch2-answer-label{display:block;background:#e5f3ff;color:#4a76a9;padding:11px 14px;border-radius:13px 13px 0 0;font-size:12px;font-weight:900;margin:20px 0 0}
+#chapter2-root .ch2-write-meta{font-size:11px;color:#9ea6b9;margin-top:9px}
+#chapter2-root .ch2-word-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:15px}
+#chapter2-root .ch2-word-card{background:#f4efff;padding:21px;border-radius:19px;border:1px solid #e6e3f1;display:flex;flex-direction:column;gap:8px;min-height:185px}
+#chapter2-root .ch2-word-card:nth-child(4n+2){background:#e7f7ee}
+#chapter2-root .ch2-word-card:nth-child(4n+3){background:#fff2e3}
+#chapter2-root .ch2-word-card:nth-child(4n+4){background:#e7f4ff}
+#chapter2-root .ch2-word-card h2{font-size:27px;margin:0}
+#chapter2-root .ch2-word-card p{font-size:13px;color:#626f88}
+#chapter2-root .ch2-word-card button{border:0;background:white;border-radius:11px;color:#6c5dab;padding:9px 13px;font-size:12px;font-weight:900;align-self:flex-start}
+#chapter2-root .ch2-word-card .ch2-mastered{background:#dcf2e2;color:#318059}
+#chapter2-root .ch2-activity{background:#fff;border:1px solid #e8e9f3;padding:19px;border-radius:19px}
+#chapter2-root .ch2-activity h3{font-size:17px}
+#chapter2-root .ch2-activity p{font-size:13px;color:#67738d}
+#chapter2-root .ch2-activity input{border:1px solid #d5d3e8;border-radius:10px;padding:10px;max-width:340px;width:100%;background:white;color:#26375b}
+#chapter2-root .ch2-activity button{border:0;background:#7864c0;color:white;padding:10px 13px;border-radius:10px;font-size:12px;font-weight:900;margin-left:5px}
+#chapter2-root .ch2-progress-head{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:28px;border-radius:20px;background:linear-gradient(110deg,#e6e6ff,#e6f6eb)}
+#chapter2-root .ch2-progress-head h2{margin:6px 0;font-size:28px}
+#chapter2-root .ch2-progress-head span{color:#7b6dae;font-size:12px;font-weight:900}
+#chapter2-root .ch2-checklist{display:grid;gap:13px;background:#fff;border-radius:21px;border:1px solid #e9e9f6;padding:23px}
+#chapter2-root .ch2-checklist>div{display:flex;align-items:center;gap:11px;border-bottom:1px solid #f0f0f7;padding-bottom:10px}
+#chapter2-root .ch2-checklist>div:last-child{border:0;padding-bottom:0}
+#chapter2-root .ch2-checklist strong{flex:1;font-size:13px}
+#chapter2-root .ch2-checklist span{font-size:12px;color:#7b83a2}
+#chapter2-root .ch2-quiz-nav{display:flex;justify-content:space-between;gap:14px;align-items:center;margin:16px 0}
+#chapter2-root .ch2-quiz-nav button{background:white;border:1px solid #ddd9ef;color:#6956a5;border-radius:10px;padding:10px 16px;font-weight:900}
+#chapter2-root .ch2-toast{position:fixed;bottom:24px;right:24px;z-index:50;background:#493b77;color:white;border-radius:12px;padding:14px 18px;font-weight:900;font-size:13px;box-shadow:0 9px 30px #2c22563a}
+#chapter2-root .ch2-ixl-stats{display:flex;gap:16px;margin-top:18px;flex-wrap:wrap}
+#chapter2-root .ch2-ixl-stats label{display:grid;gap:5px;font-size:12px;color:#666c9a;font-weight:900}
+#chapter2-root .ch2-ixl-stats input{background:white;border:1px solid #d4cef0;border-radius:9px;padding:9px 11px;max-width:140px;color:#253654}
+#chapter2-root .ch2-feedback{background:#eaf7ef;border-radius:13px;padding:14px 17px;margin-top:15px;color:#39735a;font-size:13px}
+#chapter2-root .ch2-feedback p{margin:5px 0 0}
+#chapter2-root .ch2-feedback.warn{background:#fff2df;color:#9e7140}
+#chapter2-root .ch2-plain{background:transparent;border:0;padding:8px 0;color:#7966ac;font-weight:900;font-size:12px}
+#chapter2-root .ch2-lesson-complete{background:#eae7ff;padding:22px;border-radius:20px;margin-top:24px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+#chapter2-root .ch2-lesson-complete h3{font-size:17px;margin-bottom:6px}
+#chapter2-root .ch2-lesson-complete p{font-size:13px;color:#7f829e;margin:0}
+#chapter2-root .ch2-lesson-complete button{white-space:nowrap}
+#chapter2-root .ch2-lesson-complete .primary{padding:12px 15px}
+#chapter2-root .ch2-passage-pair{display:grid;grid-template-columns:1fr 1fr;gap:17px}
+#chapter2-root .passage-card .passage-paragraphs{padding-bottom:16px}
+#chapter2-root .ch2-hw-heading{padding:25px;background:#f5e6d6;border-radius:20px;border:1px solid #ecddcb}
+#chapter2-root .ch2-hw-heading h1{font-size:28px;margin:8px 0}
+#chapter2-root .ch2-hw-heading p{font-size:13px;color:#8b7f80;margin:0}
+#chapter2-root .ch2-home-link{color:#7055ae;text-decoration:none;font-weight:900;font-size:13px}
+#chapter2-root .ch2-report-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+#chapter2-root .ch2-warning{color:#b05551;font-size:12px}
+#chapter2-root .ch2-report-list{display:grid;gap:11px}
+#chapter2-root .ch2-report-list>div{display:flex;align-items:center;justify-content:space-between;gap:12px;background:white;border:1px solid #e8e9f5;padding:14px 18px;border-radius:12px;font-size:13px}
+#chapter2-root .ch2-report-list strong{font-weight:900}
+#chapter2-root .ch2-report-list span{color:#777e96}
+@media(max-width:950px){
+#chapter2-root .ch2-hero{grid-template-columns:1fr .65fr}
+#chapter2-root .ch2-stats{grid-template-columns:repeat(2,1fr)}
+#chapter2-root .ch2-passage-pair{grid-template-columns:1fr}
+}
+@media(max-width:780px){
+#chapter2-root .sidebar{display:none}
+#chapter2-root .ch2-hero{min-height:0;grid-template-columns:1fr}
+#chapter2-root .ch2-hero-copy{padding:24px 21px 8px}
+#chapter2-root .ch2-hero-art{height:150px;font-size:98px}
+#chapter2-root .ch2-hero-art span{margin-top:-16px}
+#chapter2-root .ch2-split,#chapter2-root .ch2-comparison{grid-template-columns:1fr}
+#chapter2-root .ch2-level-detail strong{font-size:14px}
+#chapter2-root .ch2-level{padding:13px}
+#chapter2-root .ch2-level>span:first-child{width:46px;height:46px;font-size:25px}
+#chapter2-root .ch2-lesson-complete{flex-direction:column;align-items:stretch}
+#chapter2-root .ch2-word-grid{grid-template-columns:1fr}
+#chapter2-root .ch2-bottom{grid-template-columns:1fr}
+#chapter2-root .ch2-toast{bottom:95px;left:12px;right:12px}
+}
+@media(max-width:460px){
+#chapter2-root .ch2-hero-copy h1{font-size:32px}
+#chapter2-root .ch2-pie{grid-template-columns:1fr}
+#chapter2-root .ch2-stats{gap:8px}
+#chapter2-root .ch2-stats>div{padding:12px}
+#chapter2-root .ch2-lesson-banner>span{font-size:48px}
+#chapter2-root .ch2-level-detail small{font-size:11px}
+#chapter2-root .ch2-level-detail em{font-size:9px}
+#chapter2-root .ch2-pill{padding:6px;font-size:10px}
+#chapter2-root .ch2-progress-head{padding:18px}
+}
+@media(prefers-reduced-motion:reduce){#chapter2-root *{transition:none!important;animation:none!important}}
