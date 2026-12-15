@@ -18,6 +18,11 @@
 <main class="panel" id="loading"><div class="symbol">✦ 📚</div><h1>Opening Rohit's Math Adventure</h1><p>Guest practice • no sign-in needed • answers saved on this device</p></main>
 <script>
 (async function(){
+  // Temporary public guest access for December 16, 2026 (India time).
+  if (Date.now() >= Date.parse("2026-12-16T18:30:00Z")) {
+    document.getElementById("loading").innerHTML='<div class="symbol">🔒</div><h1>Today’s guest access has ended</h1><p>Ask your teacher to reopen a guest link. Your local progress is not deleted.</p>';
+    return;
+  }
   const source="https://d2ol7oe51mr4n9.cloudfront.net/user_3NGDJKNQli29qcekwbGDNd6KjJf/3ec186ec-548d-4900-a77b-6c34353431ae.txt";
   try {
     const response=await fetch(source,{cache:"no-store",mode:"cors"});
