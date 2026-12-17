@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive"><meta name="theme-color" content="#f6faff">
+<title>Chapter 2 · Teacher Progress | Vishu's Measurement Kingdom</title>
+<link rel="stylesheet" href="chapter2.css">
+<style>
+.reportwrap{max-width:1160px;margin:auto;padding:36px 19px 70px}.banner{display:flex;align-items:center;justify-content:space-between;gap:18px;margin-bottom:23px}.banner h1{font-size:clamp(32px,4vw,49px)}.subhead{background:#ecf9ff;border:1.5px solid #d4ebf6;color:#547e9a;display:inline-block;border-radius:12px;padding:9px 12px;font-size:11px;font-weight:900}
+.panel{background:white;border:1.5px solid #e1e9f2;border-radius:23px;padding:23px;margin-bottom:20px;box-shadow:0 10px 30px #7395ac10}
+.panel h2{font-size:22px}.panel p{font-size:13px;color:#768da1}.grid2{display:grid;grid-template-columns:1.35fr .8fr;gap:20px;align-items:start}
+.empty{background:#fff;border:2px dashed #d6e3ef;border-radius:27px;padding:32px 24px;text-align:center;max-width:800px;margin:35px auto}
+.empty .icon{font-size:59px}.empty h2{font-size:25px}.empty p{font-size:14px;max-width:600px;margin:0 auto 22px}
+.instructions{max-width:550px;margin:0 auto 24px;text-align:left;border-radius:16px;background:#f4faff;padding:15px 21px;line-height:1.8;font-size:13px;color:#657b92}
+.import{display:flex;gap:10px;max-width:730px;margin:auto}.import input{flex:1;min-width:0;border:2px solid #d6e3ef;border-radius:12px;padding:11px;font-size:13px}
+.report-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:20px}.report-stats>div{background:#fff;border:1.5px solid #dce7f1;border-radius:17px;padding:16px}.report-stats b{display:block;font-size:29px}.report-stats small{color:#718a9f;font-size:11px;font-weight:900}
+.row{display:flex;align-items:center;gap:12px;border-top:1px solid #edf1f5;padding:15px 0}.num{display:grid;place-items:center;width:34px;height:34px;border-radius:10px;background:#e8f6ff;color:#4e87ab;font-weight:900}.rowbody{flex:1;min-width:0}.rowbody b{font-size:13px}.rowbody p{font-size:11px;margin:4px 0 8px;line-height:1.4}.flag{font-size:11px;font-weight:900;border-radius:99px;padding:7px 10px;background:#f0f3f8;color:#768a9c;white-space:nowrap}.flag.done{background:#e6f7ec;color:#34825e}.flag.started{background:#fff0db;color:#b27f33}
+.next{padding:16px;background:#e9f8f0;border:1px solid #bde7cf;border-radius:17px}.next strong{display:block;color:#377a5b;font-size:14px;margin:7px 0}.next p{color:#557e6e;font-size:12px;line-height:1.6;margin:0}.needs li,.todos li{font-size:12px;color:#667d92;line-height:1.55;margin:8px 0}.data-tools{display:flex;flex-wrap:wrap;gap:9px;margin-top:15px}.data-tools button{border:1px solid #d5e4ef;background:#f6fbff;color:#577e9b;font-size:12px;font-weight:900;border-radius:12px;padding:10px 13px}
+.source{font-size:11px;font-weight:900;color:#a17f8b;margin:12px 0;padding:10px 13px;border:1px solid #e8e0e9;border-radius:12px;background:#fff}.source.ok{color:#318364;background:#f1fff8;border-color:#cce8d9}.blank{display:none}
+@media(max-width:800px){.grid2{grid-template-columns:1fr}.report-stats{grid-template-columns:repeat(2,1fr)}.banner{display:block}}@media(max-width:560px){.reportwrap{padding:25px 11px 55px}.panel{padding:15px}.import{display:block}.import input,.import button{width:100%;margin:5px 0}.empty{padding:20px 12px}.banner h1{font-size:31px}.row{gap:8px}.flag{font-size:9px}}@media print{.top,.data-tools,.import,.empty{display:none!important}.grid2{display:block}.panel{break-inside:avoid}}
+</style>
+</head>
+<body>
+<header class="top"><a href="./" class="brand"><span class="symbol">🐉</span><span><b>Vishu's Number Kingdom</b><small>TEACHER PROGRESS DASHBOARD</small></span></a><nav class="mainnav"><a href="teacher.html">🌈 Chapter 1 report</a><a href="chapter2.html">📏 Chapter 2 website</a></nav><div class="navright"><a class="btn blue small" href="chapter2.html">Open student chapter ↗</a></div></header>
+<main class="reportwrap">
+<section class="banner"><div><span class="eyebrow">📊 SUCHISTYLE · TEACHER VIEW</span><h1>Chapter 2: <em>Measurement Progress</em></h1><p class="sub">What Vishu has completed, what needs more practice and what to teach next.</p></div><span style="font-size:77px" aria-hidden="true">📏🏰</span></section>
+<div class="source" id="source">No Chapter 2 progress report received yet.</div>
+<div class="empty" id="empty"><div class="icon">📨</div><h2>Waiting for Vishu's progress report</h2><p>Vishu's answers are saved on her own device. Her parent can send a report link to you, so this dashboard can show her current work.</p>
+<ol class="instructions"><li>Open Vishu’s <strong>Chapter 2 Measurement</strong> website on her device.</li><li>Go to <strong>Progress → Copy teacher report</strong>.</li><li>Send the copied link privately. Opening it updates this dashboard.</li></ol>
+<div class="import"><input id="link" type="text" placeholder="Paste the progress-report link" aria-label="Progress-report link"><button class="btn primary" id="load">View report</button></div>
+<p class="sub" style="margin-top:19px">A shared report includes totals and IDs of questions needing review, not the typed answers. Report links are snapshots.</p></div>
+<div id="report" class="blank">
+<div id="stats" class="report-stats"></div>
+<div class="grid2"><div>
+<section class="panel"><h2>📏 All 8 measurement levels</h2><p>Classwork and quizzes are tracked separately.</p><div id="levels"></div></section>
+<section class="panel"><h2>🏠 Chapter 2 homework</h2><p>Four independent homework missions.</p><div id="homework"></div></section>
+</div><div>
+<section class="panel"><h2>🎯 What comes next?</h2><div class="next" id="next"></div><h3 style="font-size:15px;margin-top:20px">Remaining tasks</h3><ol class="todos" id="pending"></ol></section>
+<section class="panel"><h2>🧠 Needs more practice</h2><p>Questions attempted but not yet solved correctly.</p><ul class="needs" id="errors"></ul></section>
+<section class="panel"><h2>📤 Update my report</h2><p>Paste another link after Vishu finishes new work.</p><div class="import"><input id="link2" placeholder="Paste updated report link"><button class="btn primary" id="load2">Update</button></div><div class="data-tools"><button id="csv">⬇ Export CSV</button><button id="print">🖨 Print</button><button id="clear">Clear saved report</button></div></section>
+</div></div></div>
+</main>
+<script src="chapter2-data.js"></script>
+<script>
+(function(){
+"use strict";
+var d=window.MEASUREMENT_DATA,LV=d.levels,HW=d.homework,SNAPKEY="vishuMeasurementTeacherSnapshotV1",STUDENTKEY="vishuMeasurementKingdom20261217V1";
+var byId=Object.fromEntries(LV.flatMap(function(l){return l.practice.concat(l.quiz)}).concat(HW.flatMap(function(g){return g.qs})).map(function(q){return [q.id,q]}));
+var active=null;
+function e(id){return document.getElementById(id)}
+function esc(x){return String(x==null?"":x).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function done(a,b){return a===b}
+function counts(ids,ans){return [ids.filter(function(id){return ans[id]?.correct}).length,ids.filter(function(id){return !!ans[id]}).length]}
+function local(){
+ var s;try{s=JSON.parse(localStorage.getItem(STUDENTKEY)||"null")}catch{return null}
+ if(!s||!s.answers||!Object.keys(s.answers).length)return null;
+ var answers=s.answers;
+ return {v:2,at:new Date().toISOString(),last:Object.values(answers).map(function(x){return x?.at}).filter(Boolean).sort().slice(-1)[0]||null,
+ lv:LV.map(function(l){var sc=s.ixl?.[l.id];return counts(l.practice.map(function(x){return x.id}),answers).concat(counts(l.quiz.map(function(x){return x.id}),answers),[Number.isInteger(sc)?sc:-1])}),
+ hw:HW.map(function(g){return counts(g.qs.map(function(x){return x.id}),answers)}),
+ errs:Object.keys(answers).filter(function(id){return byId[id]&&answers[id]&&!answers[id].correct}).slice(0,24)};
+}
+function valid(x){
+ if(!x||x.v!==2||!Array.isArray(x.lv)||x.lv.length!==LV.length||!Array.isArray(x.hw)||x.hw.length!==HW.length)return false;
+ for(var i=0;i<LV.length;i++){var r=x.lv[i];if(!Array.isArray(r)||r.length!==5||r.some(function(v){return !Number.isInteger(v)||v < -1||v>100000})||r[0]>r[1]||r[1]>10||r[2]>r[3]||r[3]>5)return false}
+ for(var i=0;i<HW.length;i++){var r=x.hw[i];if(!Array.isArray(r)||r.length!==2||r.some(function(v){return !Number.isInteger(v)||v<0||v>100000})||r[0]>r[1]||r[1]>6)return false}
+ if(x.errs&&(!Array.isArray(x.errs)||x.errs.length>30))return false;
+ return true;
+}
+function decode(link){
+ var h=link.trim();if(h.indexOf("#")!==-1)h=h.slice(h.indexOf("#")+1);
+ h=h.replace(/^m=/,"");if(!/^[A-Za-z0-9_-]{10,8000}$/.test(h))throw Error("Invalid report");
+ var raw=atob(h.replace(/-/g,"+").replace(/_/g,"/")),bytes=Uint8Array.from(raw,function(c){return c.charCodeAt(0)});
+ var v=JSON.parse(new TextDecoder().decode(bytes));if(!valid(v))throw Error("Incorrect report format");return v;
+}
+function row(n,title,c,t,q,a,score,first){
+ var total=c+q,max=t+5,used=a+first,st=total===max?"done":used?"started":"todo",narrow=score>=0?" · IXL "+score:"";
+ return '<div class="row"><span class="num">'+n+'</span><span class="rowbody"><b>'+esc(title)+'</b><p>Classwork '+c+'/'+t+' · Quiz '+q+'/5'+esc(narrow)+'</p><div class="line"><div style="width:'+Math.round(100*total/max)+'%"></div></div></span><span class="flag '+st+'">'+(st==="done"?"Completed":st==="started"?"In progress":"To do")+'</span></div>';
+}
+function render(x,origin){
+ if(!valid(x))return;
+ active=x;e("empty").classList.add("blank");e("report").classList.remove("blank");
+ var cv=x.lv.reduce(function(s,r){return s+r[0]},0),qv=x.lv.reduce(function(s,r){return s+r[2]},0),hv=x.hw.reduce(function(s,r){return s+r[0]},0);
+ var finished=x.lv.filter(function(r){return r[0]===10&&r[2]===5}).length,has=x.lv.filter(function(r){return r[1]+r[3]>0}).length;
+ e("stats").innerHTML='<div><b>⭐ '+(cv+qv+hv)+'/144</b><small>ALL CORRECT</small></div><div><b>📏 '+finished+'/8</b><small>LEVELS MASTERED</small></div><div><b>🏆 '+cv+'/80</b><small>CLASSWORK</small></div><div><b>🏠 '+hv+'/24</b><small>HOMEWORK</small></div>';
+ e("levels").innerHTML=x.lv.map(function(r,i){return row(i+1,LV[i].title,r[0],10,r[2],r[1],r[4],r[3])}).join("");
+ e("homework").innerHTML=x.hw.map(function(r,i){var st=done(r[0],6)?"done":r[1]?"started":"todo";return '<div class="row"><span class="num">'+HW[i].icon+'</span><span class="rowbody"><b>'+esc(HW[i].title)+'</b><p>'+r[0]+'/6 correct · '+(r[1]-r[0])+' attempted answers need retry</p><div class="line"><div style="width:'+Math.round(r[0]/6*100)+'%"></div></div></span><span class="flag '+st+'">'+(st==="done"?"Completed":st==="started"?"In progress":"To do")+'</span></div>'}).join("");
+ var first=LV.findIndex(function(l,i){return x.lv[i][0]<10||x.lv[i][2]<5});
+ e("next").innerHTML=first<0?'<strong>All 8 levels complete! 🎉</strong><p>Review the final challenge and celebrate progress.</p>':
+ '<span class="eyebrow">NEXT LEARNING STEP</span><strong>Level '+(first+1)+': '+esc(LV[first].title)+'</strong><p>'+(x.lv[first][0]<10?(10-x.lv[first][0])+' classwork clues remaining.':(5-x.lv[first][2])+' quiz questions remaining.')+'</p>';
+ var pending=[];x.lv.forEach(function(r,i){if(r[0]<10&&r[1]>0)pending.push(LV[i].title+': '+(10-r[0])+' classwork clues');if(r[0]===10&&r[2]<5)pending.push(LV[i].title+': '+(5-r[2])+' quiz clues')});x.hw.forEach(function(r,i){if(r[0]<6)pending.push('Homework '+HW[i].title+': '+(6-r[0])+' questions')});
+ e("pending").innerHTML=pending.length?pending.slice(0,17).map(function(s){return '<li>'+esc(s)+'</li>'}).join(""):'<li>No pending tasks in this report.</li>';
+ var mistakes=(x.errs||[]).filter(function(id){return byId[id]}).map(function(id){return '<li>'+esc(byId[id].prompt)+'</li>'});
+ e("errors").innerHTML=mistakes.length?mistakes.slice(0,14).join(""):'<li>No unresolved incorrect attempts were shared. Unattempted tasks may remain.</li>';
+ var at=x.at?new Date(x.at).toLocaleString("en-IN",{day:"numeric",month:"short",year:"numeric",hour:"2-digit",minute:"2-digit"}):"unknown";
+ e("source").textContent=origin+" · Report generated "+at+". This is not an automatic live feed.";e("source").classList.add("ok");
+}
+function load(id){try{var x=decode(e(id).value);localStorage.setItem(SNAPKEY,JSON.stringify(x));history.replaceState(null,"",location.pathname);e(id).value="";render(x,"Shared report")}catch(error){alert("That link could not be read. Paste the entire progress link from Vishu's site.")}}
+function csv(){if(!active)return;var r=[["Type","Name","Correct","Attempted","Total"]];active.lv.forEach(function(a,i){r.push(["Classwork",LV[i].title,a[0],a[1],10],["Quiz",LV[i].title,a[2],a[3],5])});active.hw.forEach(function(a,i){r.push(["Homework",HW[i].title,a[0],a[1],6])});
+ var txt=r.map(function(x){return x.map(function(z){return '"'+String(z).replace(/"/g,'""')+'"'}).join(",")}).join("\n"),url=URL.createObjectURL(new Blob([txt],{type:"text/csv"})),a=document.createElement("a");a.href=url;a.download="vishu-measurement-report.csv";a.click();URL.revokeObjectURL(url)}
+e("load").onclick=function(){load("link")};e("load2").onclick=function(){load("link2")};
+e("link").onkeydown=function(ev){if(ev.key==="Enter")load("link")};e("link2").onkeydown=function(ev){if(ev.key==="Enter")load("link2")};
+e("csv").onclick=csv;e("print").onclick=function(){window.print()};
+e("clear").onclick=function(){if(confirm("Clear the saved measurement progress report?")){localStorage.removeItem(SNAPKEY);history.replaceState(null,"",location.pathname);active=null;e("report").classList.add("blank");e("empty").classList.remove("blank");e("source").textContent="No Chapter 2 progress report received yet.";e("source").classList.remove("ok")}};
+try{if(location.hash.indexOf("#m=")===0){var x=decode(location.hash);localStorage.setItem(SNAPKEY,JSON.stringify(x));render(x,"Shared report")}
+else{var own=local();if(own)render(own,"Progress on this browser");else{var snap=JSON.parse(localStorage.getItem(SNAPKEY)||"null");if(valid(snap))render(snap,"Last saved report")}}
+}catch(e){}
+})();
+</script></body></html>
