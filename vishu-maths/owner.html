@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#f5f9ff">
+<meta name="description" content="Password-protected, encrypted teacher progress dashboard for Vishu's Grade 2 Maths adventures.">
+<title>🔐 Owner Dashboard | Vishu's Number Kingdom</title>
+<link rel="stylesheet" href="owner.css">
+</head>
+<body>
+<header class="nav">
+<a href="./" class="brand"><span class="brandicon" aria-hidden="true">🐉</span><span class="brandtext">Vishu’s Number Kingdom<small>PRIVATE OWNER VIEW</small></span></a>
+<div class="navright"><a href="./">🏠 Student homepage</a><button type="button" id="lockNow">🔒 Lock</button></div>
+</header>
+<main class="wrap">
+<section class="banner">
+  <div><span class="eyebrow">📊 SUCHISTYLE · PRIVATE OWNER VIEW</span><h1>Vishu’s <em>Progress Dashboard</em></h1><p class="sub">Chapter 1 Rounding and Chapter 2 Measurement, together in one place. See completed lessons, unfinished homework and what needs revision.</p></div>
+  <div class="illustration" aria-hidden="true"><span class="castle">🏰</span><span class="dragon">🐉</span><span class="star">✦</span></div>
+</section>
+<section id="locked" class="lock" aria-labelledby="loginTitle">
+  <div class="lockicon" aria-hidden="true">🔐</div>
+  <h2 id="loginTitle">Create your private owner password</h2>
+  <p id="loginIntro">Your progress reports will be encrypted with a password in this browser.</p>
+  <div class="inputgroup"><label for="pass">Owner password</label><input id="pass" type="password" autocomplete="current-password" placeholder="Enter your private password" required></div>
+  <div class="inputgroup" id="confirmRow"><label for="pass2">Confirm password</label><input id="pass2" type="password" autocomplete="new-password" placeholder="Type the same password again"></div>
+  <button id="loginBtn" type="button" class="primary">🔐 Create secure dashboard</button>
+  <p id="loginError" role="alert" class="error" style="empty-cells:hide"></p>
+  <button id="reset" type="button" class="quiet hidden">Forgot password? Reset encrypted owner data on this browser</button>
+  <p class="legal">Private reports are encrypted locally using your password. This is not a hosted teacher account: opening this page on another device will require an encrypted backup or fresh parent reports. Never share your owner password with students or parents.</p>
+</section>
+<div id="dashboard" class="hidden">
+<div class="source" id="vaultMessage">🔐 Only reports imported into this browser are shown.</div>
+<div id="stats" class="statgrid" aria-live="polite"></div>
+<div class="columns">
+ <div>
+  <div id="chapters"></div>
+  <section class="panel"><h2>📉 Learning at a glance</h2><p class="sub">Progress is based only on the latest imported reports, not an automatic live feed.</p><div id="chart" class="charts"></div></section>
+ </div>
+ <div>
+  <section class="panel">
+    <h2>🎯 What to teach next</h2><p class="sub">Prioritised from correct and pending questions in the shared reports.</p>
+    <div class="nextcard" id="next"></div>
+    <h3 style="margin:20px 0 10px;font-size:15px">Pending activities</h3>
+    <div id="todo"></div>
+  </section>
+  <section class="panel">
+    <h2>🧠 Questions needing revision</h2>
+    <p class="sub">Incorrect attempts reported by the student’s browser.</p>
+    <div id="mistakes"></div>
+  </section>
+  <section class="panel">
+    <h2>📨 Add or update Vishu’s progress</h2>
+    <p class="sub">Ask the parent to open the Chapter 1 or 2 <strong>Progress</strong> tab and use <strong>Copy teacher report</strong>. Paste that link here. The snapshot is encrypted after import.</p>
+    <div class="reportimport">
+      <label for="reportLink" class="eyebrow">STUDENT PROGRESS LINK</label>
+      <input id="reportLink" type="text" autocomplete="off" placeholder="Paste a Chapter 1 or Chapter 2 report link">
+      <button type="button" id="importBtn" class="primary">📩 Import progress report</button>
+    </div>
+    <div id="importStatus" role="status" aria-live="polite" class="smallnote"></div>
+    <button type="button" id="readDevice" class="secondary" style="margin-top:12px">💻 Read saved work on this device</button>
+    <p class="smallnote" style="margin-top:12px">Reports are snapshots. Each new parent link refreshes that chapter’s progress; it never deletes the student’s original answers.</p>
+  </section>
+  <section class="panel">
+    <h2>📁 Export, backup and print</h2>
+    <p class="sub">Download your report summary or an encrypted backup. A backup needs the same owner password to unlock on another device.</p>
+    <div class="vaultactions">
+      <button id="exportCSV" type="button">⬇ Download CSV</button>
+      <button id="print" type="button">🖨 Print dashboard</button>
+      <button id="backup" type="button">🔐 Export encrypted backup</button>
+    </div>
+    <label class="secondary" for="backupInput" style="display:block;max-width:275px;text-align:center;margin-top:12px;cursor:pointer">📂 Import encrypted backup</label>
+    <input id="backupInput" type="file" accept=".json,application/json" style="max-width:270px;font-size:11px;margin-top:7px">
+  </section>
+ </div>
+</div>
+</div>
+<footer class="footer"><span>Vishu’s Number Kingdom · Owner view</span><span>Auto-locks after 20 minutes of inactivity. Student answers remain in the original chapter websites.</span></footer>
+</main>
+<script src="dashboard-data.js"></script>
+<script src="owner.js"></script>
+</body>
+</html>
