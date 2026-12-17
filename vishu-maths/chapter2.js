@@ -187,5 +187,19 @@ document.addEventListener("click",function(evt){
 document.addEventListener("input",function(e){if(e.target.id!=="typedAnswer")return;scene.answer=e.target.value;scene.notice=null;var c=document.querySelector('[data-a="check"]');if(c)c.disabled=!scene.answer.trim()});
 document.addEventListener("keydown",function(e){if(e.target.id==="typedAnswer"&&e.key==="Enter"){e.preventDefault();check()}});
 document.addEventListener("change",function(e){if(e.target.id==="measureImport")void importData(e.target.files[0])});
+
+/* Direct chapter-card navigation. Keep the existing browser progress key unchanged. */
+try{
+ var args=new URLSearchParams(location.search);
+ var ix=args.get("level"),groupIx=args.get("group");
+ if(ix!==null&&/^[0-7]$/.test(ix)){
+   scene.page="lesson";scene.level=Number(ix);scene.tab=args.get("tab")==="quiz"?"quiz":"practice";
+   var qset=scene.tab==="quiz"?levels[scene.level].quiz:levels[scene.level].practice;
+   var first=qset.findIndex(function(q){return !done(q)});
+   scene.index=first<0?0:first;
+ } else if(groupIx!==null&&/^[0-3]$/.test(groupIx)){
+   scene.page="homework";scene.group=Number(groupIx);
+ } else if(args.get("page")==="progress")scene.page="progress";
+}catch(error){console.warn("Could not open chapter deep link",error)}
 render();
 })();
