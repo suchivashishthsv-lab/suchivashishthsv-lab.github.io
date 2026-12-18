@@ -71,7 +71,7 @@ function renderVocabulary(){
  '<article class="novel-word"><div class="novel-word-head"><span>'+w.icon+'</span><span class="label">'+esc(w.pos)+'</span></div><div class="novel-word-title"><strong>'+(i+1)+'. '+esc(w.word)+'</strong><button type="button" data-speak="'+i+'" aria-label="Hear '+esc(w.word)+'">🔊</button></div><div class="word-type">'+esc(w.syl)+'</div><p class="definition">'+esc(w.meaning)+'</p><div class="word-example"><b>📖 Example</b><div>'+esc(w.example)+'</div></div><p class="word-related">🔄 Similar word: <b>'+esc(w.syn)+'</b></p></article>').join("")+'</div>';
  document.getElementById("novel-vocab-quiz").innerHTML=vocab.map((w,i)=>quizCard("vocab",i)).join("");
 }
-const VIDS={dialogue:{id:"vZ4BbyBUSmA",title:"Grammar for Kids: Punctuating Dialogue"},conjunction:{id:"euEIOMJGY0w",title:"Conjunctions for Kids"},adverbs:{id:"WuP4WXHtqMo",title:"Quotations Song: Tone and dialogue"}};
+const VIDS={dialogue:{id:"vZ4BbyBUSmA",title:"Grammar for Kids: Punctuating Dialogue"},conjunction:{id:"euEIOMJGY0w",title:"Conjunctions for Kids"},adverbs:{id:"2O4ckpd_UjE",title:"What Is an Adverb? For Kids (Learn Bright)"}};
 function videoCard(ref){
  const v=VIDS[ref];if(!v)return "";
  return '<div class="mini-youtube"><span>🎬</span><div class="video-label"><b>'+esc(v.title)+'</b><small>YouTube grammar help</small></div><button type="button" data-video="'+v.id+'">▶ Watch lesson</button><a class="video-link" href="https://www.youtube.com/watch?v='+v.id+'" target="_blank" rel="noopener noreferrer">Open YouTube ↗</a><div class="mini-frame" id="video-frame-'+v.id+'" hidden></div></div>';
