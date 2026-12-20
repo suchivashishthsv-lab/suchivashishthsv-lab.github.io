@@ -190,11 +190,11 @@ const checkWriting=(id)=>{
  if(state.writingChecks[id]===2)notify("You can now compare your work with a sample answer. 💡");
 };
 const exportBackup=()=>{
- const payload={version:2,portal:state,legacy:getLegacy(),exported:new Date().toISOString()};
+ const payload={version:3,portal:state,legacy:getLegacy(),writingChecker:JSON.parse(localStorage.getItem(window.SuchiChecker.saveKey)||"{}"),exported:new Date().toISOString()};
  const blob=new Blob([JSON.stringify(payload,null,2)],{type:"application/json"}),url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download="aarav-suchi-ed-learning-backup.json";a.click();setTimeout(()=>URL.revokeObjectURL(url),1200);notify("Progress backup downloaded ✅");
 };
 const importBackup=async(file)=>{
- if(!file)return;try{const obj=JSON.parse(await file.text());if(!obj.portal||typeof obj.portal.answers!=="object"||!Array.isArray(obj.portal.customWords))throw Error("Invalid backup");state={...base(),...obj.portal};store();if(obj.legacy&&typeof obj.legacy==="object")localStorage.setItem(LEGACY,JSON.stringify(obj.legacy));navigate("progress");notify("Learning progress restored! ✅")}catch(e){notify("This backup could not be read. Please choose a valid Suchi-ed backup.")}};
+ if(!file)return;try{const obj=JSON.parse(await file.text());if(!obj.portal||typeof obj.portal.answers!=="object"||!Array.isArray(obj.portal.customWords))throw Error("Invalid backup");state={...base(),...obj.portal};store();if(obj.legacy&&typeof obj.legacy==="object")localStorage.setItem(LEGACY,JSON.stringify(obj.legacy));if(obj.writingChecker&&typeof obj.writingChecker.responses==="object"){localStorage.setItem(window.SuchiChecker.saveKey,JSON.stringify(obj.writingChecker));window.SuchiChecker.reload();}navigate("progress");notify("Learning progress and writing feedback restored! ✅")}catch(e){notify("This backup could not be read. Please choose a valid Suchi-ed backup.")}};
 document.addEventListener("click",e=>{
  const target=e.target.closest("button,[data-open]");if(!target||!root.contains(target))return;
  if(target.dataset.open){openActivity(target.dataset.open);return;}
