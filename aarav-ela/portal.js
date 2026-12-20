@@ -23,7 +23,7 @@ const wordMastered=()=>DATA.words.filter(x=>state.spellWords[x.word]?.mastered).
 const customMastered=()=>state.customMastered.filter(x=>state.customWords.includes(x)).length;
 const tasks=a=>[...(a.questions||[]),...(a.writing||[])];
 const questionComplete=q=>state.answers[q.id]===q.answer;
-const writingComplete=w=>(state.writingChecks[w.id]||0)>0;
+const writingComplete=w=>(state.writingChecks[w.id]||0)>0||window.SuchiChecker.attempts("portal:"+w.id)>0;
 const taskComplete=x=>x.choices?questionComplete(x):writingComplete(x);
 const activityDone=a=>tasks(a).filter(taskComplete).length;
 const activityTotal=a=>tasks(a).length;
@@ -36,7 +36,7 @@ const speak=(text,slow=false)=>{
 };
 const spellLetters=word=>{if(!("speechSynthesis" in window))return;window.speechSynthesis.cancel();[...word].forEach((letter,i)=>{const utter=new SpeechSynthesisUtterance(letter);utter.lang="en-US";utter.rate=.65;utter.pitch=1;window.speechSynthesis.speak(utter)})};
 const svgFox=()=>'<svg viewBox="0 0 420 310" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><circle cx="347" cy="66" r="32" fill="#ffdf82"/><circle cx="346" cy="66" r="42" fill="#ffe9ab" opacity=".45"/><path d="M58 245 C58 170 157 146 245 157 C339 169 399 210 408 250 L408 310 L58 310 Z" fill="#a8dcb3"/><path d="M54 270 C100 214 185 223 237 228 C310 231 357 224 414 270 L414 310 L54 310Z" fill="#7fc89e"/><path d="M161 273 l-4-25 5-3 5 28" stroke="#4aa578" stroke-width="2" fill="none"/><path d="M148 253 q-15-18 1-23 q13 1 12 17Z" fill="#e86a8a"/><path d="M157 249 q15-20 20-3 q-5 15-20 3Z" fill="#ef94b2"/><path d="M364 262 l3-18" stroke="#4aa578" stroke-width="2"/><circle cx="365" cy="242" r="8" fill="#fffdf2"/><circle cx="365" cy="242" r="3" fill="#f5c364"/><path d="M352 250 c-14-5-12-16 0-18" stroke="#67af86" fill="none" stroke-width="2"/><path d="M232 142 l-15-64 54 29 48-29-10 64Z" fill="#c97947"/><path d="M228 120 l-5-34 32 23Z M285 106 l25-22-8 36Z" fill="#f7b6a0"/><path d="M214 140 q2-55 49-56 q51 0 58 57 v43 q-9 52-57 53 q-44-1-54-47Z" fill="#e99a61"/><path d="M214 164 q9 8 25 20 l24-3 25 4 29-20-6 34 q-10 40-48 39 q-44-5-49-44Z" fill="#fff0d7"/><circle cx="245" cy="147" r="6.5" fill="#393b39"/><circle cx="282" cy="147" r="6.5" fill="#393b39"/><path d="M255 171 q9 6 17 0" fill="none" stroke="#663c31" stroke-width="3" stroke-linecap="round"/><path d="M258 164 q7-6 13 0 q-5 8-13 0" fill="#6b4336"/><path d="M222 204 q-22 16-14 42 q10 15 21-1" fill="#cd7e4d"/><path d="M306 204 q27 16 14 42 q-10 16-25-3" fill="#cd7e4d"/><path d="M210 195 q50-14 56 5 q45-20 63-2 l-2 72 q-29-13-62 3 q-24-18-57-4Z" fill="#e7f4ff" stroke="#7296b3" stroke-width="3"/><path d="M266 198 v74" stroke="#7296b3" stroke-width="3"/><path d="M222 213 q15-7 34 0 M222 224 q15-7 34 0 M277 212 q18-6 36 0 M277 223 q18-6 36 0" stroke="#aec4d0" stroke-width="2" fill="none"/><path d="M138 92 q-6-8-15 0 M350 138 q-5-8-13 0" stroke="#fff" stroke-width="5" stroke-linecap="round"/></svg>';
-const shell=(body)=>'<div class="site"><header class="site-head"><a href="./" class="logo"><span class="logo-mark">🌿</span> Suchi-ed <span style="font-size:11px;color:#809c89;font-weight:800">ELA</span></a><div class="header-right"><span class="grade-hint">GRADE 5 ENGLISH</span><button class="top-link" data-action="progress">📊 My progress</button></div></header>'+body+'<div class="footer-note">🦊 Finn’s tip: Read carefully, check your clues, and be proud of every improvement. Your progress saves on this device.</div></div>'+(notice?'<div role="status" class="toast" style="position:fixed;bottom:20px;right:20px;background:#236d54;color:white;border-radius:12px;padding:14px 18px;z-index:40;max-width:360px;box-shadow:0 9px 25px #244d3340;font-size:12px;font-weight:800">'+esc(notice)+'</div>':"");
+const shell=(body)=>'<div class="site"><header class="site-head"><a href="./" class="logo"><span class="logo-mark">🌿</span> Suchi-ed <span style="font-size:11px;color:#809c89;font-weight:800">ELA</span></a><div class="header-right">'+window.SuchiChecker.teacherLink()+'<span class="grade-hint">GRADE 5 ENGLISH</span><button class="top-link" data-action="progress">📊 My progress</button></div></header>'+body+'<div class="footer-note">🦊 Finn’s tip: Read carefully, check your clues, and be proud of every improvement. Your progress saves on this device.</div></div>'+(notice?'<div role="status" class="toast" style="position:fixed;bottom:20px;right:20px;background:#236d54;color:white;border-radius:12px;padding:14px 18px;z-index:40;max-width:360px;box-shadow:0 9px 25px #244d3340;font-size:12px;font-weight:800">'+esc(notice)+'</div>':"");
 const progressbar=(current,total)=>'<div class="progress-line" role="progressbar" aria-valuenow="'+current+'" aria-valuemax="'+total+'" aria-valuemin="0"><span style="width:'+(total?current/total*100:0)+'%"></span></div>';
 const showHome=()=>{
  const old=getLegacy();const oldC1=Array.isArray(old.done)?old.done.length:0,oldC2=Array.isArray(old.chapter2?.done)?old.chapter2.done.length:0;
@@ -127,24 +127,11 @@ const annotateWriting=(t)=>{
  if(!/[.!?]["']?$/.test(trim))out+=' <span class="mark-red">[Add end punctuation.]</span>';
  return out;
 };
-const writingBox=(w,i)=>{
- const original=state.writing[w.id]||"",revision=state.revision[w.id]||"",count=state.writingChecks[w.id]||0;
- const checked=count>0;
- const text=(checked&&revision.trim()?revision:original).trim();
- const tokens=text?text.split(/\s+/).length:0;
- const missing=(w.checks||[]).map((group,j)=>({j,found:group.some(term=>text.toLowerCase().includes(term))})).filter(x=>!x.found);
- const errors=[];
- if(tokens<10)errors.push("Add more explanation. Aim for at least 10 words.");
- if(text&&/^[a-z]/.test(text))errors.push("Start with a capital letter.");
- if(text&&!/[.!?]["']?$/.test(text))errors.push("Finish with appropriate punctuation.");
- return '<section class="question-panel"><div class="qtag">WRITING QUESTION '+(i+1)+'</div><h3>'+esc(w.prompt)+'</h3><div class="writing-guide"><strong>（What is the question asking?）</strong><div>'+esc(w.ask)+'</div></div><label class="response-label" for="write-'+esc(w.id)+'">✍️ Student Response</label><textarea id="write-'+esc(w.id)+'" class="write-area" rows="6" data-write="'+esc(w.id)+'" placeholder="Write your response in complete sentences. No underscore lines.">'+esc(original)+'</textarea><div class="write-actions"><span>Saved automatically · '+(original.trim()?original.trim().split(/\s+/).length:0)+' words</span><button class="button-green small" data-check="'+esc(w.id)+'">'+(count?"Check again":"Check my answer")+'</button></div>'+
- (checked?'<div class="feedback"><strong>My writing feedback · Attempt '+count+'</strong><p>Look at your own answer below. Red shows punctuation or capitalization to fix; blue gives ideas to add; green acknowledges strong parts.</p></div><div class="correction-preview">'+annotateWriting(text)+'</div>'+
- (errors.length?'<div class="feedback warn"><strong>🔴 Fix these details</strong><p>'+errors.map(esc).join(" · ")+'</p></div>':'<div class="feedback"><strong>🟢 Good sentence basics</strong><p>You used complete-looking sentences with capitalization and end punctuation.</p></div>')+
- '<div class="feedback" style="background:#eaf4ff;color:#42637d"><strong>🔵 Strengthen the ideas</strong><p>'+(missing.length?"Add or clarify "+missing.length+" expected idea"+(missing.length===1?"":"s")+". "+esc(w.ask):"You mentioned the main ideas this checklist looks for. Now make sure your evidence actually proves the point.")+'</p></div>'+
- '<label class="response-label" for="revision-'+esc(w.id)+'">✍️ My Revision</label><textarea rows="5" id="revision-'+esc(w.id)+'" class="write-area" data-revision="'+esc(w.id)+'" placeholder="Rewrite your response in your own words.">'+esc(revision)+'</textarea><div class="write-actions"><span>Click Check my answer again to review the revision.</span></div>'+
- (count>=2?'<div class="sample-box"><strong>🟢 Sample response (after two attempts)</strong><p>'+esc(w.sample)+'</p><small>Do not copy the exact words. Use your own explanation.</small></div>':"")+
- '<p class="task-footer">Automated checks are suggestions, not a teacher grade. Different accurate explanations may also be correct.</p>':"")+'</section>';
-};
+const writingBox=(w,i)=>window.SuchiChecker.render({
+ source:"portal",id:w.id,question:w.prompt,guide:w.ask,initial:state.writing[w.id]||"",
+ sample:w.sample,checks:w.checks,
+ starter:"Answer the question in complete sentences. Add specific evidence when needed."
+});
 const showActivity=()=>{
  const a=findActivity(currentActivity);if(!a)return showLesson();
  const all=tasks(a),cur=all[position],n=all.filter(taskComplete).length,last=position>=all.length-1;
