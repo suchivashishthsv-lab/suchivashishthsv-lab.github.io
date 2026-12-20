@@ -69,7 +69,7 @@ const allWords=()=>spellMode==="custom"?state.customWords.map(word=>({word,meani
 const mastered=(word)=>spellMode==="custom"?state.customMastered.includes(word):!!state.spellWords[word]?.mastered;
 const spellingMastered=(list)=>list.filter(w=>mastered(w.word)).length;
 const selectWord=(index,mode)=>{
- spellMode=mode||"today";const list=allWords();wordIndex=Math.min(Math.max(0,index),list.length?list.length-1:0);spellStage=mastered(list[wordIndex]?.word)?"mastered":"look";spellInput="";spellError="";screen="spelling";rerender();
+ spellMode=mode||"today";const list=allWords();wordIndex=Math.min(Math.max(0,index),list.length?list.length-1:0);spellStage="look";spellInput="";spellError="";screen="spelling";rerender();
 };
 const showSpelling=()=>{
  const list=allWords();
@@ -149,7 +149,7 @@ const showActivity=()=>{
  const a=findActivity(currentActivity);if(!a)return showLesson();
  const all=tasks(a),cur=all[position],n=all.filter(taskComplete).length,last=position>=all.length-1;
  const isWriting=!!cur?.prompt&&!cur?.choices&&!!cur?.sample;
- const showPassage=!!a.passage&&position===0;
+ const showPassage=!!a.passage;
  const showVideo=!!a.video&&position===0;
  const showIxl=!!a.ixl&&position===Math.floor(all.length/2);
  return '<div class="crumb"><button data-action="lesson">‹ Back to '+(tab==="homework"?"Homework":"Classwork")+'</button> · '+esc(a.name)+'</div><section class="activity-head"><span>'+a.icon+'</span><div><small>'+esc(tab.toUpperCase())+' · '+(position+1)+' OF '+all.length+'</small><h1>'+esc(a.name)+'</h1><p>'+esc(a.intro)+'</p></div></section><div class="screen-top"><span>'+n+' of '+all.length+' tasks completed</span><span>Activity '+(position+1)+' of '+all.length+'</span></div>'+progressbar(n,all.length)+
