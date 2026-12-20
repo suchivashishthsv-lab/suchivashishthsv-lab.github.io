@@ -100,7 +100,7 @@ function scanGrammar(text){
  }
  for(const [rg,replace,why] of grammarPatterns.slice(0,2)){
   rg.lastIndex=0;let m2;while((m2=rg.exec(text))){
-   const correct=replace(m2);if(correct&&correct.toLowerCase()!==m2[0].toLowerCase())push(m2.index,m2.index+m2[0].length,m2[0],correct,why);
+   let correct=replace(m2);if(m2.index===0&&/^[a-z]/.test(text)&&correct)correct=correct[0].toUpperCase()+correct.slice(1);if(correct&&correct.toLowerCase()!==m2[0].toLowerCase())push(m2.index,m2.index+m2[0].length,m2[0],correct,why);
   }
  }
  const start=/\b[a-z]/.exec(text);
@@ -182,7 +182,7 @@ function markupAnswer(text,analysis){
  const raw=String(text||"");
  const marks=[...analysis.marks].filter(x=>x.start>=0&&x.end<=raw.length);
  const weight={red:4,purple:3,green:1,punct:4};
- marks.sort((a,b)=>b.weight-a.weight||a.start-b.start);
+ marks.sort((a,b)=>(weight[b.type]||0)-(weight[a.type]||0)||a.start-b.start);
  let chosen=[];
  for(const m of marks){
   if(m.start===m.end&&m.type==="punct"){chosen.push(m);continue;}
@@ -194,7 +194,7 @@ function markupAnswer(text,analysis){
  for(const m of chosen){
   if(m.start<at)continue;
   out+=escapeHTML(raw.slice(at,m.start));
-  if(m.type==="punct"){out+='<span class="sc-orange">[Add a full stop or other ending punctuation.]</span> <span class="sc-blue">→ '+escapeHTML(m.replacement)+'</span>';continue;}
+  if(m.type==="punct"){out+='<span class="sc-orange">[Add a full stop or other ending punctuation.]</span> <span class="sc-blue">→ '+escapeHTML(m.replacement)+'</span>';at=m.start;continue;}
   const piece=raw.slice(m.start,m.end);
   if(m.type==="red")out+='<span class="sc-mark-red">'+escapeHTML(piece)+'</span>'+(m.replacement?'<span class="sc-blue"> → '+escapeHTML(m.replacement)+'</span>':"");
   else if(m.type==="purple")out+='<span class="sc-mark-purple"><s>'+escapeHTML(piece)+'</s></span>';
