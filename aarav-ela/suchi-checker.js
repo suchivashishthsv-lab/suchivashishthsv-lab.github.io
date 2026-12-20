@@ -228,7 +228,7 @@ function feedback(rec){
  (sample?'<div class="sc-sample"><h4>📖 Detailed Sample Answer</h4><p>'+escapeHTML(sample)+'</p><strong>⚠️ Note: Do not write the exact sample answer. Understand the ideas and rewrite the answer in your own words.</strong></div>':"")+
  '<label class="sc-label" for="sc-revision-'+escapeHTML(rec.key)+'">✏️ Revise your answer in your own words</label>'+
  '<textarea class="sc-answer sc-revision" id="sc-revision-'+escapeHTML(rec.key)+'" data-sc-field="revision" rows="5" placeholder="Use the feedback to write an improved answer.">'+escapeHTML(rec.revision)+'</textarea>'+
- '<p class="sc-note">Changes save automatically. Choose Check Again to evaluate your new response. Repeated clicks without edits do not add attempts.</p></div>';
+ '<p class="sc-note">Changes save automatically. Choose Check Again after revising. Repeated clicks without edits do not add attempts. This offline checker uses question-specific clues rather than online AI; explain unusual wording clearly if a suggestion misses your meaning.</p></div>';
 }
 function render(opts){
  if(!opts?.id||!opts?.question)return "";
