@@ -286,8 +286,9 @@ function onClick(e){
 }
 function attempts(key){return state.responses[key]?.attempts?.length||0;}
 function records(){return JSON.parse(JSON.stringify(state.responses));}
-function showTeacherLink(){return '<a class="sc-teacher-link" href="./teacher.html" title="Local teacher-only report">🔒 Teacher</a>';}
+function showTeacherLink(){return localStorage.getItem("suchi-ed-teacher-passphrase-v1")?'<a class="sc-teacher-link" href="./teacher.html" title="Local teacher report">🔒 Teacher</a>':"";}
+function reload(){const updated=read(KEY);state.responses=updated?.responses&&typeof updated.responses==="object"?updated.responses:{};}
 document.addEventListener("input",onInput);
 document.addEventListener("click",onClick,true);
-window.SuchiChecker={render,analyze:evaluate,records,attempts,markupAnswer,teacherLink:showTeacherLink,saveKey:KEY,rubricOf};
+window.SuchiChecker={render,analyze:evaluate,records,attempts,markupAnswer,teacherLink:showTeacherLink,saveKey:KEY,rubricOf,reload};
 })();
