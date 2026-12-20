@@ -222,7 +222,7 @@ document.addEventListener("click",function(ev){
  if(t.hasAttribute("data-hw-done")){progress.homeworkDone=true;save();render(false);flash("Homework marked complete! 📬");return;}
  if(t.hasAttribute("data-export")){
  const whole=readBase();whole.chapter2=progress;
- const blob=new Blob([JSON.stringify({version:2,progress:whole,exported:new Date().toISOString()},null,2)],{type:"application/json"});
+ const blob=new Blob([JSON.stringify({version:3,progress:whole,writingChecker:JSON.parse(localStorage.getItem(window.SuchiChecker.saveKey)||"{}"),exported:new Date().toISOString()},null,2)],{type:"application/json"});
  const link=document.createElement("a"),url=URL.createObjectURL(blob);link.href=url;link.download="aarav-ela-chapters-1-and-2-backup.json";link.click();setTimeout(()=>URL.revokeObjectURL(url),1500);flash("Both chapters backed up successfully! ✅");return;
  }
  if(t.hasAttribute("data-restore")){document.getElementById("restore-file-ch2")?.click();return;}
@@ -241,9 +241,9 @@ document.addEventListener("change",async function(ev){
  if(ev.target.id!=="restore-file-ch2")return;
  const file=ev.target.files?.[0];if(!file)return;
  try{
-  const obj=JSON.parse(await file.text()),previous=obj.progress;
+  const obj=JSON.parse(await file.text()),previous=obj.progress||obj.legacy;
   if(!previous||typeof previous!=="object"||!previous.chapter2||!previous.chapter2.answers||!Array.isArray(previous.chapter2.done))throw Error("invalid");
-  localStorage.setItem(STORAGE,JSON.stringify(previous));rootData=previous;progress={...fresh(),...previous.chapter2};render();flash("Progress for both chapters restored! 🎉");
+  localStorage.setItem(STORAGE,JSON.stringify(previous));rootData=previous;progress={...fresh(),...previous.chapter2};if(obj.writingChecker&&typeof obj.writingChecker.responses==="object"){localStorage.setItem(window.SuchiChecker.saveKey,JSON.stringify(obj.writingChecker));window.SuchiChecker.reload();}render();flash("Both chapters and writing feedback restored! 🎉");
  }catch{flash("This is not a valid Chapter 2 backup file.");}
 });
 render();
