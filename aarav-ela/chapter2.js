@@ -195,7 +195,7 @@ function reportPage(){
  '<div class="section-heading"><h2>My mission badges</h2></div><div class="ch2-checklist">'+D.lessons.map(l=>'<div><span>'+l.emoji+'</span><strong>'+E(l.name)+'</strong><span>'+(progress.done.includes(l.id)?"✓ Complete":"Not yet finished")+'</span></div>').join("")+'</div>'+
  '<div class="section-heading"><h2>My IXL record</h2></div><div class="ch2-report-list">'+D.skills.map(sk=>'<div><strong>'+E(sk.name)+'</strong><span>Questions '+E(progress.ixl[sk.id]?.answered||0)+' · SmartScore '+E(progress.ixl[sk.id]?.score||"—")+'</span></div>').join("")+'</div>'+
  '<section class="report-actions" style="margin-top:24px"><div><h3>Save your learning</h3><p>Download a backup of Chapters 1 and 2, or restore it on another browser. This is not an online account and cannot automatically sync devices.</p></div><div><button data-export="1" class="primary">Download backup ↓</button><button data-restore="1" class="outline">Restore backup ↑</button><input type="file" id="restore-file-ch2" accept="application/json,.json" style="display:none"></div></section>'+
- '<section class="report-skill" style="margin-top:22px"><h3>Teacher review</h3><p>Written-answer checks offer suggestions, not automatic grades. Have your teacher review ideas and text evidence.</p><button data-copy="1" class="outline">Copy written responses</button></section></div>';
+ '<section class="report-skill" style="margin-top:22px"><h3>Teacher review</h3><p>The writing checker offers immediate suggestions so you can revise your ideas and supporting evidence independently.</p><button data-copy="1" class="outline">Copy written responses</button></section></div>';
 }
 function render(top=true){
  const y=window.scrollY;
