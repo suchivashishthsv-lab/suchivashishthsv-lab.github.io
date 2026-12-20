@@ -18,7 +18,7 @@ function gateTemplate(){
  '<form id="teacher-gate-form"><label for="secret">'+(configured?"Teacher passphrase":"Create a teacher passphrase")+'</label><input id="secret" type="password" autocomplete="'+(configured?"current-password":"new-password")+'" required minlength="8" placeholder="At least 8 characters">'+
  (!configured?'<label for="secret-confirm">Confirm passphrase</label><input id="secret-confirm" type="password" autocomplete="new-password" minlength="8" required placeholder="Enter it again">':"")+
  '<button type="submit">'+(configured?"Unlock dashboard":"Protect this dashboard")+'</button><div class="error" role="alert" id="teacher-error"></div></form>'+
- '<div class="notice"><strong>Privacy on a shared device</strong><p>This passphrase hides the report from casual viewing, but a static website cannot provide secure online owner-only access. Data is stored in this browser and is not synced from a student's other device. Use a teacher-controlled browser for reviewing records.</p></div></section>';
+ '<div class="notice"><strong>Privacy on a shared device</strong><p>This passphrase hides the report from casual viewing, but a static website cannot provide secure online owner-only access. Data is stored in this browser and is not synced from a student’s other device. Use a teacher-controlled browser for reviewing records.</p></div></section>';
 }
 const hex=buf=>Array.from(new Uint8Array(buf)).map(x=>x.toString(16).padStart(2,"0")).join("");
 const randSalt=()=>{const x=new Uint8Array(16);crypto.getRandomValues(x);return hex(x.buffer)};
