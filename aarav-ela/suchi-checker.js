@@ -235,7 +235,7 @@ function render(opts){
  const rec=recordFor(opts);
  const id=escapeHTML(rec.key);
  const history=rec.attempts||[];
- const guidance=rec.guide||gradeHelp(opts);
+ const guidance=(rec.guide||gradeHelp(opts)).replace(/^\s*\(?what is the question asking\?\)?\s*/i,"").trim();
  return '<section class="sc-shell" data-sc-key="'+id+'" data-sc-source="'+escapeHTML(rec.source)+'">'+
  '<div class="sc-question"><span class="sc-question-type">✍️ WRITING RESPONSE</span><h3>'+escapeHTML(rec.prompt)+'</h3></div>'+
  '<div class="sc-guide"><strong>(What is the question asking?)</strong><p>'+escapeHTML(guidance)+'</p>'+(rec.starter?'<small>Sentence starter: '+escapeHTML(rec.starter)+'</small>':"")+'</div>'+
