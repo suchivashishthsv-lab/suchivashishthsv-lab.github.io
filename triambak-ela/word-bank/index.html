@@ -9,7 +9,8 @@
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='17' fill='%23287f67'/%3E%3Ctext x='32' y='44' font-size='36' text-anchor='middle'%3E📚%3C/text%3E%3C/svg%3E">
   <link rel="stylesheet" href="../style.css?v=3">
   <link rel="stylesheet" href="./word-bank.css?v=1">
-  <script src="./word-bank.js?v=2" defer></script>
+  <script src="./context-clues-data.js?v=1" defer></script>
+  <script src="./word-bank.js?v=3" defer></script>
 </head>
 <body>
   <header class="header word-header">
@@ -29,6 +30,7 @@
       <a href="#study" class="navbtn">👀 Look · Hear · Say</a>
       <a href="#spelling" class="navbtn">⌨️ Spelling Test</a>
       <a href="#meaning" class="navbtn">🧠 Meaning Test</a>
+      <a href="#context-clues" class="navbtn">🔎 Context Clues Challenge <b>NEW</b></a>
       <a href="#report" class="navbtn">🏆 Report & Backup</a>
       <div class="side-progress">
         <p><span>15 words learned</span><strong id="sidebar-learned">0/15</strong></p>
@@ -65,9 +67,41 @@
         <p class="word-guidance">Select the correct meaning of each new word. Learn from feedback and retry a missed question.</p>
         <div id="meaning-content"></div>
       </section>
+      <section class="context-section" id="context-clues">
+        <div class="section-heading"><h2>🔎 Bonus: Context Clues Detective</h2><span>New after the 15 words</span></div>
+        <p class="word-guidance">You have learned the words. Now discover what they mean inside a real story! Read a full-length original passage and use nearby clues to answer challenging questions.</p>
+        <div class="context-intro">
+          <div class="context-intro-icon">🕵️</div>
+          <div><span class="eyebrow">CHAPTER 3 · EXTENSION MISSION</span><h3>The Mystery of the Honking BookBot</h3><p>Long reading passage · 15 vocabulary-in-context questions · 2 writing challenges</p></div>
+          <span class="context-chips">Grade 5</span>
+        </div>
+        <div class="context-toolkit">
+          <h3>💡 Five ways to find a word's meaning</h3>
+          <div class="context-strategies">
+            <div><strong>📘 Definition</strong><small>The writer explains the unfamiliar word.</small></div>
+            <div><strong>🤝 Synonym</strong><small>A nearby word means almost the same thing.</small></div>
+            <div><strong>↔️ Antonym</strong><small>A contrasting word gives an opposite clue.</small></div>
+            <div><strong>🧩 Example</strong><small>An action or situation shows the meaning.</small></div>
+            <div><strong>🔍 Inference</strong><small>Use the sentence and what you know to work it out.</small></div>
+          </div>
+          <div class="context-worked"><b>✅ Worked example:</b> “Maya was <em>perplexed</em>. She stared at the unusual map, unable to understand it.”<br><strong>Clue:</strong> “unable to understand it.” <strong>Meaning:</strong> confused. <strong>Type:</strong> restatement.</div>
+        </div>
+        <article class="context-reading" id="context-reading">
+          <div class="context-reading-head"><div><span>📖 ORIGINAL STORY · 9 PARAGRAPHS</span><h3>The Case of the Honking BookBot</h3><p>Read slowly. Underlined words are your vocabulary targets.</p></div><div class="context-audio-buttons"><button type="button" id="context-listen">🔊 Read aloud</button><button type="button" id="context-stop">⏹ Stop</button></div></div>
+          <div id="context-passage"></div>
+          <p class="context-after-story">📌 Before answering: What is the story mostly about? Which details helped you figure out the new vocabulary?</p>
+        </article>
+        <div class="context-task-heading"><h3>🧠 Words-in-Context Quiz</h3><span id="context-quiz-score">0/15 correct</span></div>
+        <div id="context-questions"></div>
+        <div class="context-task-heading"><h3>✍️ Explain Your Clues</h3><span id="context-writing-score">0/2 completed</span></div>
+        <p class="word-guidance">Write complete sentences. Your answers are saved automatically, and the checker gives specific feedback on evidence and reasoning. Different correct wording is accepted when possible.</p>
+        <div id="context-writing"></div>
+        <div id="context-finish"></div>
+      </section>
       <section class="word-report" id="report">
         <div class="section-heading"><h2>🏆 My Chapter 3 Report</h2><span>Practice that lasts</span></div>
         <div id="report-content"></div>
+        <div id="context-report"></div>
         <div class="backup-box">
           <h3>💾 Keep your progress</h3>
           <p>Words learned, spelling answers, meaning scores and attempts save in this browser as you go. Close and reopen on the <b>same browser/device</b> to continue. For another device, transfer a private progress-backup file.</p>
