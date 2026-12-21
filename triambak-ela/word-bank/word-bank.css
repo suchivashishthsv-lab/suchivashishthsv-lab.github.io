@@ -119,3 +119,97 @@ html{scroll-padding-top:90px}
 @media(max-width:720px){.word-sidebar{width:100%;flex-basis:auto;min-height:0;position:relative;top:0;display:flex;overflow-x:auto;gap:5px;padding:9px}.word-sidebar .student,.word-sidebar .side-label,.word-sidebar .side-progress{display:none}.word-sidebar .navbtn{flex:0 0 auto;white-space:nowrap;padding:10px 12px}.word-main{padding:17px 13px}.word-header .save-indicator{font-size:10px}.word-main .section-heading h2{font-size:22px}.hero-word-art{display:none}.word-hero{min-height:260px}}
 @media print{.word-sidebar,.word-header,.study-audio,.study-bottom,.study-action,.test-next,.word-main .backup-box,.word-hero .word-start{display:none!important}.word-main{padding:0}.word-hero{min-height:auto}.study-card{box-shadow:none}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+
+
+/* New long reading and context clues extension, after the existing tests. */
+.context-section{padding-top:16px;scroll-margin-top:96px;border-top:2px solid #e2eee6;margin-top:34px}
+.context-section>.section-heading{margin-top:28px}
+.context-intro{background:linear-gradient(120deg,#e7f5ed,#f1f8fb);border-radius:18px;border:1px solid #cfe3d8;padding:21px;display:flex;align-items:center;gap:16px;margin:20px 0}
+.context-intro-icon{font-size:37px;flex:0 0 65px;width:65px;height:65px;display:grid;place-items:center;border-radius:17px;background:#d8eee2}
+.context-intro>div:nth-child(2){flex:1}
+.context-intro h3{font-size:23px;color:#27604b;letter-spacing:-.7px;margin:4px 0}
+.context-intro p{font-size:12px;color:#648173;margin:2px 0}
+.context-chips{font-size:11px;color:#277458;padding:8px 12px;border-radius:99px;background:#fff;border:1px solid #d7e8df;font-weight:900;white-space:nowrap}
+.context-toolkit{margin:24px 0;border:1px solid #d4e8dd;background:#f9fcfa;padding:22px;border-radius:17px}
+.context-toolkit h3{font-size:19px;margin:0 0 17px;color:#2c6551}
+.context-strategies{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.context-strategies>div{border:1px solid #e0ece6;border-radius:12px;background:#fff;padding:13px 12px}
+.context-strategies strong{display:block;font-size:13px;color:#26634c}
+.context-strategies small{font-size:11px;line-height:1.55;color:#728b7e;display:block;margin-top:7px}
+.context-worked{background:#fff9df;border:1px solid #e6d69e;border-radius:12px;padding:16px;margin-top:18px;font-size:13px;color:#64552f;line-height:1.8}
+.context-reading{background:white;border:1px solid #dce9e1;border-radius:20px;box-shadow:0 8px 25px #39795412;padding:25px clamp(18px,3vw,33px);margin:26px 0}
+.context-reading-head{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;border-bottom:2px solid #e7f1eb;padding-bottom:18px;margin-bottom:15px}
+.context-reading-head span{font-size:10px;font-weight:900;color:#3c9272;letter-spacing:1px}
+.context-reading-head h3{font-size:28px;margin:7px 0;letter-spacing:-1px;color:#234b38}
+.context-reading-head p{font-size:12px;color:#748f80;margin:0}
+.context-audio-buttons{display:flex;gap:7px;flex-wrap:wrap}
+.context-audio-buttons button{background:#e8f6ed;border:1px solid #b5ddc7;color:#2d7554;font-size:11px;font-weight:900;border-radius:10px;padding:9px 12px}
+.context-audio-buttons button:first-child{background:#277c60;color:white;border-color:#277c60}
+.context-paragraph{position:relative;padding-left:36px;color:#385547;font-size:16px;line-height:2.02;margin:19px 0 24px}
+.context-paragraph-index{position:absolute;top:3px;left:0;width:24px;height:24px;display:grid;place-items:center;border-radius:8px;background:#e7f3e9;color:#287955;font-weight:900;font-size:11px}
+.context-target-word{color:#186947;background:#e1f2e5;padding:1px 4px;border-radius:5px;font-weight:900;text-decoration:underline;text-decoration-color:#80b58c;text-decoration-thickness:2px;text-underline-offset:3px}
+.context-after-story{margin:20px 0 0;background:#ecf8f2;color:#437864;border-radius:11px;padding:14px;font-size:13px}
+.context-task-heading{display:flex;align-items:center;justify-content:space-between;gap:15px;margin:34px 0 16px}
+.context-task-heading h3{font-size:22px;margin:0;color:#2c573f}
+.context-task-heading span{color:#267f5b;background:#ebf8f0;font-size:12px;border-radius:99px;padding:8px 12px;font-weight:900}
+.context-q{background:#fff;border:1px solid #dae9df;border-radius:16px;box-shadow:0 3px 15px #2d74550a;padding:24px;margin:15px 0}
+.context-question-meta{display:flex;justify-content:space-between;align-items:center;gap:10px;color:#5f907a;font-size:10px;font-weight:900;letter-spacing:.7px}
+.context-q h4{font-size:18px;line-height:1.5;color:#315341;margin:16px 0}
+.context-asked-word{color:#1d7856;background:#e3f3e8;border-radius:7px;padding:2px 5px}
+.context-choices{display:grid;gap:9px}
+.context-choice{width:100%;border:1.5px solid #dde9e2;background:#fafdfb;display:flex;align-items:center;text-align:left;gap:12px;color:#476755;padding:12px 14px;border-radius:11px;font-size:13px;line-height:1.55}
+.context-choice b{flex-shrink:0;width:29px;height:29px;display:grid;place-items:center;background:#e6f2e9;color:#30795a;border-radius:9px}
+.context-choice span{flex:1}
+.context-choice:hover:not(:disabled){border-color:#6eba92;background:#f0faf3}
+.context-choice.correct{background:#e7f7ed;border-color:#69b78c}
+.context-choice.incorrect{background:#fff5ed;border-color:#e7bc9d}
+.context-choice:disabled{cursor:default}
+.context-feedback{padding:15px 17px;border-radius:11px;margin-top:16px;font-size:13px;line-height:1.6}
+.context-feedback p{margin:8px 0 0}
+.context-feedback.right{background:#e9f7ed;color:#2a6c4d}
+.context-feedback.wrong{background:#fff7eb;color:#9b6748}
+.context-hint-button{background:none;border:0;color:#287858;padding:12px 0 6px;font-size:12px;font-weight:900}
+.context-hint{padding:13px 16px;background:#edf7f1;border-radius:9px;color:#567d66;font-size:12px;line-height:1.7}
+.context-writing-card{background:#fff;border:1px solid #d8e8de;border-radius:18px;padding:23px;margin:17px 0}
+.context-writing-card h4{font-size:19px;color:#2c5340;margin:13px 0 7px}
+.context-writing-card>p{line-height:1.72;color:#587666;font-size:14px}
+.context-what-asking{border:1px solid #cfe5f0;background:#eff8fc;padding:15px;border-radius:12px;margin:16px 0;color:#426c7e}
+.context-what-asking strong{font-size:13px}
+.context-what-asking p{margin:6px 0 0;font-size:12px;line-height:1.7}
+.context-writing-card label{display:block;font-size:13px;font-weight:900;margin:17px 0 9px;color:#3b6250}
+.context-writing-card textarea{display:block;width:100%;min-height:166px;background:#fcfefd;color:#2b5040;border:1.5px solid #c4dece;border-radius:12px;padding:16px;font:14px/1.75 "Trebuchet MS",Arial,sans-serif;resize:vertical}
+.context-writing-card textarea:focus{outline:2px solid #489972}
+.context-writing-actions{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-top:12px;color:#738a7b;font-size:12px}
+.context-writing-actions button{background:#277c60;color:white;border:0;border-radius:10px;padding:12px 17px;font-size:13px;font-weight:900}
+.context-writing-actions button:hover{background:#175d47}
+.context-writing-feedback{margin-top:19px;border:1px solid #cbe5d3;padding:18px;border-radius:12px;background:#effaf2}
+.context-writing-feedback.revise{background:#fffaf1;border-color:#e9dbb3}
+.context-writing-feedback h5{font-size:15px;color:#26694d;margin:0 0 8px}
+.context-writing-feedback.revise h5{color:#94683d}
+.context-writing-feedback>p{font-size:12px;color:#6c8575;line-height:1.7}
+.context-writing-feedback ul{padding-left:20px;font-size:13px;color:#4e6d55}
+.context-writing-feedback li{padding:7px 0}
+.context-writing-feedback li b{display:block}
+.context-writing-feedback li span{display:block;color:#946a44;margin-top:5px;font-size:12px;line-height:1.55}
+.context-writing-feedback .context-spell-note{background:#fff;border:1px solid #e2ebe3;border-radius:9px;padding:11px;color:#6e8470}
+.context-sample{background:#fff;border:1px solid #dae8df;padding:12px;border-radius:10px}
+.context-sample summary{color:#2c7555;font-weight:900;cursor:pointer;font-size:12px}
+.context-sample p{font-size:12px;line-height:1.7;color:#577267}
+.context-celebrate,.context-score-card{display:flex;align-items:center;gap:15px;background:#e6f7ec;border:1px solid #c5e6d1;padding:19px;border-radius:15px;margin:22px 0}
+.context-celebrate>span,.context-score-card>span{font-size:35px}
+.context-celebrate>div,.context-score-card>div{flex:1}
+.context-celebrate strong,.context-score-card strong{font-size:17px;color:#2b6d4d}
+.context-celebrate p,.context-score-card p{font-size:12px;color:#5c7c68;margin:5px 0}
+.context-score-card b{font-size:22px;color:#267f5d}
+.context-backup{padding:18px;background:#fbfdfb;border:1px solid #d9e8dd;border-radius:13px}
+.context-backup p{font-size:12px;line-height:1.7;color:#607b6a}
+.context-backup-buttons{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.context-backup-buttons button,.context-backup-buttons label{display:inline-flex;align-items:center;gap:7px;background:#e7f4ec;color:#236e4f;padding:11px 15px;border:1px solid #bcdcc9;border-radius:10px;cursor:pointer;font-weight:900;font-size:12px}
+.context-backup-buttons input{display:none}
+.context-report{background:#f9fdf9;border:1px solid #d6e8d9;padding:19px;border-radius:15px;margin-top:18px}
+.context-report h3{margin:0 0 8px;color:#2d6b4e}
+.context-report p{font-size:12px;color:#6a806f}
+.context-report .context-score-card{margin:14px 0}
+.context-report a{font-size:12px;color:#237655;font-weight:900}
+@media(max-width:950px){.context-strategies{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:650px){.context-intro{flex-wrap:wrap;padding:17px}.context-intro-icon{width:49px;height:49px;font-size:25px;flex-basis:49px}.context-intro h3{font-size:20px}.context-intro .context-chips{margin-left:auto}.context-strategies{grid-template-columns:1fr}.context-reading{padding:18px 15px}.context-reading-head{flex-direction:column}.context-reading-head h3{font-size:23px}.context-paragraph{padding-left:33px;font-size:15px}.context-q,.context-writing-card{padding:17px}.context-task-heading h3{font-size:18px}.context-question-meta{font-size:9px}.context-celebrate,.context-score-card{flex-wrap:wrap}.context-celebrate>a{margin-left:50px}.context-writing-actions{align-items:flex-start;flex-wrap:wrap}}
