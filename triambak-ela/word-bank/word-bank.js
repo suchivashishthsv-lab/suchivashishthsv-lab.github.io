@@ -6,7 +6,7 @@ const TOTAL=WORDS.length;
 const blank=()=>({learned:Array(TOTAL).fill(false),cardIndex:0,studyMode:"look",recallDraft:"",recallStatus:"",spelling:{},meaning:{},spellingIndex:0,meaningIndex:0});
 let state=blank(),storageOK=true;let toastTimer;
 const byId=id=>document.getElementById(id);
-const escapeHTML=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;":"&quot;","'":"&#39;"}[c]));
+const escapeHTML=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const plain=v=>String(v??"").toLowerCase().normalize("NFKC").replace(/[^a-z]/g,"");
 function sanitize(raw){
  const result=blank();if(!raw||typeof raw!=="object")return result;
