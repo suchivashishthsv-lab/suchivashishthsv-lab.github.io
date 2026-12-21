@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#287f67">
+  <meta name="description" content="Triambak's Grade 5 Chapter 3: Learn 15 powerful vocabulary words with look, hear, say, cover, spelling and meaning practice.">
+  <title>Chapter 3: Word Bank & Spelling Lab | Triambak's ELA Explorer</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='17' fill='%23287f67'/%3E%3Ctext x='32' y='44' font-size='36' text-anchor='middle'%3E📚%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../style.css?v=3">
+  <link rel="stylesheet" href="./word-bank.css?v=1">
+  <script src="./word-bank.js?v=1" defer></script>
+</head>
+<body>
+  <header class="header word-header">
+    <a href="../" class="word-logo-link" aria-label="Back to Triambak's ELA Explorer"><span class="logo">T✦</span></a>
+    <div class="brand">Triambak's <em>ELA Explorer</em><small>Grade 5 · Chapter 3: Word Bank & Spelling Lab</small></div>
+    <div class="header-right"><span class="save-indicator" id="save-status">💾 Loading progress…</span><span class="stars" id="header-score">⭐ 0/30</span></div>
+  </header>
+  <div class="layout">
+    <aside class="sidebar word-sidebar" aria-label="Chapter navigation">
+      <div class="student"><div class="avatar">📚</div><div><strong>Word Detective</strong><small>Chapter 3 · 21 December 2026</small></div></div>
+      <p class="side-label">MY CHAPTERS</p>
+      <a href="../" class="navbtn">🏠 Learning Map</a>
+      <a href="../" class="navbtn">🔎 Chapter 1: Main Idea</a>
+      <a href="../novel-study/" class="navbtn">🎩 Chapter 2: Novel Study</a>
+      <a href="#study" class="navbtn active" aria-current="page">📚 Chapter 3: Word Bank</a>
+      <p class="side-label">CHAPTER 3 ACTIVITIES</p>
+      <a href="#study" class="navbtn">👀 Look · Hear · Say</a>
+      <a href="#spelling" class="navbtn">⌨️ Spelling Test</a>
+      <a href="#meaning" class="navbtn">🧠 Meaning Test</a>
+      <a href="#report" class="navbtn">🏆 Report & Backup</a>
+      <div class="side-progress">
+        <p><span>15 words learned</span><strong id="sidebar-learned">0/15</strong></p>
+        <div class="progress-track"><div id="sidebar-progress" style="width:0%"></div></div>
+        <small>🟢 Your learning saves in this browser.</small>
+        <div class="side-locked">🔒 Chapter 4 is locked until another lesson is added.</div>
+      </div>
+    </aside>
+    <main class="main word-main">
+      <section class="word-hero" aria-label="Chapter 3 welcome">
+        <div><span class="eyebrow">CHAPTER 03 · GRADE 5 · 21 DECEMBER 2026</span>
+          <h1>Words are your <span>superpower.</span></h1>
+          <p>Learn fifteen school-ready words, five at a time. Look, hear, say and remember. Then prove what you know in two challenges.</p>
+          <div class="hero-pills"><span>🔊 Listen & spell</span><span>🧩 Word chunks</span><span>🧠 Meanings</span></div>
+          <a class="word-start" href="#study">Start learning ↓</a>
+        </div>
+        <div class="hero-word-art" aria-hidden="true"><div>pre<span>dict</span></div><span class="art-book">📖</span><span class="art-star">✦</span></div>
+      </section>
+      <section class="word-learning" id="study">
+        <div class="word-title-row"><h2>✍️ Learn your 5 new words</h2><span id="study-counter">Word 1 of 5</span></div>
+        <div class="thin-track"><div id="study-bar" style="width:0%"></div></div>
+        <p class="word-guidance">Each set contains five words. Use the sound buttons, say the word aloud, then cover it and spell it from memory.</p>
+        <div class="set-selector" id="set-selector" aria-label="Choose a vocabulary set"></div>
+        <div id="study-card" aria-live="polite"></div>
+        <div id="study-navigation" class="study-navigation"></div>
+      </section>
+      <section class="word-tests" id="spelling">
+        <div class="section-heading"><h2>⌨️ Spelling Challenge</h2><span>15 words · Audio first</span></div>
+        <p class="word-guidance">Hear the word, read the meaning, then type the correct spelling. The word is hidden until you finish each question.</p>
+        <div id="spelling-content"></div>
+      </section>
+      <section class="word-tests" id="meaning">
+        <div class="section-heading"><h2>🧠 Meaning Challenge</h2><span>15 words · Choose wisely</span></div>
+        <p class="word-guidance">Select the correct meaning of each new word. Learn from feedback and retry a missed question.</p>
+        <div id="meaning-content"></div>
+      </section>
+      <section class="word-report" id="report">
+        <div class="section-heading"><h2>🏆 My Chapter 3 Report</h2><span>Practice that lasts</span></div>
+        <div id="report-content"></div>
+        <div class="backup-box">
+          <h3>💾 Keep your progress</h3>
+          <p>Words learned, spelling answers, meaning scores and attempts save in this browser as you go. Close and reopen on the <b>same browser/device</b> to continue. For another device, transfer a private progress-backup file.</p>
+          <div class="backup-actions">
+            <button id="download-progress" type="button">⬇️ Download Chapter 3 progress</button>
+            <label class="backuplabel" for="restore-progress">⬆️ Restore progress
+              <input id="restore-progress" type="file" accept=".json,application/json">
+            </label>
+            <button type="button" id="print-report">🖨️ Print report</button>
+          </div>
+          <p class="privacy">No account or microphone recording is required. Work is saved locally, not automatically sent to your teacher or synced to other devices.</p>
+        </div>
+      </section>
+      <div class="lock-note">🔒 Chapter 4 will be unlocked when a new lesson is added. Chapters 1 and 2 remain available.</div>
+      <footer class="footer"><span>📚 Triambak’s ELA Explorer · Word Bank & Spelling Lab · Grade 5</span><span>Same-browser progress saving · No sign-in required</span></footer>
+    </main>
+  </div>
+  <div role="status" aria-live="polite" id="toast" class="toast"></div>
+</body>
+</html>
