@@ -147,5 +147,60 @@ const R={
  c("clear distinction or comparison","while|but|different|whereas|in contrast|not the same|on the other hand","Make the difference between the concepts clear.")
 ],"An author's purpose tells why the writer created the text, such as to persuade, inform, or entertain. A narrator's point of view tells who is telling the story. For example, a first-person narrator uses I, while a third-person narrator often uses she or he.",{minimum:34})
 };
+// December 28: flexible Grade 5 verb tense and evidence-based writing rubrics.
+Object.assign(R,{
+"dec28:d28s1w1":r([
+ c("a clearly past action","yesterday|last|earlier|before|ago|walked|played|read|practiced|visited","Give one completed past action with a matching time clue."),
+ c("a present habit or fact","every|usually|often|daily|each|now|currently|practice|read|play|walk","Write a present-tense habit or fact."),
+ c("a future plan with an appropriate verb","tomorrow|next|will |going to|later|soon|future","Add one future action using will + the base verb or another correct future expression.")
+],"Yesterday, I walked to the park with my sister. Every Sunday, we play football there. Tomorrow, we will visit the park again.",{minimum:19}),
+"dec28:d28s2w1":r([
+ c("a past-time context","yesterday|last night|last sunday|last friday|before|earlier|ago","Set your story in a past time."),
+ c("one irregular past form","went|saw|ate|took|brought|wrote|found|ran|met|caught|bought|told|made|gave|came","Use an irregular past verb rather than a made-up -ed ending."),
+ c("additional irregular past verbs","went.{2,}(saw|took|brought|wrote|found|ran|ate)|saw.{2,}(went|took|brought|made|gave)|took.{2,}(saw|went|brought|wrote)|\b(went|saw|took|brought|wrote|found|ran|ate|caught|bought|told|made|gave|came)\b.{10,}\b(went|saw|took|brought|wrote|found|ran|ate|caught|bought|told|made|gave|came)\b","Include at least three different irregular past verbs, not the same one repeated."),
+ c("connected sentences about an event","then|after|later|first|finally|and|while|because","Link the events into a short story rather than a word list.")
+],"Yesterday, I went to the zoo with my cousin. We saw a sleeping lion. My cousin brought a camera, and I took a photo. Later, we ate lunch together.",{minimum:26}),
+"dec28:d28s3w1":r([
+ c("an example of simple tense","every day|every week|usually|daily|i play|i read|i walk|simple","Show a completed action or a habit with a simple-tense verb."),
+ c("an ongoing action using be and -ing","am \w+ing|is \w+ing|are \w+ing|was \w+ing|were \w+ing|will be \w+ing|progressive","Use am/is/are/was/were + an -ing form for an action in progress."),
+ c("a comparison of the meaning","while|whereas|but|in contrast|habit|ongoing|happening now|in progress|different","Explain how a simple action differs from an ongoing action.")
+],"Simple present describes a habit: I read every evening. Present progressive shows an action happening right now: I am reading a new mystery book.",{minimum:23}),
+"dec28:d28s4w1":r([
+ c("present perfect with have or has","have (finished|completed|written|done|read|eaten)|has (finished|completed|written|done|read|eaten)","Include have or has followed by a past participle."),
+ c("past perfect with had","had (finished|completed|written|done|read|eaten|studied)","Include had followed by a past participle and a past-time reference."),
+ c("future perfect with will have","will have (finished|completed|written|done|read|eaten|studied)","Include will have followed by a past participle with a future deadline."),
+ c("appropriate reference times","before|by tomorrow|by next|when|yesterday|today|already|by friday|by monday","Show when each completion happened.")
+],"I have finished today's reading assignment. Before the class began yesterday, I had completed my notes. By tomorrow evening, I will have finished my grammar homework.",{minimum:27}),
+"dec28:d28s5w1":r([
+ c("correct past tense for walked","walked|went to the library","Change walk to walked because the event happened last Sunday."),
+ c("correct past tense for chose","chose|selected|picked","Change choose to chose (or a suitable past-tense synonym)."),
+ c("correct past sequence for read","read it|was reading it","Describe the reading in a suitable past-tense form."),
+ c("explanation of grammar changes","because|past|yesterday|last sunday|tense|completed","Explain why at least two tense changes fit the time clue.")
+],"Corrected paragraph: Last Sunday, I walked to the library, chose a book, and read it on the way home. I changed walk to walked because all events happened last Sunday. I changed choose to chose because choose is an irregular verb whose past form is chose.",{minimum:33}),
+"dec28:d28s6w1":r([
+ c("a clear completed past event","last|yesterday|started|made|visited|collected|wrote|built|painted|prepared","Describe an event that already happened."),
+ c("a correct ongoing action","was \w+ing|were \w+ing|am \w+ing|are \w+ing|while|progressive","Include a progressive-tense action with the correct helping verb."),
+ c("a future plan","will |going to|tomorrow|next week|later|by friday","Describe something that has not happened yet."),
+ c("an explanation of the tense shift","because|the time changes|past|future|happened|not yet|timeline","Explain why your verbs change tense when the time changes.")
+],"Last week, our class began a science project about plants. We collected seeds and prepared small pots. While I was writing labels, my friend was adding soil. Tomorrow, we will put the pots near a window. Next week, we will measure the seedlings. The tense changes because I describe past actions and plans that have not happened yet.",{minimum:43}),
+"dec28:d28hw1":r([
+ c("past tense went","went to|travelled to|walked to|visited the library","Correct go to an appropriate past form."),
+ c("past tense found","found a book|chose a book|selected a book","Correct find to found or an accurate past-tense equivalent."),
+ c("reading in the past","read it|were reading|was reading","Describe reading as a past action."),
+ c("reason for corrections","because|past|yesterday|time clue|consistent|tense","Explain why the verb forms were changed.")
+],"Corrected paragraph: Yesterday, we went to the library, found a book, and read it together. I changed go to went and find to found because both actions happened yesterday. I also changed reading to read so the verb tenses agree.",{minimum:27}),
+"dec28:d28hw2":r([
+ c("present perfect have or has + participle","have (finished|completed|done|read|written|made)|has (finished|completed|done|read|written|made)","Describe one task completed today with have/has + the past participle."),
+ c("future perfect will have + participle","will have (finished|completed|done|read|written|made)","Describe one task that will be complete by a future deadline using will have."),
+ c("clear time clues","today|already|this morning|next week|by friday|by the end|tomorrow","Give the time frame for both actions.")
+],"Today, I have completed my spelling practice. By the end of next week, I will have finished my reading challenge.",{minimum:19}),
+"dec28:d28hw3":r([
+ c("several past-tense events","last|yesterday|wrote|made|walked|started|collected|prepared|visited|checked","Describe a short series of finished events."),
+ c("a future action with a time clue","tomorrow|next|will |going to|by friday|later","Include a future plan with a clear time reference."),
+ c("a sensible tense-change explanation","because|time|future|past|not yet|shift|different","Explain that the tense changes because the event time changes."),
+ c("a logical sequence","first|then|after|while|next|finally|and|when","Connect the sentences into a coherent story.")
+],"Last Friday, our class prepared a display about animals. I wrote short captions, and my friends drew pictures. We checked the facts and arranged the posters. Tomorrow, we will show the display to our principal. This shift to future tense makes sense because the presentation will happen tomorrow.",{minimum:35})
+});
+
 window.SuchiRubrics=R;
 })();
