@@ -48,7 +48,10 @@ const getLegacy=(source,id)=>{
 function syncLegacy(rec,value){
  const source=rec.source,id=rec.id;
  if(!source||!id)return;
- const storeKey=source==="portal"?PORTAL:source==="dec28"?"aarav-ela-dec28-v1":LEGACY;
+ // December 28 writing uses this central history store as its single source of truth.
+ // Do not overwrite the separately autosaved grammar quiz/word progress.
+ if(source==="dec28")return;
+ const storeKey=source==="portal"?PORTAL:LEGACY;
  const old=read(storeKey);
  if(source==="chapter2"){
   old.chapter2=old.chapter2||{};old.chapter2.writing=old.chapter2.writing||{};
