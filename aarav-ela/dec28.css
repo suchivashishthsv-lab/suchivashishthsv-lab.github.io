@@ -1,0 +1,127 @@
+/* 28 Dec Grade 5 Suchistyle chapter: inherits portal.css for a consistent mint/cream classroom. */
+.gram-page{width:min(1090px,calc(100% - 28px));margin:0 auto;padding:15px 0 68px;font-family:"Comic Sans MS","Nunito","Trebuchet MS",sans-serif;color:#294b3c}
+.gram-page *{box-sizing:border-box}
+.gram-top{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:10px 0 17px}
+.gram-top a{text-decoration:none;font-size:12px;font-weight:900;color:#267354}
+.gram-top .brand{font-weight:900;font-size:15px;color:#27634d}
+.gram-top .date{background:#e5f4eb;border:1px solid #cfe5d5;border-radius:30px;padding:6px 12px;color:#477961;font-size:11px;font-weight:900}
+.gram-hero{background:linear-gradient(112deg,#ddf2e5 0%,#edf8ef 62%,#fff3d5 100%);border:1px solid #c5dfd0;border-radius:24px;padding:34px 35px;display:grid;grid-template-columns:1.7fr .55fr;gap:22px;align-items:center;position:relative;overflow:hidden}
+.gram-hero small{font-weight:900;letter-spacing:.1em;font-size:11px;color:#6b947c}
+.gram-hero h1{font-size:clamp(29px,4.5vw,42px);font-weight:900;margin:9px 0;color:#235b46}
+.gram-hero p{font-size:14px;color:#607b6a;max-width:600px;line-height:1.7}
+.gram-hero .clock{font-size:clamp(72px,12vw,125px);text-align:center;filter:drop-shadow(0 13px 1px #9dc9a75a)}
+.gram-hero .actions{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:16px}
+.gram-button{border:0;border-radius:11px;background:#237a5c;color:white;padding:12px 18px;font-weight:900;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;box-shadow:0 3px 0 #1b5a43;font-size:13px;cursor:pointer}
+.gram-button:hover{background:#1e694f}
+.gram-outline{border:1px solid #bfddcc;background:white;color:#3d7455;border-radius:11px;padding:12px 17px;font-size:13px;font-weight:900;cursor:pointer}
+.gram-outline:hover{background:#edf7ef}
+.gram-mini{font-size:11px;padding:8px 12px;box-shadow:none}
+.gram-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:15px 0 25px}
+.gram-stats>div{padding:15px 17px;background:white;border:1px solid #e1e9dd;border-radius:15px;display:flex;gap:12px;align-items:center}
+.gram-stats span{font-size:30px}
+.gram-stats strong{display:block;font-size:22px;line-height:1.2}
+.gram-stats small{display:block;color:#7a8d80;font-size:11px}
+.gram-section-title{margin:25px 0 13px}
+.gram-section-title h2{margin:0 0 5px;color:#284e3b;font-size:22px}
+.gram-section-title p{font-size:12px;color:#778b7d;margin:0}
+.gram-tab{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;background:#eef2ed;border-radius:13px;margin:20px 0 16px}
+.gram-tab button{background:transparent;border:0;border-radius:9px;color:#49745d;padding:11px;font-weight:900}
+.gram-tab button[aria-selected="true"]{background:white;color:#267c55;box-shadow:0 1px 7px #426e4e22}
+.gram-banner{display:flex;align-items:center;gap:13px;padding:15px 18px;border-radius:15px;background:#fff0c9;border:1px solid #eddcaa;margin:16px 0}
+.gram-banner span{font-size:32px}
+.gram-banner strong{display:block}
+.gram-banner small{color:#7b7c69;display:block;font-size:12px}
+.gram-banner button{margin-left:auto}
+.gram-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.gram-set{background:#fff;border:1px solid #dfe9df;border-radius:17px;padding:15px;text-align:left;display:flex;align-items:center;gap:15px;min-height:103px;cursor:pointer;box-shadow:0 2px 0 #e9ede8}
+.gram-set:hover{border-color:#6eae8e;transform:translateY(-1px)}
+.gram-set>span:first-child{width:52px;height:52px;flex:0 0 52px;display:grid;place-items:center;background:#eaf6ee;border-radius:14px;font-size:28px}
+.gram-set:nth-child(3n+2)>span:first-child{background:#fff1d5}
+.gram-set:nth-child(3n+3)>span:first-child{background:#eaf1ff}
+.gram-set .copy{flex:1;min-width:0}
+.gram-set strong{font-size:14px;display:block;color:#315541}
+.gram-set small{font-size:11px;color:#809185;display:block;margin:3px 0}
+.gram-set em{font-size:11px;font-style:normal;color:#659279}
+.gram-set .state{font-size:11px;background:#eaf5e9;color:#3e8a60;border-radius:10px;padding:7px 9px;font-weight:900}
+.gram-passage{background:#fff;border:1px solid #dfe9e0;padding:20px 24px;border-radius:18px}
+.gram-back{border:0;background:transparent;color:#287452;font-size:12px;font-weight:900;padding:8px 0 16px;cursor:pointer}
+.gram-heading{display:flex;align-items:center;gap:17px;border:1px solid #cce5d3;background:#e4f3e8;border-radius:18px;padding:20px 23px;margin:0 0 17px}
+.gram-heading>span{font-size:46px}
+.gram-heading small{font-size:10px;color:#518066;font-weight:900}
+.gram-heading h1{margin:4px 0;font-size:clamp(23px,3vw,29px)}
+.gram-heading p{font-size:12px;color:#647f6b;margin:0}
+.gram-topics{display:grid;gap:16px}
+.gram-note,.gram-example,.gram-video,.gram-ixl,.gram-question,.gram-writing{border:1px solid #dbe7df;background:white;padding:20px 22px;border-radius:17px}
+.gram-note{background:#f5fbf6}
+.gram-note h3,.gram-example h3,.gram-video h3,.gram-ixl h3{font-size:16px;margin:0 0 9px}
+.gram-note p,.gram-example p{font-size:13px;color:#526c5a;line-height:1.7}
+.gram-note ul{padding-left:22px;margin:7px 0}
+.gram-note li{font-size:13px;margin:9px 0}
+.gram-example{background:#fff9eb;border-color:#f0e3bd}
+.gram-example .bad{color:#a45452;background:#fff0ec;padding:10px 12px;border-radius:9px;margin:9px 0}
+.gram-example .good{color:#257150;background:#e6f6e9;padding:10px 12px;border-radius:9px;margin:9px 0}
+.gram-resource{display:flex;align-items:center;gap:14px}
+.gram-resource>span{font-size:34px;flex:0 0 43px}
+.gram-resource .info{flex:1}
+.gram-resource p{font-size:12px;color:#758576;margin:5px 0 0}
+.gram-resource a{font-size:12px;font-weight:900;color:#247f5b}
+.gram-resource{background:#edf8f1}
+.gram-ixl{background:#fff6df;border-color:#eedeb7}
+.gram-ixl .score-fields{display:flex;gap:12px;flex-wrap:wrap;margin-top:14px}
+.gram-ixl label{font-size:11px;font-weight:900;color:#4d745e}
+.gram-ixl input{display:block;border:1px solid #cddccc;border-radius:9px;background:white;color:#284d3d;padding:8px 9px;width:115px;margin-top:6px}
+.gram-question small{font-size:10px;color:#487f61;font-weight:900;letter-spacing:.07em}
+.gram-question h3{font-size:16px;margin:9px 0 14px;line-height:1.6}
+.gram-answers{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.gram-answers button{border:1px solid #d9e5dc;padding:12px;display:flex;align-items:center;text-align:left;gap:9px;min-height:57px;border-radius:11px;background:#fafdf9;font-size:12px;cursor:pointer}
+.gram-answers button b{display:grid;place-items:center;width:29px;height:29px;background:#e5f4e9;color:#367e5a;border-radius:8px;flex:0 0 29px}
+.gram-answers button.good{background:#e5f8e9;border-color:#75be97;color:#266f48}
+.gram-answers button.bad{background:#fff0f0;border-color:#eaa7a7;color:#904344}
+.gram-answers button:disabled{opacity:1;cursor:default}
+.gram-feedback{padding:12px 14px;border-radius:12px;background:#e7f7eb;color:#336d4b;margin:12px 0 4px;font-size:12px}
+.gram-feedback.warn{background:#fff1de;color:#8e653d}
+.gram-feedback strong{display:block}
+.gram-feedback p{margin:3px 0}
+.gram-hint{font-size:11px;border:0;background:transparent;color:#287b5a;font-weight:900;cursor:pointer;padding:9px 0 0}
+.gram-hintbox{font-size:12px;background:#fff9df;padding:10px 12px;border-radius:9px;margin:10px 0 0}
+.gram-score{display:flex;justify-content:space-between;align-items:center;gap:14px;background:#e8f6ec;border-radius:13px;padding:12px 15px;color:#3e7d57}
+.gram-score strong{font-size:13px}
+.gram-score span{font-size:11px}
+.gram-words{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.gram-word{background:#fff;border:1px solid #e1e9dc;border-radius:16px;padding:17px;display:grid;gap:7px}
+.gram-word:nth-child(4n+2){background:#edf8f1}
+.gram-word:nth-child(4n+3){background:#fff8e8}
+.gram-word:nth-child(4n+4){background:#edf4fd}
+.gram-word small{font-size:10px;color:#71907c;font-weight:900}
+.gram-word h3{font-size:23px;color:#236948;margin:0}
+.gram-word .parts{display:flex;gap:4px;flex-wrap:wrap}
+.gram-word .parts span{background:white;border:1px solid #d5e2d9;border-radius:7px;padding:3px 7px;font-size:12px;color:#496d56}
+.gram-word p{font-size:12px;color:#647869;margin:2px 0}
+.gram-word .buttons{display:flex;gap:7px;margin-top:6px;flex-wrap:wrap}
+.gram-word .buttons button{border-radius:9px;border:1px solid #bbd8c7;background:white;font-size:11px;color:#307552;padding:8px 11px;font-weight:900;cursor:pointer}
+.gram-spell{max-width:760px;margin:auto;padding:25px;background:white;border:1px solid #dbe9de;border-radius:21px;text-align:center}
+.gram-spell .wordbig{font-size:clamp(35px,6vw,55px);color:#18734d;margin:14px 0;font-weight:900;line-height:1.1}
+.gram-spell .parts{display:flex;justify-content:center;gap:7px;flex-wrap:wrap}
+.gram-spell .parts span{background:#edf8ef;padding:8px 12px;border-radius:9px;border:1px solid #d9e9df;color:#305c46;font-size:23px;font-weight:900}
+.gram-spell .parts span:nth-child(even){background:#e9f3ff}
+.gram-spell p{font-size:13px;color:#5d7562}
+.gram-spell .remember{background:#fff7d8;padding:13px 15px;border-radius:10px;text-align:left;margin:18px 0;font-size:12px;color:#6b6243}
+.gram-spell .spell-entry{padding:12px 13px;border:1px solid #b9d9c7;border-radius:12px;background:#fcfffd;display:block;max-width:430px;width:100%;margin:15px auto;font-size:24px;text-align:center;color:#265c41}
+.gram-spell .badge{display:inline-flex;background:#e8f5ec;color:#3c8965;font-size:10px;font-weight:900;border-radius:40px;padding:7px 11px}
+.gram-spell .toolrow{display:flex;justify-content:center;gap:9px;flex-wrap:wrap;margin:15px 0}
+.gram-spell .toolrow button{font-size:12px}
+.gram-spell .error{font-size:12px;color:#a35f45;background:#fff1df;padding:8px 11px;border-radius:8px}
+.gram-points{margin:15px 0;display:flex;gap:8px;flex-wrap:wrap;font-size:12px;color:#638774}
+.gram-points span{background:#fff;border:1px solid #d9e6dc;padding:6px 10px;border-radius:10px}
+.gram-progressbar{height:10px;background:#e7ede7;border-radius:50px;overflow:hidden;margin:10px 0 18px}
+.gram-progressbar>span{display:block;background:#39a875;height:100%;border-radius:50px;transition:width .25s}
+.gram-report{background:white;border:1px solid #dae6da;border-radius:17px;padding:20px;margin:16px 0}
+.gram-report h3{margin:0 0 8px}
+.gram-report p{font-size:12px;color:#657e6d}
+.gram-list{display:grid;gap:8px}
+.gram-list>div{display:flex;justify-content:space-between;gap:10px;border:1px solid #e1e9df;border-radius:11px;background:#fbfdfa;padding:11px 13px;font-size:12px}
+.gram-footer{text-align:center;padding:28px 0;font-size:11px;color:#8da093}
+.gram-toast{position:fixed;right:17px;bottom:20px;padding:12px 17px;border-radius:12px;background:#1e6c50;color:white;font-weight:900;font-size:12px;box-shadow:0 8px 23px #1e574043;max-width:340px;z-index:50}
+@media(max-width:780px){.gram-page{width:calc(100% - 18px)}.gram-hero{padding:24px;grid-template-columns:1fr .3fr}.gram-hero .clock{font-size:64px}.gram-cards{grid-template-columns:1fr}.gram-words{grid-template-columns:1fr}.gram-answers{grid-template-columns:1fr}.gram-section-title h2{font-size:20px}.gram-banner{flex-wrap:wrap}.gram-banner button{margin-left:0}}
+@media(max-width:460px){.gram-hero{grid-template-columns:1fr}.gram-hero .clock{position:absolute;right:7px;top:18px;opacity:.35;font-size:68px}.gram-hero h1{font-size:32px}.gram-top .date{font-size:10px}.gram-stats{grid-template-columns:1fr}.gram-resource{align-items:flex-start}.gram-heading{padding:17px}.gram-heading>span{font-size:36px}.gram-note,.gram-question,.gram-ixl,.gram-video,.gram-example{padding:16px}.gram-spell{padding:16px}}
+@media(prefers-reduced-motion:reduce){.gram-page *{transition:none!important;animation:none!important}}
