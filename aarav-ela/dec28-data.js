@@ -148,7 +148,7 @@ const sets=[
 const homework=[
  {id:"past",icon:"📚",title:"Homework A: Time-Clue Detective",subtitle:"Mixed simple and irregular past tenses",note:"Choose accurate verbs for the timeline. Remember that did not is followed by a base verb.",skill:"simple",questions:[
  q("d28h1q1","Yesterday, Aarav ___ a story and shared it.",["wrote","written","write","writing"],0,"Wrote is the simple past of write.","Use simple past with yesterday."),
- q("d28h1q2","Every Sunday, my family ___ breakfast together.",["makes","make","made","will made"],1,"Family can be a singular collective in some usage, but 'my family make' may be uncommon in US English. A clearer sentence would use 'we make'; choose the intended habitual plural form.","Think about routines and subject agreement."),
+ q("d28h1q2","Every Sunday, my parents ___ breakfast together.",["makes","make","made","will made"],1,"Parents is plural, so simple present make matches the weekly habit.","Every Sunday is a habit, and parents is plural."),
  q("d28h1q3","Next week, we ___ our report.",["will submit","submitted","submits","submitting"],0,"Will submit is simple future.","Use will + base verb."),
  q("d28h1q4","Last year, I ___ to a new school.",["went","goed","gone","goes"],0,"Went is the simple past of go.","Irregular past."),
  q("d28h1q5","They did not ___ the bus yesterday.",["miss","missed","missing","misses"],0,"After did not, use base verb miss.","Did already marks the past."),
