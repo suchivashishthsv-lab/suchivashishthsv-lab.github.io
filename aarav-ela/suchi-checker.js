@@ -41,14 +41,14 @@ const miscues={
 };
 const newRecord=(key,opts,initial)=>({key,id:opts.id,source:opts.source||"portal",prompt:opts.question||"",guide:opts.guide||"",starter:opts.starter||"",draft:initial||"",revision:"",lastEdited:"draft",attempts:[],createdAt:new Date().toISOString(),updatedAt:new Date().toISOString()});
 const getLegacy=(source,id)=>{
- const old=source==="portal"?read(PORTAL):read(LEGACY);
+ const old=source==="portal"?read(PORTAL):source==="dec28"?read("aarav-ela-dec28-v1"):read(LEGACY);
  if(source==="chapter2")return old.chapter2?.writing?.[id]||"";
  return old.writing?.[id]||"";
 };
 function syncLegacy(rec,value){
  const source=rec.source,id=rec.id;
  if(!source||!id)return;
- const storeKey=source==="portal"?PORTAL:LEGACY;
+ const storeKey=source==="portal"?PORTAL:source==="dec28"?"aarav-ela-dec28-v1":LEGACY;
  const old=read(storeKey);
  if(source==="chapter2"){
   old.chapter2=old.chapter2||{};old.chapter2.writing=old.chapter2.writing||{};
