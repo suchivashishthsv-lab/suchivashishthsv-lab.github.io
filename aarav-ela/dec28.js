@@ -35,7 +35,7 @@ function goto(p){page=p;render();}
 function progressbar(n,max){return '<div class="gram-progressbar" role="progressbar" aria-valuenow="'+n+'" aria-valuemin="0" aria-valuemax="'+max+'"><span style="width:'+(max?Math.min(100,100*n/max):0)+'%"></span></div>';}
 function statBlock(symbol,n,label){return '<div><span>'+symbol+'</span><div><strong>'+n+'</strong><small>'+E(label)+'</small></div></div>';}
 function home(){
-const done=state.done.length,doneQ=correctCount(),totalQ=allQuestions.length;
+const done=D.sets.filter(s=>state.done.includes(s.id)).length,doneQ=correctCount(),totalQ=allQuestions.length;
 const homeSet=D.sets.find(s=>!state.done.includes(s.id))||D.sets[0];
 const items=tab==="classwork"?D.sets:D.homework;
 return '<section class="gram-hero"><div><small>28 DECEMBER 2026 · GRADE 5 ENGLISH</small><h1>Welcome to the<br>Grammar Time Machine!</h1><p>Travel between past, present and future, master tricky verb forms and collect twenty brand-new vocabulary words.</p><div class="actions"><button class="gram-button" data-action="open-set" data-set="'+homeSet.id+'">⏰ Start grammar practice</button><button class="gram-outline" data-action="words">📚 Explore 20 words</button></div></div><div class="clock">⏰📖</div></section>'+
