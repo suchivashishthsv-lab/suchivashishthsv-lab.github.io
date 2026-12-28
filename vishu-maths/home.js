@@ -3,7 +3,7 @@
 "use strict";
 const DATA=window.NK_DASHBOARD_DATA;if(!DATA||!DATA.chapters){document.querySelector("main").textContent="Could not load the learning dashboard.";return}
 const chapters=DATA.chapters;
-const state={tabs:{rounding:"classwork",measurement:"classwork"},menu:false};
+const state={tabs:{rounding:"classwork",measurement:"classwork",timemoney:"classwork"},menu:false};
 const byId=Object.fromEntries(chapters.map(c=>[c.id,c]));
 function esc(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 function read(c){try{const x=JSON.parse(localStorage.getItem(c.key)||"null");if(x&&typeof x==="object"&&x.answers)return x}catch(e){}return {answers:{},ixl:{}}}
@@ -39,7 +39,7 @@ function classwork(c,a){
  }).join("")+'</div>';
 }
 function homework(c,a){
- return '<div class="hwdate">'+(c.id==="rounding"?"📅 Homework dated 15 December 2026":"📚 Chapter 2 · Measurement Homework")+'</div>'+
+ return '<div class="hwdate">'+(c.id==="rounding"?"📅 Homework dated 15 December 2026":c.id==="measurement"?"📚 Chapter 2 · Measurement Homework":"📅 Chapter 3 · Homework dated 29 December 2026")+'</div>'+
  '<div class="chapterlist" role="region" aria-label="'+esc(c.title)+' homework missions">'+c.homework.map((h,i)=>{
  const n=done(a,h.ids),mx=h.ids.length;
  return '<article class="lrow hwrow"><div class="lrowicon" aria-hidden="true">'+h.icon+'</div><div class="lrowmain"><b>'+esc(h.title)+'</b><small>'+n+'/'+mx+' correct · '+(n===mx?"✅ Done":attempted(a,h.ids)?"🟡 In progress":"⏳ Not started")+'</small>'+prog(n,mx)+'</div><div class="lrowactions"><a href="'+hwUrl(c,i)+'" aria-label="Open homework '+esc(h.title)+'">Homework ↗</a></div></article>';
@@ -48,7 +48,7 @@ function homework(c,a){
 function card(c){
  const a=read(c).answers,ids=allIDs(c),n=done(a,ids),t=ids.length;
  const tab=state.tabs[c.id];
- return '<section class="chapter '+(c.id==="rounding"?"round":"measure")+'" id="chapter-'+c.number+'">'+
+ return '<section class="chapter '+(c.id==="rounding"?"round":c.id==="measurement"?"measure":"clock")+'" id="chapter-'+c.number+'">'+
  '<div class="chapterhead"><div><span class="chapterlabel">✦ CHAPTER '+String(c.number).padStart(2,"0")+'</span><h3>'+esc(c.title)+'</h3><p>'+esc(c.short)+'</p></div><div class="chaptericon" aria-hidden="true">'+c.icon+'</div></div>'+
  '<div class="chapterstats"><span class="total">⭐ '+n+' / '+t+' saved</span><div class="progress"><div style="width:'+Math.round(n/t*100)+'%"></div></div></div>'+
  '<div class="chaptertabs" role="tablist" aria-label="'+esc(c.title)+' activity type">'+
@@ -59,21 +59,21 @@ function card(c){
  '</section>';
 }
 function render(){
- const stats=totals(),current=nextStage(chapters[1]);
+ const stats=totals(),current=nextStage(chapters[2]);
  const last=stats.last?new Date(stats.last).toLocaleDateString("en-IN",{day:"numeric",month:"short",year:"numeric"}):"No work saved here yet";
  document.getElementById("content").innerHTML=
  '<div class="container"><div class="intro">'+
  '<section class="welcome"><span class="eyebrow">🌈 VISHU’S PERSONAL LEARNING SPACE</span><h1>Hello, <em>Vishu!</em> 👋<br>Ready for another maths adventure?</h1>'+
- '<p>Your colourful learning kingdom has two complete chapters. Study in little steps, practise with pictures, finish homework, and collect stars for your hard work.</p>'+
- '<div class="actions"><a class="primary" href="'+current.url+'">✨ Continue Chapter 2 <span aria-hidden="true">→</span></a><a class="outline" href="#chapter-1">🌈 Review Chapter 1</a></div></section>'+
+ '<p>Your colourful learning kingdom has three complete chapters. Study in little steps, practise with pictures, finish homework, and collect stars for your hard work.</p>'+
+ '<div class="actions"><a class="primary" href="'+current.url+'">✨ Continue Chapter 3 <span aria-hidden="true">→</span></a><a class="outline" href="#chapter-1">🌈 Review Chapter 1</a></div></section>'+
  '<aside class="profile" aria-label="Student profile"><div class="profilehead"><div class="avatar" aria-hidden="true">🐉</div><div><h2>Vishu</h2><small>MY STUDENT PROFILE</small><span class="profilebadge">Grade 2 · Maths Explorer</span></div></div>'+
  '<div class="profilefields"><div class="field"><small>CLASS</small><b>Grade 2</b></div><div class="field"><small>SUBJECT</small><b>Mathematics</b></div>'+
- '<div class="field"><small>LEARNING PLAN</small><b>Georgia Grade 2</b></div><div class="field current"><small>CURRENT CHAPTER</small><b>Measurement Kingdom</b></div></div></aside></div>'+
- '<div class="strip"><div class="stat"><b>📚 2</b><span>LEARNING CHAPTERS</span></div><div class="stat"><b>🏆 22</b><span>LEVELS & ADVENTURES</span></div>'+
+ '<div class="field"><small>LEARNING PLAN</small><b>Georgia Grade 2</b></div><div class="field current"><small>CURRENT CHAPTER</small><b>Time & Money Town</b></div></div></aside></div>'+
+ '<div class="strip"><div class="stat"><b>📚 3</b><span>LEARNING CHAPTERS</span></div><div class="stat"><b>🏆 32</b><span>LEVELS & ADVENTURES</span></div>'+
  '<div class="stat"><b>⭐ '+stats.answers+'</b><span>CORRECT CLUES ON THIS DEVICE</span></div><div class="stat"><b>📅 '+esc(last)+'</b><span>LAST SAVED ANSWER HERE</span></div></div>'+
  '<div class="sectionhead" id="chapters"><div><h2>My Maths Chapters</h2><p>Pick a chapter, then choose Classwork or Homework. Every level is available below.</p></div><span class="tag">SUCHISTYLE ✨</span></div>'+
  '<div class="chapters">'+chapters.map(card).join("")+'</div>'+
- '<div class="lower"><div class="bottomcard one"><div class="symbol">🎯</div><h3>What should I learn next?</h3><p>Start with <strong>'+esc(current.name)+'</strong> in Chapter 2, then watch the short video, complete the classwork, practise on IXL and try the quiz.</p><a href="'+current.url+'">Continue learning →</a></div>'+
+ '<div class="lower"><div class="bottomcard one"><div class="symbol">🎯</div><h3>What should I learn next?</h3><p>Start with <strong>'+esc(current.name)+'</strong> in Chapter 3, then watch the short video, complete the classwork, practise on IXL and try the quiz.</p><a href="'+current.url+'">Continue learning →</a></div>'+
  '<div class="bottomcard two"><div class="symbol">🔐</div><h3>For the teacher</h3><p>Your owner dashboard keeps imported progress reports encrypted on your device. To see work done on another phone, ask the parent to share a progress report from that phone.</p><a href="owner.html">Open owner progress dashboard →</a></div></div>'+
  '<div class="footer"><span>🐉 Vishu’s Number Kingdom · Suchistyle Learning</span><span>Only a student nickname appears publicly. Work stays in each browser until a report is shared.</span></div></div>';
  document.querySelector(".navitems").classList.toggle("show",state.menu);
