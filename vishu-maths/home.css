@@ -37,3 +37,20 @@ h1{font-size:clamp(37px,4vw,55px);line-height:1.1;letter-spacing:-1.9px;font-wei
 @media(max-width:550px){header{height:67px}.nav{padding:0 13px}.brandicon{width:38px;height:38px;font-size:24px;border-radius:13px}.brandtext{font-size:13px}.brandtext small{font-size:8px}.ownerlink{font-size:0;padding:9px}.ownerlink svg{width:18px}.container{padding:0 13px}.intro{margin:18px 0 13px;gap:11px}.welcome{padding:26px 20px;min-height:0;border-radius:22px}.welcome h1{font-size:37px}.welcome p{font-size:12px}.actions .primary,.actions .outline{flex:1;justify-content:center;font-size:11px;padding:12px 9px}.profile{padding:20px;border-radius:22px}.avatar{height:62px;width:62px;font-size:34px;border-radius:20px}.profilehead h2{font-size:23px}.profilefields{grid-template-columns:repeat(2,1fr);gap:8px}.field{padding:10px}.field b{font-size:12px}.strip{grid-template-columns:repeat(2,1fr);gap:9px;margin:14px 0 35px}.stat{padding:15px;border-radius:17px}.stat b{font-size:22px}.sectionhead h2{font-size:24px}.sectionhead p{font-size:11px}.sectionhead .tag{font-size:9px;padding:7px 9px}.chapters{margin-bottom:30px}.chapter{border-radius:22px}.chapterhead{padding:18px}.chapterhead h3{font-size:22px}.chaptericon{width:65px;height:65px;font-size:42px;border-radius:20px}.chapterstats{padding:0 18px 16px}.chapterbody{padding:3px 12px 16px}.chaptertabs{padding:13px}.chapterlist{max-height:458px}.lrowmain b{font-size:11px}.lrowmain small{font-size:9px}.lrowactions a{padding:7px 7px;font-size:9px}.lower{grid-template-columns:1fr;gap:10px;margin-bottom:25px}.bottomcard{padding:20px}.footer{display:none}.mobilebar{position:fixed;bottom:0;left:0;right:0;z-index:85;display:grid;grid-template-columns:repeat(4,1fr);padding:7px 2px max(8px,env(safe-area-inset-bottom));background:#fff;border-top:1px solid var(--line);box-shadow:0 -5px 18px #839db123}.mobilebar a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:#8394a5;font-size:9px;font-weight:900}.mobilebar a span{font-size:20px}.mobilebar a.active{color:#c95889}}
 @media print{.ownerlink,.menu,.mobilebar,.chaptertabs,.actions{display:none!important}.chapterlist{overflow:visible;max-height:none}.chapters{grid-template-columns:1fr 1fr}header{position:static}.footer{display:none}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+/* Chapter 3 — warm clock and treasure card, unified with prior two chapters */
+.chapters{grid-template-columns:repeat(3,minmax(0,1fr));align-items:stretch}
+.chapter.clock{border-color:#f2dcaf;background:#fffefa}
+.chapter.clock .chapterhead{background:linear-gradient(120deg,#fff8e4,#fff1f7 66%,#f4fdff)}
+.chapter.clock .chapterlabel{color:#b7843e}
+.chapter.clock .chapterstats .total{color:#b7843e}
+.chapter.clock .chapterstats .progress>div{background:#e5b669}
+.chapter.clock .chaptertabs button.active{background:#fff0d3;color:#a9772f}
+.chapter.clock .micro div{background:#e4b56b}
+.chapter.clock .chapterfooter a{color:#ae8549}
+.chapter.clock .chaptericon{background:#fffdf6}
+.chapter.clock .lrowactions a:nth-child(2){background:#fff9ea;border-color:#f7e5b8;color:#ac8949}
+@media(max-width:1200px){.chapters{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:1050px){.navitems{display:none;position:absolute;top:75px;left:12px;right:12px;flex-direction:column;align-items:stretch;padding:10px;background:#fff;border-radius:18px;box-shadow:0 16px 40px #7a8eaa29;border:1px solid var(--line)}.navitems.show{display:flex}.navitems a{text-align:left;padding:12px}.menu{display:block}}
+@media(max-width:820px){.chapters{grid-template-columns:1fr}}
+@media(max-width:550px){.mobilebar{grid-template-columns:repeat(5,minmax(0,1fr))}.mobilebar a{font-size:8px}}
