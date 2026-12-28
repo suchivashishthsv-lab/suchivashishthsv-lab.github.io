@@ -5,7 +5,7 @@ const DATA=window.NK_DASHBOARD_DATA;
 const VAULTKEY="nkVishuOwnerEncryptedVaultV1";
 const LEGACY={rounding:"vishuMathTeacherReportV1",measurement:"vishuMeasurementTeacherSnapshotV1"};
 const byId=Object.fromEntries(DATA.chapters.map(c=>[c.id,c]));
-const viewTabs={rounding:"classwork",measurement:"classwork"};
+const viewTabs={rounding:"classwork",measurement:"classwork",timemoney:"classwork"};
 let secretKey=null,saltBytes=null,vault=null,idleTimer=null;
 const $=id=>document.getElementById(id);
 const enc=new TextEncoder(),dec=new TextDecoder();
@@ -50,12 +50,12 @@ async function persist(){
 async function migration(){
  let changed=false,migrated=0;
  for(const c of DATA.chapters){
-  const existing=sread(LEGACY[c.id]);
+  const existing=LEGACY[c.id]?sread(LEGACY[c.id]):null;
   if(!vault.reports[c.id]&&valid(c,existing)){vault.reports[c.id]=clean(c,existing);changed=true;migrated++;}
  }
  if(changed){
   await persist();
-  for(const c of DATA.chapters){if(valid(c,sread(LEGACY[c.id])))localStorage.removeItem(LEGACY[c.id]);}
+  for(const c of DATA.chapters){if(LEGACY[c.id]&&valid(c,sread(LEGACY[c.id])))localStorage.removeItem(LEGACY[c.id]);}
  }
  return migrated;
 }
@@ -94,7 +94,7 @@ async function openVault(){
    if(pass!==$('pass2').value)throw Error("The two password entries are different.");
    saltBytes=crypto.getRandomValues(new Uint8Array(16));
    secretKey=await derive(pass,saltBytes);
-   vault={v:1,reports:{rounding:null,measurement:null},createdAt:new Date().toISOString()};
+   vault={v:1,reports:{rounding:null,measurement:null,timemoney:null},createdAt:new Date().toISOString()};
    await persist();
   }
   $('pass').value="";$('pass2').value="";
@@ -102,6 +102,9 @@ async function openVault(){
   $('locked').classList.add('hidden');$('dashboard').classList.remove('hidden');
   $('vaultMessage').textContent=migrated?"✅ "+migrated+" previously saved report(s) moved into the encrypted owner view.":"🔐 Owner reports are encrypted on this device. Student answers stay in their own browsers.";
   draw();arm();
+  if(location.hash.startsWith("#t=")){
+    try{await importReport(location.href);history.replaceState(null,"",location.pathname);}catch(err){$('importStatus').textContent="⚠️ "+String(err.message||err);}
+  }
  }catch(e){
   secretKey=null;saltBytes=null;vault=null;
   $('loginError').textContent=e?.name==="OperationError"?"That password is incorrect. Please try again.":String(e.message||"Couldn't unlock the dashboard.");
@@ -162,7 +165,7 @@ function draw(){
   const st=chapterStats(c,vault.reports[c.id]);a.correct+=st.correct;a.total+=st.total;a.mastered+=st.mastered;a.homework+=st.h;a.homeworkTotal+=st.htotal;return a;
  },{correct:0,total:0,mastered:0,homework:0,homeworkTotal:0});
  $('stats').innerHTML=[
-  ['📁',reports.length+'/2','CHAPTER REPORTS RECEIVED'],
+  ['📁',reports.length+'/'+DATA.chapters.length,'CHAPTER REPORTS RECEIVED'],
   ['⭐',overall.correct+(overall.total?'/'+overall.total:''),'CORRECT ANSWERS REPORTED'],
   ['🏆',overall.mastered,'LEVELS MASTERED'],
   ['🏠',overall.homework+(overall.homeworkTotal?'/'+overall.homeworkTotal:''),'HOMEWORK ANSWERS CORRECT']
@@ -195,7 +198,7 @@ function draw(){
 function extractSnapshot(link){
  let v=String(link||"").trim();if(!v||v.length>16000)throw Error("Please paste a complete progress report link.");
  let h=v.includes("#")?v.slice(v.lastIndexOf("#")+1):v;
- h=h.replace(/^(r|m)=/,"");
+ h=h.replace(/^(r|m|t)=/,"");
  if(!/^[A-Za-z0-9_-]{10,12000}$/.test(h))throw Error("This doesn't look like a valid progress report link.");
  const bytes=b64ToBytes(h);
  const d=JSON.parse(dec.decode(bytes));
