@@ -5,8 +5,8 @@ const LEGACY="aarav-ela-adventure-v1";
 const PORTAL="aarav-ela-portal-v1";
 const escapeHTML=v=>String(v??"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;");
 const norm=v=>String(v||"").toLowerCase().replace(/[’]/g,"'").replace(/\s+/g," ").trim();
-const read=k=>{try{return JSON.parse(localStorage.getItem(k)||"null")||{};}catch{return {};}};
-const save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));}catch{}};
+const read=k=>ELADevice.read(k);
+const save=(k,v)=>ELADevice.save(k,v);
 const state=read(KEY);
 state.version=2;
 state.responses=state.responses&&typeof state.responses==="object"?state.responses:{};
@@ -74,7 +74,6 @@ function recordFor(opts){
  rec.starter=opts.starter||rec.starter||"";
  rec.sample=opts.sample||rubricOf(key)?.sample||rec.sample||"";
  if(!rec.createdAt)rec.createdAt=new Date().toISOString();
- save(KEY,state);
  return rec;
 }
 function makeCriteria(opts,key){
@@ -244,7 +243,7 @@ function render(opts){
  '<div class="sc-guide"><strong>(What is the question asking?)</strong><p>'+escapeHTML(guidance)+'</p>'+(rec.starter?'<small>Sentence starter: '+escapeHTML(rec.starter)+'</small>':"")+'</div>'+
  '<label class="sc-label" for="sc-draft-'+id+'">✍️ Student Response</label>'+
  '<textarea id="sc-draft-'+id+'" class="sc-answer" rows="6" data-sc-field="draft" placeholder="Write in complete sentences. Give relevant details and evidence when needed.">'+escapeHTML(rec.draft)+'</textarea>'+
- '<div class="sc-actions"><span>💾 Saved on this device · '+history.length+' submitted attempt'+(history.length===1?"":"s")+'</span>'+
+ '<div class="sc-actions"><span>💾 '+escapeHTML(ELADevice.status())+' · '+history.length+' submitted attempt'+(history.length===1?"":"s")+'</span>'+
  '<button class="sc-check-button" data-sc-check="'+id+'">'+(history.length?"Check Again":"Check My Answer")+' ✨</button></div>'+
  '<div class="sc-status" role="status"></div>'+
  (history.length?feedback(rec):"")+'</section>';
@@ -259,7 +258,7 @@ function onInput(e){
  const field=target.dataset.scField;
  rec[field]=target.value;rec.lastEdited=field;rec.updatedAt=new Date().toISOString();
  save(KEY,state);syncLegacy(rec,target.value);
- const status=root.querySelector(".sc-status");if(status){status.textContent="Saved ✓";status.style.display="block";}
+ const status=root.querySelector(".sc-status");if(status){status.textContent=ELADevice.status();status.style.display="block";}
 }
 function onClick(e){
  const btn=e.target?.closest?.("[data-sc-check]");
@@ -289,7 +288,7 @@ function onClick(e){
 }
 function attempts(key){return state.responses[key]?.attempts?.length||0;}
 function records(){return JSON.parse(JSON.stringify(state.responses));}
-function showTeacherLink(){return localStorage.getItem("suchi-ed-teacher-passphrase-v1")?'<a class="sc-teacher-link" href="./teacher.html" title="Local teacher report">🔒 Teacher</a>':"";}
+function showTeacherLink(){return ELADevice.read("suchi-ed-teacher-passphrase-v1").hash?'<a class="sc-teacher-link" href="./teacher.html" title="Local teacher report">🔒 Teacher</a>':"";}
 function reload(){const updated=read(KEY);state.responses=updated?.responses&&typeof updated.responses==="object"?updated.responses:{};}
 document.addEventListener("input",onInput);
 document.addEventListener("click",onClick,true);

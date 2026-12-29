@@ -4,14 +4,12 @@ const D=window.AARAV_DEC28;
 const root=document.getElementById("dec28-root");
 if(!D||!window.SuchiChecker||!root){if(root)root.textContent="Could not load the lesson. Refresh this page.";return;}
 const KEY="aarav-ela-dec28-v1";
-const BASE_KEY="aarav-ela-adventure-v1";
-const PORTAL_KEY="aarav-ela-portal-v1";
 const E=x=>String(x??"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;");
 const initial=()=>({answers:{},attempts:{},words:{},ixl:{},done:[],tab:"classwork",updatedAt:null});
-let state=initial();
-try{const prev=JSON.parse(localStorage.getItem(KEY)||"null");if(prev&&typeof prev==="object")state={...initial(),...prev};}catch{}
+let state=ELADevice.read(KEY);
+Object.assign(state,{...initial(),...state});
 state.answers=state.answers||{};state.attempts=state.attempts||{};state.words=state.words||{};state.ixl=state.ixl||{};state.done=Array.isArray(state.done)?state.done:[];
-let page="home",tab=state.tab||"classwork",activeSet="simple",wordIndex=0,spellStage="look",spellError="",hintOpen={},toast="",toastTimer,spellText="";
+let page=new URLSearchParams(location.search).get("view")==="progress"?"progress":"home",tab=state.tab||"classwork",activeSet="simple",wordIndex=0,spellStage="look",spellError="",hintOpen={},toast="",toastTimer,spellText="";
 const allSets=[...D.sets,...D.homework];
 const allQuestions=allSets.flatMap(s=>s.questions||[]);
 const allWriting=[...D.sets.flatMap(s=>s.writing||[]),...D.writing];
@@ -26,8 +24,7 @@ const setCorrect=s=>(s.questions||[]).filter(correct).length;
 const wordMastered=()=>D.words.filter(w=>state.words[w.word]?.mastered).length;
 const firstUnmastered=()=>{const x=D.words.findIndex(w=>!state.words[w.word]?.mastered);return x===-1?0:x;};
 const wordByIndex=()=>D.words[wordIndex];
-const readJSON=k=>{try{return JSON.parse(localStorage.getItem(k)||"null")||{};}catch{return {};}};
-const store=()=>{try{state.updatedAt=new Date().toISOString();localStorage.setItem(KEY,JSON.stringify(state));}catch{}};
+const store=()=>{state.updatedAt=new Date().toISOString();ELADevice.save(KEY,state);};
 const notify=s=>{toast=s;const el=document.querySelector(".gram-toast");if(el)el.textContent=s;else render(false);clearTimeout(toastTimer);toastTimer=setTimeout(()=>{toast="";document.querySelector(".gram-toast")?.remove()},3600)};
 function speak(text){if(!("speechSynthesis" in window))return notify("Read-aloud is unavailable in this browser.");speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(text);u.lang="en-US";u.rate=.88;speechSynthesis.speak(u);}
 function letters(text){if(!("speechSynthesis" in window))return notify("Letter audio is unavailable here.");speechSynthesis.cancel();[...text].forEach(letter=>{const u=new SpeechSynthesisUtterance(letter);u.lang="en-US";u.rate=.7;speechSynthesis.speak(u)})}
@@ -36,16 +33,19 @@ function progressbar(n,max){return '<div class="gram-progressbar" role="progress
 function statBlock(symbol,n,label){return '<div><span>'+symbol+'</span><div><strong>'+n+'</strong><small>'+E(label)+'</small></div></div>';}
 function home(){
 const done=D.sets.filter(s=>state.done.includes(s.id)).length,doneQ=correctCount(),totalQ=allQuestions.length;
-const homeSet=D.sets.find(s=>!state.done.includes(s.id))||D.sets[0];
+const pending=setById[state.resumeSet];
+const homeSet=(pending&&!state.done.includes(pending.id)?pending:null)||D.sets.find(s=>!state.done.includes(s.id))||D.sets[0];
+const partial=homeSet.questions.some(q=>q.id in state.answers);
+const nAnswered=Object.keys(state.answers).length;
 const items=tab==="classwork"?D.sets:D.homework;
-return '<section class="gram-hero"><div><small>28 DECEMBER 2026 · GRADE 5 ENGLISH</small><h1>Welcome to the<br>Grammar Time Machine!</h1><p>Travel between past, present and future, master tricky verb forms and collect twenty brand-new vocabulary words.</p><div class="actions"><button class="gram-button" data-action="open-set" data-set="'+homeSet.id+'">⏰ Start grammar practice</button><button class="gram-outline" data-action="words">📚 Explore 20 words</button></div></div><div class="clock">⏰📖</div></section>'+
-'<section class="gram-stats">'+statBlock("🌟",done+"/6","Grammar sets completed")+statBlock("📚",wordMastered()+"/20","Vocabulary words mastered")+statBlock("✅",doneQ+"/"+totalQ,"Practice questions correct")+'</section>'+
+return '<section class="gram-hero"><div><small>28 DECEMBER 2026 · GRADE 5 ENGLISH</small><h1>Welcome to the<br>Grammar Time Machine!</h1><p>Travel between past, present and future, master tricky verb forms and collect twenty brand-new vocabulary words.</p><div class="actions"><button class="gram-button" data-action="open-set" data-set="'+homeSet.id+'">⏰ '+(partial?"Continue practice":"Start grammar practice")+'</button><button class="gram-outline" data-action="words">📚 Explore 20 words</button></div></div><div class="clock">⏰📖</div></section>'+
+'<section class="gram-stats">'+statBlock("🌟",done+"/6","Grammar sets completed")+statBlock("📚",wordMastered()+"/20","Vocabulary words mastered")+statBlock("✅",doneQ+"/"+totalQ,"Correct · "+nAnswered+" answered")+'</section>'+
 '<div class="gram-section-title"><h2>28 December lesson</h2><p>One detailed grammar topic, separated into clear subtopics and independent homework.</p></div>'+
 '<div class="gram-tab" role="tablist"><button role="tab" aria-selected="'+(tab==="classwork")+'" data-tab="classwork">📕 Classwork sets</button><button role="tab" aria-selected="'+(tab==="homework")+'" data-tab="homework">🏠 Homework assignments</button></div>'+
 '<section class="gram-banner"><span>🌱</span><div><strong>20 new vocabulary words</strong><small>Look, hear, say, cover, spell and use each word in a sentence.</small></div><button class="gram-button gram-mini" data-action="words">Open word bank</button></section>'+
-'<section class="gram-cards">'+items.map((s,i)=>'<button class="gram-set" data-action="open-set" data-set="'+s.id+'"><span>'+s.icon+'</span><span class="copy"><strong>'+E(s.title)+'</strong><small>'+E(s.subtitle)+'</small><em>'+setCorrect(s)+' / '+s.questions.length+' correct'+(s.duration?' · '+E(s.duration):"")+'</em></span><span class="state">'+(state.done.includes(s.id)?"✓ Done":"Start")+'</span></button>').join("")+'</section>'+
+'<section class="gram-cards">'+items.map((s,i)=>'<button class="gram-set" data-action="open-set" data-set="'+s.id+'"><span>'+s.icon+'</span><span class="copy"><strong>'+E(s.title)+'</strong><small>'+E(s.subtitle)+'</small><em>'+setCorrect(s)+' / '+s.questions.length+' correct'+(s.duration?' · '+E(s.duration):"")+'</em></span><span class="state">'+(state.done.includes(s.id)?"✓ Done":s.questions.some(q=>q.id in state.answers)?"Continue":"Start")+'</span></button>').join("")+'</section>'+
 (tab==="homework"?'<section class="gram-banner"><span>✍️</span><div><strong>Homework Writing Studio</strong><small>Three independent writing tasks with highlighted Student Response and five-part feedback.</small></div><button class="gram-button gram-mini" data-action="homework-writing">Start writing</button></section>':'<section class="gram-banner"><span>🏆</span><div><strong>Grammar Mastery: 10-question challenge</strong><small>Set 6 checks everything from irregular verbs to tense consistency.</small></div><button class="gram-button gram-mini" data-action="open-set" data-set="challenge">Open challenge</button></section>')+
-'<section class="gram-passage" style="margin-top:16px"><strong>📅 Earlier lessons are safe.</strong><p style="font-size:12px;color:#6b8774;margin:7px 0">Your 20 December Word Detective and earlier chapters remain available on the main homepage. The new 28 December practice has its own saved progress.</p><a href="./" class="gram-outline" style="display:inline-block;text-decoration:none">← Back to all lessons</a></section>';
+'<section class="gram-passage" style="margin-top:16px"><strong>📅 Visit earlier lessons.</strong><p style="font-size:12px;color:#6b8774;margin:7px 0">Find Word Detective and both earlier chapters on the main page. Your backup includes every lesson.</p><a href="./" class="gram-outline" style="display:inline-block;text-decoration:none">← Back to all lessons</a></section>';
 }
 function setPage(){
 const s=setById[activeSet];if(!s)return home();
@@ -67,7 +67,7 @@ first.map((q,i)=>question(q,i)).join("")+
 ixlCard(skill,s.skill||"simple")+
 second.map((q,i)=>question(q,Math.ceil(qs.length/2)+i)).join("")+
 (w?'<div class="gram-section-title"><h2>✍️ Written explanation</h2><p>Write in your own words. After checking, revise using the five feedback boxes.</p></div>'+writeCard(w):"")+
-'<section class="gram-score"><div><strong>'+n+' / '+qs.length+' correct in this set</strong><span>All practice is saved on this browser</span></div><button class="gram-button gram-mini" data-action="complete-set" data-set="'+s.id+'">'+(state.done.includes(s.id)?"✓ Completed":"Mark set complete")+'</button></section>'+
+'<section class="gram-score"><div><strong>'+n+' / '+qs.length+' correct in this set</strong><span>Open Backups to save a copy of all your work</span></div><button class="gram-button gram-mini" data-action="complete-set" data-set="'+s.id+'">'+(state.done.includes(s.id)?"✓ Completed":"Mark set complete")+'</button></section>'+
 '<div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center"><button class="gram-outline" data-action="home">← Lesson dashboard</button>'+(isLesson&&D.sets.indexOf(s)<D.sets.length-1?'<button class="gram-button" data-action="open-set" data-set="'+D.sets[D.sets.indexOf(s)+1].id+'">Next grammar set →</button>':"")+'</div></div>';
 }
 function videoCard(which){
@@ -121,18 +121,26 @@ return '<button class="gram-back" data-action="home">‹ Back to lessons</button
 '<section class="gram-stats">'+statBlock("✅",answered+"/"+total,"Correct questions")+statBlock("📚",wordMastered()+"/20","Words mastered")+statBlock("✍️",attempted+"/9","Writing tasks checked")+'</section>'+
 '<section class="gram-report"><h3>Classwork and homework sets</h3><div class="gram-list">'+allSets.map(s=>'<div><strong>'+E(s.title)+'</strong><span>'+setCorrect(s)+' / '+s.questions.length+' · '+(state.done.includes(s.id)?"✓ Done":"Open")+'</span></div>').join("")+'</div></section>'+
 '<section class="gram-report"><h3>IXL SmartScores</h3><div class="gram-list">'+Object.keys(D.skills).map(k=>'<div><strong>'+E(D.skills[k].name)+'</strong><span>'+E(state.ixl[k]?.answered||"0")+' questions · '+E(state.ixl[k]?.score||"—")+' SmartScore</span></div>').join("")+'</div></section>'+
-'<section class="gram-report"><h3>Keep your progress safe</h3><p>Answers and the detailed writing-checker history are saved only in this browser. They do not automatically sync between devices. Use Download backup or Restore backup.</p><div style="display:flex;gap:10px;flex-wrap:wrap"><button class="gram-button gram-mini" data-action="export">↓ Download full backup</button><button class="gram-outline gram-mini" data-action="import">↑ Restore backup</button><input id="import-file" type="file" hidden accept=".json,application/json"></div></section>';
+'<section class="gram-report"><h3>Keep your progress safe</h3><p>Answers and the detailed writing-checker history are saved only in this browser. They do not automatically sync between devices. Use Download backup or Restore backup.</p><div style="display:flex;gap:10px;flex-wrap:wrap"><button class="gram-button gram-mini" data-action="export">↓ Download full backup</button><button class="gram-outline gram-mini" data-action="import">↑ Restore backup</button></div></section>';
 }
 function shell(body){
-return '<div class="gram-page"><header class="gram-top"><a class="brand" href="./">🌿 Suchi-ed • Aarav</a><div style="display:flex;align-items:center;gap:9px">'+(window.SuchiChecker.teacherLink?.()||"")+'<span class="date">28 DEC 2026</span></div></header>'+body+'<div class="gram-footer">🦊 Every careful revision makes your writing stronger. · Suchistyle · Grade 5 English</div></div>'+(toast?'<div class="gram-toast" role="status">'+E(toast)+'</div>':"");
+return '<div class="gram-page"><header class="gram-top"><a class="brand" href="./">🌿 Suchi-ed • Aarav</a><div style="display:flex;align-items:center;gap:9px">'+(window.SuchiChecker.teacherLink?.()||"")+'<span class="date">28 DEC 2026</span><button class="top-link" data-action="progress">My progress</button></div></header>'+ELADevice.bar()+body+'<div class="gram-footer">🦊 Every careful revision makes your writing stronger. · Suchistyle · Grade 5 English</div></div>'+(toast?'<div class="gram-toast" role="status">'+E(toast)+'</div>':"");
 }
 function render(top=true){
 const oldY=window.scrollY;
 const b=page==="home"?home():page==="set"?setPage():page==="words"?wordsPage():page==="spelling"?spellingPage():page==="writing"?writingsPage():reportPage();
-root.innerHTML=shell(b);
+root.innerHTML=shell(b);ELADevice.refresh();
 if(top)window.scrollTo({top:0,behavior:"instant"});else window.scrollTo({top:oldY,behavior:"instant"});
 }
-function openSet(id){if(!setById[id])return;activeSet=id;page="set";render();}
+function openSet(id){
+ const set=setById[id];if(!set)return;
+ activeSet=id;page="set";state.resumeSet=id;tab=state.tab=D.homework.includes(set)?"homework":"classwork";store();render();
+ const next=set.questions.find(q=>!correct(q));
+ if(set.questions.some(q=>q.id in state.answers)){
+   const el=next?document.getElementById("q-"+next.id):document.querySelector(".sc-shell,.gram-score");
+   el?.scrollIntoView({block:"center"});
+ }
+}
 function finishSet(id){
 const s=setById[id];if(!s)return;
 const n=setCorrect(s),needsWrite=!!s.writing?.length,checked=!needsWrite||s.writing.every(w=>window.SuchiChecker.attempts("dec28:"+w.id)>0);
@@ -145,30 +153,15 @@ function submitSpell(){
 const item=wordByIndex();if(!item)return;
 const typed=document.getElementById("spelling-entry")?.value.trim().toLowerCase()||"";
 if(typed===item.word.toLowerCase()){
+ if(state.spellDrafts)state.spellDrafts[item.word]="";
  state.words[item.word]={...(state.words[item.word]||{}),mastered:true,completedAt:new Date().toISOString()};
  store();spellStage="mastered";spellError="";spellText="";render(false);notify("Correct! Word mastered. 🌟");
 }else{spellError=typed?"Not quite. Listen to the letters or look at the word again.":"Type your spelling before checking.";spellText=typed;render(false);}
 }
-function openWord(i){wordIndex=Math.max(0,Math.min(19,i));spellStage="look";spellError="";spellText="";page="spelling";render();}
+function openWord(i){wordIndex=Math.max(0,Math.min(19,i));spellText=state.spellDrafts?.[wordByIndex().word]||"";spellStage=spellText?"cover":"look";spellError="";page="spelling";render();}
 function nextWord(){
 if(wordIndex>=19){page="words";render();notify("Word practice complete. You can review any word!");}
 else openWord(wordIndex+1);
-}
-function exportBackup(){
-const bundle={version:4,dec28:state,checker:readJSON(window.SuchiChecker.saveKey),portal:readJSON(PORTAL_KEY),legacy:readJSON(BASE_KEY),exportedAt:new Date().toISOString()};
-const blob=new Blob([JSON.stringify(bundle,null,2)],{type:"application/json"}),url=URL.createObjectURL(blob);
-const a=document.createElement("a");a.href=url;a.download="aarav-ela-28dec-full-progress.json";a.click();setTimeout(()=>URL.revokeObjectURL(url),1500);notify("All lesson and writing records downloaded. ✓");
-}
-async function importBackup(file){
-if(!file)return;
-try{
-const obj=JSON.parse(await file.text());if(!obj.dec28||typeof obj.dec28.answers!=="object"||!obj.dec28.words)throw Error("not valid");
-state={...initial(),...obj.dec28};store();
-if(obj.checker&&typeof obj.checker.responses==="object"){localStorage.setItem(window.SuchiChecker.saveKey,JSON.stringify(obj.checker));window.SuchiChecker.reload();}
-if(obj.portal&&typeof obj.portal==="object")localStorage.setItem(PORTAL_KEY,JSON.stringify(obj.portal));
-if(obj.legacy&&typeof obj.legacy==="object")localStorage.setItem(BASE_KEY,JSON.stringify(obj.legacy));
-page="progress";render();notify("Progress and writing attempts restored successfully.");
-}catch{notify("This file does not contain a valid December 28 progress backup.");}
 }
 document.addEventListener("click",function(e){
 const el=e.target.closest("button");if(!el||!root.contains(el))return;
@@ -191,17 +184,17 @@ if(action==="cover"){spellStage="cover";spellText="";spellError="";render();retu
 if(action==="look-again"){spellStage="look";render();return;}
 if(action==="check-spell"){submitSpell();return;}
 if(action==="next-word"){nextWord();return;}
-if(action==="export"){exportBackup();return;}
-if(action==="import"){document.getElementById("import-file")?.click();return;}
+if(action==="export")return ELADevice.download();
+if(action==="import")return ELADevice.showDialog();
 });
 document.addEventListener("input",function(e){
 const t=e.target;if(!root.contains(t))return;
 if(t.dataset.ixl&&t.dataset.field){
 const id=t.dataset.ixl;state.ixl[id]={...(state.ixl[id]||{}),[t.dataset.field]:t.value};store();
 }
-if(t.id==="spelling-entry")spellText=t.value;
+if(t.id==="spelling-entry"){spellText=t.value;(state.spellDrafts??={})[wordByIndex().word]=t.value;store();}
 });
 document.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target?.id==="spelling-entry"){e.preventDefault();submitSpell()}});
-document.addEventListener("change",async e=>{if(e.target?.id==="import-file")await importBackup(e.target.files?.[0]);});
+
 render();
 })();

@@ -10,7 +10,7 @@ const LEGACY_KEY="aarav-ela-adventure-v1";
 const TTL=20*60*1000;
 const PBKDF2_ITERATIONS=180000;
 const clean=v=>String(v??"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;");
-const read=k=>{try{return JSON.parse(localStorage.getItem(k)||"null")||{};}catch{return {};}};
+const read=k=>ELADevice.read(k);
 let unlocked=false;
 let selectedSource="all",filterQuery="";
 function gateTemplate(){

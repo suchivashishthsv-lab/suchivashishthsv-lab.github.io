@@ -5,11 +5,11 @@ const host=document.getElementById("chapter2-root");
 if(!D||!host){if(host)host.textContent="Chapter content could not load. Please reload the page.";return;}
 const STORAGE="aarav-ela-adventure-v1";
 const fresh=()=>({answers:{},attempts:{},done:[],writing:{},known:[],ixl:{},homeworkDone:false,updatedAt:""});
-const readBase=()=>{try{return JSON.parse(localStorage.getItem(STORAGE)||"{}")||{};}catch{return {};}};
+const readBase=()=>ELADevice.read(STORAGE);
 let rootData=readBase();
-let progress={...fresh(),...(rootData.chapter2||{})};
+let progress=rootData.chapter2={...fresh(),...(rootData.chapter2||{})};
 progress.answers=progress.answers||{};progress.writing=progress.writing||{};progress.done=Array.isArray(progress.done)?progress.done:[];progress.known=Array.isArray(progress.known)?progress.known:[];progress.ixl=progress.ixl||{};progress.attempts=progress.attempts||{};
-let view="home", level=0, quizStep=0, hintOpen={}, wordOpen={}, writingChecked={}, message="",messageTimeout;
+let view="home", level=0, quizStep=Math.max(0,Math.min(9,Number(progress.quizStep)||0)), hintOpen={}, wordOpen={}, writingChecked={}, message="",messageTimeout;
 const skillIds=Object.fromEntries(D.skills.map(x=>[x.id,x]));
 const allQ=[...D.guide,...D.texts.persuade.questions,...D.texts.inform.questions,...D.texts.first.questions,...D.texts.third.questions,...D.compareQuestions,...D.finalQuiz,...D.homework.questions];
 const vocabQ=[
@@ -35,9 +35,9 @@ const pct=()=>Math.round(progress.done.length/D.lessons.length*100);
 const firstUnfinished=()=>{const x=D.lessons.findIndex(t=>!progress.done.includes(t.id));return x<0?0:x;};
 const username=()=>rootData.name||"Aarav";
 function save(){
- let updated=readBase();
- updated.chapter2={...progress,updatedAt:new Date().toISOString()};
- try{localStorage.setItem(STORAGE,JSON.stringify(updated));rootData=updated;}catch{}
+ progress.updatedAt=new Date().toISOString();
+ rootData.chapter2=progress;
+ ELADevice.save(STORAGE,rootData);
 }
 function speak(text){
  if(!("speechSynthesis" in window))return flash("Read-aloud is not available in this browser.");
@@ -102,11 +102,11 @@ function navBtn(id,icon,title){
 function frame(inner){
  const pp=pct();
  return '<div class="ela-app"><aside class="sidebar"><a class="brand" href="./index.html" style="text-decoration:none"><span class="logo-circle">🦊</span><span><strong>aarav\'s</strong><small>ELA ADVENTURE</small></span></a><div class="sidebar-section">MY WORLD</div><nav aria-label="Main navigation">'+
- '<a href="./index.html"><span class="em">🏠</span>Home & Chapter 1</a>'+
+ '<a href="./index.html"><span class="em">🏠</span>All lessons</a>'+
  '<button class="ch2-nav '+(view==="home"?"active":"")+'" data-view="home"><span>🎭</span>Chapter 2</button>'+
  navBtn("words","📚","New Word Bank")+navBtn("quiz","⚡","Mini Quiz")+navBtn("homework","📬","Homework")+navBtn("progress","🏅","My Progress")+
  '</nav><div class="side-bottom"><div class="side-challenge"><span>🌟</span><strong>Chapter 2: '+pp+'%</strong><p>Every author has a purpose and a perspective.</p><div class="meter"><span style="width:'+pp+'%"></span></div></div><p class="sidebar-note">Your Chapter 1 learning is still saved.</p></div></aside>'+
- '<main class="main"><header class="topbar"><div class="topbar-left"><span class="today-tag">🎭 CHAPTER 2 · GRADE 5 ELA</span></div><div class="topbar-right">'+window.SuchiChecker.teacherLink()+'<div class="star-total">⭐ '+stars()+' new stars</div><button class="profile" data-view="progress"><span>🦊</span><strong>'+E(username())+'</strong><small>⌄</small></button></div></header>'+
+ '<main class="main"><header class="topbar"><div class="topbar-left"><span class="today-tag">🎭 CHAPTER 2 · GRADE 5 ELA</span></div><div class="topbar-right">'+window.SuchiChecker.teacherLink()+'<div class="star-total">⭐ '+stars()+' new stars</div><button class="profile" data-view="progress"><span>🦊</span><strong>'+E(username())+'</strong><small>⌄</small></button></div></header>'+ELADevice.bar()+
  inner+'<footer class="page-footer"><span>💜 Aarav\'s personal Suchistyle learning world</span><span>Progress saves to this browser</span></footer></main>'+
  '<nav class="mobile-nav" aria-label="Mobile navigation"><a href="./index.html"><span>🏠</span><small>Home</small></a>'+[['home','🎭','Learn'],['words','📚','Words'],['quiz','⚡','Quiz'],['homework','📬','Work']].map(x=>'<button class="'+(view===x[0]?"active":"")+'" data-view="'+x[0]+'"><span>'+x[1]+'</span><small>'+x[2]+'</small></button>').join("")+'</nav>'+
  (message?'<div class="ch2-toast" role="status">'+E(message)+'</div>':"")+'</div>';
@@ -189,18 +189,18 @@ function quizPage(){
  (completed===10?'<div class="celebration"><div>🎉</div><h2>Chapter 2 Quiz Superstar!</h2><p>You answered all ten correctly.</p></div>':"")+'</section></div>';
 }
 function reportPage(){
- return '<div class="content-page"><div class="page-intro"><span>📈 CHAPTER 2 LEARNING REPORT</span><h1>Look at your progress, '+E(username())+'!</h1><p>All scores and responses are saved locally in this browser. You can export a backup containing BOTH chapters.</p></div>'+
+ return '<div class="content-page"><div class="page-intro"><span>📈 CHAPTER 2 LEARNING REPORT</span><h1>Look at your progress, '+E(username())+'!</h1><p>All scores and responses are saved locally in this browser. The full backup includes both chapters and all dated lessons.</p></div>'+
  '<div class="ch2-progress-head"><div><span>🎭 CHAPTER 2</span><h2>'+pct()+'% completed</h2><p>'+progress.done.length+' of 5 levels finished</p><div class="meter" style="width:min(400px,80vw)"><span style="width:'+pct()+'%"></span></div></div><div class="report-stars">⭐<strong>'+stars()+'</strong><small>stars</small></div></div>'+
  '<div class="ch2-stats"><div><span>✅</span><strong>'+rightCount()+'</strong><small>Correct answers</small></div><div><span>✍️</span><strong>'+Object.values(progress.writing).filter(Boolean).length+'</strong><small>Written answers</small></div><div><span>📚</span><strong>'+progress.known.length+'/10</strong><small>New words learned</small></div><div><span>📬</span><strong>'+(progress.homeworkDone?"Done":"Open")+'</strong><small>Homework</small></div></div>'+
  '<div class="section-heading"><h2>My mission badges</h2></div><div class="ch2-checklist">'+D.lessons.map(l=>'<div><span>'+l.emoji+'</span><strong>'+E(l.name)+'</strong><span>'+(progress.done.includes(l.id)?"✓ Complete":"Not yet finished")+'</span></div>').join("")+'</div>'+
  '<div class="section-heading"><h2>My IXL record</h2></div><div class="ch2-report-list">'+D.skills.map(sk=>'<div><strong>'+E(sk.name)+'</strong><span>Questions '+E(progress.ixl[sk.id]?.answered||0)+' · SmartScore '+E(progress.ixl[sk.id]?.score||"—")+'</span></div>').join("")+'</div>'+
- '<section class="report-actions" style="margin-top:24px"><div><h3>Save your learning</h3><p>Download a backup of Chapters 1 and 2, or restore it on another browser. This is not an online account and cannot automatically sync devices.</p></div><div><button data-export="1" class="primary">Download backup ↓</button><button data-restore="1" class="outline">Restore backup ↑</button><input type="file" id="restore-file-ch2" accept="application/json,.json" style="display:none"></div></section>'+
+ '<section class="report-actions" style="margin-top:24px"><div><h3>Save your learning</h3><p>Download one file for all lessons. Open Backups to recover an earlier save or add work from another browser.</p></div><div><button data-export="1" class="primary">Download backup ↓</button><button data-restore="1" class="outline">Restore backup ↑</button><input type="file" id="restore-file-ch2" accept="application/json,.json" style="display:none"></div></section>'+
  '<section class="report-skill" style="margin-top:22px"><h3>Teacher review</h3><p>The writing checker offers immediate suggestions so you can revise your ideas and supporting evidence independently.</p><button data-copy="1" class="outline">Copy written responses</button></section></div>';
 }
 function render(top=true){
  const y=window.scrollY;
  const html=view==="home"?dashboard():view==="lesson"?lessonPage():view==="words"?wordsPage():view==="homework"?homeworkPage():view==="quiz"?quizPage():reportPage();
- host.innerHTML=frame(html);
+ host.innerHTML=frame(html);ELADevice.refresh();
  if(top)window.scrollTo(0,0);else window.scrollTo(0,y);
 }
 document.addEventListener("click",function(ev){
@@ -218,14 +218,10 @@ document.addEventListener("click",function(ev){
  if(t.hasAttribute("data-check-write")){writingChecked[t.dataset.checkWrite]=true;render(false);return;}
  if(t.hasAttribute("data-word-flip")){wordOpen[t.dataset.wordFlip]=!wordOpen[t.dataset.wordFlip];render(false);return;}
  if(t.hasAttribute("data-word-learn")){let w=t.dataset.wordLearn;progress.known=progress.known.includes(w)?progress.known.filter(x=>x!==w):[...progress.known,w];save();render(false);return;}
- if(t.hasAttribute("data-quiz-step")){quizStep=Math.max(0,Math.min(9,Number(t.dataset.quizStep)));render(false);return;}
+ if(t.hasAttribute("data-quiz-step")){quizStep=Math.max(0,Math.min(9,Number(t.dataset.quizStep)));progress.quizStep=quizStep;save();render(false);return;}
  if(t.hasAttribute("data-hw-done")){progress.homeworkDone=true;save();render(false);flash("Homework marked complete! 📬");return;}
- if(t.hasAttribute("data-export")){
- const whole=readBase();whole.chapter2=progress;
- const blob=new Blob([JSON.stringify({version:3,progress:whole,writingChecker:JSON.parse(localStorage.getItem(window.SuchiChecker.saveKey)||"{}"),exported:new Date().toISOString()},null,2)],{type:"application/json"});
- const link=document.createElement("a"),url=URL.createObjectURL(blob);link.href=url;link.download="aarav-ela-chapters-1-and-2-backup.json";link.click();setTimeout(()=>URL.revokeObjectURL(url),1500);flash("Both chapters backed up successfully! ✅");return;
- }
- if(t.hasAttribute("data-restore")){document.getElementById("restore-file-ch2")?.click();return;}
+ if(t.hasAttribute("data-export"))return ELADevice.download();
+ if(t.hasAttribute("data-restore"))return ELADevice.showDialog();
  if(t.hasAttribute("data-copy")){
  const text=Object.entries(progress.writing).map(([id,answer])=>id+"\n"+answer).join("\n\n");
  if(navigator.clipboard)navigator.clipboard.writeText("Aarav, Chapter 2 responses:\n\n"+text).then(()=>flash("Answers copied!")).catch(()=>flash("Use Download backup instead."));
@@ -237,14 +233,6 @@ document.addEventListener("input",function(ev){
  if(t.hasAttribute("data-write")){progress.writing[t.dataset.write]=t.value;save();return;}
  if(t.hasAttribute("data-ixl")){const id=t.dataset.ixl,field=t.dataset.ixlField;progress.ixl[id]={...(progress.ixl[id]||{}),[field]:t.value};save();return;}
 });
-document.addEventListener("change",async function(ev){
- if(ev.target.id!=="restore-file-ch2")return;
- const file=ev.target.files?.[0];if(!file)return;
- try{
-  const obj=JSON.parse(await file.text()),previous=obj.progress||obj.legacy;
-  if(!previous||typeof previous!=="object"||!previous.chapter2||!previous.chapter2.answers||!Array.isArray(previous.chapter2.done))throw Error("invalid");
-  localStorage.setItem(STORAGE,JSON.stringify(previous));rootData=previous;progress={...fresh(),...previous.chapter2};if(obj.writingChecker&&typeof obj.writingChecker.responses==="object"){localStorage.setItem(window.SuchiChecker.saveKey,JSON.stringify(obj.writingChecker));window.SuchiChecker.reload();}render();flash("Both chapters and writing feedback restored! 🎉");
- }catch{flash("This is not a valid Chapter 2 backup file.");}
-});
+
 render();
 })();

@@ -9,9 +9,9 @@ const grammarQuestions=[
 const questionsById=Object.fromEntries([...allQuestions,...grammarQuestions].map(q=>[q.id,q]));
 const key="aarav-ela-adventure-v1";
 const blank=()=>({name:"Aarav",answers:{},attempts:{},writing:{},known:[],done:[],ixl:{},homeworkDone:false,spelling:{},updatedAt:""});
-let store=blank();
-try{const found=JSON.parse(localStorage.getItem(key)||"null");if(found&&typeof found==="object")store={...blank(),...found};}catch{}
-let screen="home",mission=0,quizIndex=0,profileOpen=false,hints={},flips={},checked={},toast="",lastToastTimer=null;
+let store=ELADevice.read(key);
+Object.assign(store,{...blank(),...store});
+let screen="home",mission=0,quizIndex=Math.max(0, Math.min(9,Number(store.quizIndex)||0)),profileOpen=false,hints={},flips={},checked={},toast="",lastToastTimer=null;
 const missions=[
  {id:"guide",name:"The Main Idea Map",tag:"Learn the clue-finding trick",emoji:"🧭",time:"10 min",color:"mint"},
  {id:"garden",name:"Mission 1: Garden Mystery",tag:"Read and find the big message",emoji:"🌻",time:"16 min",color:"peach"},
@@ -25,7 +25,7 @@ const correctCount=()=>[...allQuestions,...grammarQuestions].filter(q=>store.ans
 const totalStars=()=>correctCount()*10+store.done.length*35+store.known.length*5+(store.homeworkDone?80:0);
 const percent=()=>Math.round(store.done.length/missions.length*100);
 const nextMission=()=>{const i=missions.findIndex(m=>!store.done.includes(m.id));return i<0?0:i;};
-const save=()=>{try{store.updatedAt=new Date().toISOString();localStorage.setItem(key,JSON.stringify(store));}catch{}};
+const save=()=>{store.updatedAt=new Date().toISOString();ELADevice.save(key,store)};
 const notify=msg=>{toast=msg;const el=$(".toast");if(el)el.textContent=msg;else render(false);clearTimeout(lastToastTimer);lastToastTimer=setTimeout(()=>{toast="";const current=$(".toast");if(current)current.remove();},3600)};
 const speak=txt=>{if(!("speechSynthesis" in window))return notify("Read-aloud is not supported in this browser.");speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(txt);u.rate=.91;u.lang="en-US";speechSynthesis.speak(u)};
 const passageContent=p=>p.title+". "+p.paragraphs.join(" ");
@@ -62,8 +62,8 @@ function shell(inner){
  '<aside class="sidebar"><button class="brand" data-screen="home"><span class="logo-circle">🦊</span><span><strong>aarav\'s</strong><small>ELA ADVENTURE</small></span></button><div class="sidebar-section">MY WORLD</div><nav aria-label="Main navigation">'+
  navMarkup("home","🏠","Home")+navMarkup("chapter","🗺️","Chapter 1")+
  '<a class="ch2-nav-link" href="./chapter2.html"><span>🎭</span>Chapter 2 <b class="nav-check">NEW</b></a>'+navMarkup("wordbank","📚","Word Bank")+navMarkup("quiz","⚡","Mini Quiz")+navMarkup("homework","📬","Homework")+navMarkup("progress","🏅","My Progress")+
- '</nav><div class="side-bottom"><div class="side-challenge"><span>🌟</span><strong>Today\'s goal</strong><p>Find the message behind the details.</p><div class="meter"><span style="width:'+progress+'%"></span></div></div><p class="sidebar-note">A little reading each day makes a big difference.</p></div></aside>'+
- '<main class="main"><header class="topbar"><div class="topbar-left"><span class="today-tag">📚 GRADE 5 ENGLISH</span><span class="today-date">15 December 2026</span></div><div class="topbar-right">'+window.SuchiChecker.teacherLink()+'<div class="star-total">⭐ '+score+' stars</div><button class="profile" data-profile="true"><span>🦊</span><strong>'+esc(store.name)+'</strong><small>⌄</small></button></div></header>'+
+ '<a href="./" class="ch2-nav-link">All lessons</a></nav><div class="side-bottom"><div class="side-challenge"><span>🌟</span><strong>Today\'s goal</strong><p>Find the message behind the details.</p><div class="meter"><span style="width:'+progress+'%"></span></div></div><p class="sidebar-note">A little reading each day makes a big difference.</p></div></aside>'+
+ '<main class="main"><header class="topbar"><div class="topbar-left"><span class="today-tag">📚 GRADE 5 ENGLISH</span><span class="today-date">15 December 2026</span></div><div class="topbar-right">'+window.SuchiChecker.teacherLink()+'<div class="star-total">⭐ '+score+' stars</div><button class="profile" data-profile="true"><span>🦊</span><strong>'+esc(store.name)+'</strong><small>⌄</small></button></div></header>'+ELADevice.bar()+
  inner+'<footer class="page-footer"><span>💜 Made for '+esc(store.name)+'\'s reading journey</span><span>Suchistyle · One chapter at a time</span></footer></main>'+
  '<nav class="mobile-nav" aria-label="Mobile navigation">'+[['home','🏠','Home'],['chapter','🗺️','Learn'],['chapter2','🎭','Ch. 2'],['wordbank','📚','Words'],['homework','📬','Work']].map(a=>'<button class="'+(screen===a[0]?"active":"")+'" data-screen="'+a[0]+'"><span>'+a[1]+'</span><small>'+a[2]+'</small></button>').join("")+'</nav>'+
  (profileOpen?'<div class="modal-backdrop"><div class="profile-modal" role="dialog" aria-modal="true"><button class="close-modal" data-close-modal="true">✕</button><div class="modal-mascot">🦊</div><h2>Welcome, reader!</h2><p>No login needed. Your name here is only a browser profile label, not a synced account.</p><label>Your name<input id="profile-name" maxlength="28" value="'+esc(store.name)+'"></label><button class="primary" data-save-profile="true">Save my name</button><button class="subtle" data-screen="progress">Manage saved progress →</button></div></div>':"")+
@@ -109,12 +109,12 @@ function homework(){
  ixlCard(3)+'<section class="mission-finish"><div><h3>Ready to submit?</h3><p>Check your answers. Homework completion saves on this browser. Download your report to share with your teacher.</p></div><div class="finish-actions"><button class="primary" data-homeworkdone="true">'+(store.homeworkDone?"✓ Homework completed":"Mark homework done ✅")+'</button><button class="outline" data-screen="progress">View saved work</button></div></section></div></div>';
 }
 function report(){
- return '<div class="content-page"><div class="page-intro"><span>📈 MY LEARNING REPORT</span><h1>Look how far you\'ve come!</h1><p>Scores, writing and IXL activity save in this browser. Download a backup for another device.</p></div><section class="report-hero"><div><span>🦊 AARAV\'S ADVENTURE</span><h2>'+percent()+'% of Chapter 1</h2><p>'+store.done.length+' of 5 missions completed</p><div class="meter"><span style="width:'+percent()+'%"></span></div></div><div class="report-stars">⭐<strong>'+totalStars()+'</strong><small>stars</small></div></section><div class="report-grid"><div>✅<strong>'+correctCount()+' / '+(allQuestions.length+grammarQuestions.length)+'</strong><span>correct quiz answers</span></div><div>✍️<strong>'+Object.values(store.writing).filter(Boolean).length+'</strong><span>responses started</span></div><div>📚<strong>'+store.known.length+' / 10</strong><span>words mastered</span></div><div>📬<strong>'+(store.homeworkDone?"Done":"In progress")+'</strong><span>homework</span></div></div><section class="report-skill"><h3>My IXL activity log</h3><div>'+ixl.map(x=>'<div><span>'+esc(x.label)+'</span><strong>'+esc(store.ixl[x.level]?.answered||"0")+' Q · '+esc(store.ixl[x.level]?.score||"—")+' SS</strong></div>').join("")+'</div></section><section class="report-actions"><div><h3>📦 Save and move progress</h3><p>Progress is stored only in this browser, not an online student account. Download a backup and restore it on another device. Automatic cross-device sync is not available.</p></div><div><button class="primary" data-export="true">Download backup ↓</button><button class="outline" data-restore="true">Restore backup ↑</button><input id="restore-file" type="file" accept=".json,application/json" class="upload-hidden"></div></section><section class="report-skill"><h3>Teacher review notes</h3><p>Use the instant writing feedback to improve your sentences and explain your evidence. Different clear explanations are welcome.</p><button class="outline" data-copywriting="true">Copy written responses</button></section></div>';
+ return '<div class="content-page"><div class="page-intro"><span>📈 MY LEARNING REPORT</span><h1>Look how far you\'ve come!</h1><p>Scores, writing and IXL activity save in this browser. Download a backup for another device.</p></div><section class="report-hero"><div><span>🦊 AARAV\'S ADVENTURE</span><h2>'+percent()+'% of Chapter 1</h2><p>'+store.done.length+' of 5 missions completed</p><div class="meter"><span style="width:'+percent()+'%"></span></div></div><div class="report-stars">⭐<strong>'+totalStars()+'</strong><small>stars</small></div></section><div class="report-grid"><div>✅<strong>'+correctCount()+' / '+(allQuestions.length+grammarQuestions.length)+'</strong><span>correct quiz answers</span></div><div>✍️<strong>'+Object.values(store.writing).filter(Boolean).length+'</strong><span>responses started</span></div><div>📚<strong>'+store.known.length+' / 10</strong><span>words mastered</span></div><div>📬<strong>'+(store.homeworkDone?"Done":"In progress")+'</strong><span>homework</span></div></div><section class="report-skill"><h3>My IXL activity log</h3><div>'+ixl.map(x=>'<div><span>'+esc(x.label)+'</span><strong>'+esc(store.ixl[x.level]?.answered||"0")+' Q · '+esc(store.ixl[x.level]?.score||"—")+' SS</strong></div>').join("")+'</div></section><section class="report-actions"><div><h3>📦 Save and move progress</h3><p>Use this browser again to see your answers. Download a full backup to keep all lessons safe or to switch devices.</p></div><div><button class="primary" data-export="true">Download backup ↓</button><button class="outline" data-restore="true">Restore backup ↑</button></div></section><section class="report-skill"><h3>Teacher review notes</h3><p>Use the instant writing feedback to improve your sentences and explain your evidence. Different clear explanations are welcome.</p><button class="outline" data-copywriting="true">Copy written responses</button></section></div>';
 }
 function render(scrollTop=true){
  const old=window.scrollY;
  const html=screen==="home"?home():screen==="chapter"?missionPage():screen==="wordbank"?wordBank():screen==="quiz"?quizPage():screen==="homework"?homework():report();
- $("#root").innerHTML=shell(html);
+ $("#root").innerHTML=shell(html);ELADevice.refresh();
  if(scrollTop)window.scrollTo({top:0,behavior:"instant"});else window.scrollTo({top:old,behavior:"instant"});
 }
 document.addEventListener("click",e=>{
@@ -127,15 +127,15 @@ document.addEventListener("click",e=>{
  if(t.hasAttribute("data-hint")){hints[t.dataset.hint]=!hints[t.dataset.hint];return render(false);}
  if(t.hasAttribute("data-flip")){flips[t.dataset.flip]=!flips[t.dataset.flip];return render(false);}
  if(t.hasAttribute("data-wordknown"))return toggleKnown(t.dataset.wordknown);
- if(t.hasAttribute("data-quiz-index")){quizIndex=Math.min(9,Math.max(0,Number(t.dataset.quizIndex)));return render(false);}
+ if(t.hasAttribute("data-quiz-index")){quizIndex=Math.min(9,Math.max(0,Number(t.dataset.quizIndex)));store.quizIndex=quizIndex;save();return render(false);}
  if(t.hasAttribute("data-homeworkdone")){store.homeworkDone=true;save();render(false);return notify("Homework marked complete! 📬");}
  if(t.hasAttribute("data-check")){checked[t.dataset.check]=true;return render(false);}
  if(t.hasAttribute("data-speak")){const id=t.dataset.speak;if(id.startsWith("q:"))return speak(questionsById[id.slice(2)]?.question||"");if(id.startsWith("word:")){const w=words.find(x=>x.word===id.slice(5));return speak(w?w.word+". "+w.meaning:"");}if(id.startsWith("writing:")){const w=[...garden.writing,...water.writing,...homeworkPassage.writing].find(x=>x.id===id.slice(8));return speak(w?.prompt||"");}if(id.startsWith("passage:")){const p={garden,water,homework:homeworkPassage}[id.slice(8)];return speak(p?passageContent(p):"");}}
  if(t.hasAttribute("data-profile")){profileOpen=true;return render(false);}
  if(t.hasAttribute("data-close-modal")){profileOpen=false;return render(false);}
  if(t.hasAttribute("data-save-profile")){store.name=$("#profile-name").value.trim()||"Aarav";profileOpen=false;save();return render(false);}
- if(t.hasAttribute("data-export")){const blob=new Blob([JSON.stringify({version:3,progress:store,writingChecker:JSON.parse(localStorage.getItem(window.SuchiChecker.saveKey)||"{}"),createdAt:new Date().toISOString()},null,2)],{type:"application/json"});const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download="aarav-ela-progress-backup.json";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);return notify("Progress backup downloaded ✅");}
- if(t.hasAttribute("data-restore"))return $("#restore-file")?.click();
+ if(t.hasAttribute("data-export"))return ELADevice.download();
+ if(t.hasAttribute("data-restore"))return ELADevice.showDialog();
  if(t.hasAttribute("data-copywriting")){const text=Object.entries(store.writing).map(([k,v])=>k+":\n"+v).join("\n\n");navigator.clipboard?.writeText("AARAV ELA REPORT\n"+text).then(()=>notify("Written responses copied ✅")).catch(()=>notify("Please use Download backup instead."));return;}
  if(t.hasAttribute("data-spell-check")){const defs={s1:"initiative",s2:"evidence",s3:"conserve"};const id=t.dataset.spellCheck,got=(store.spelling?.[id]||"").trim().toLowerCase();const el=$("#spell-"+id);if(el)el.textContent=got===defs[id]?"🎉 Correct! You spelled "+defs[id]+" beautifully.":"Try again. Tap the Word Bank cards for a clue.";return;}
 });
@@ -144,5 +144,5 @@ document.addEventListener("input",e=>{const t=e.target;
  if(t.matches("[data-ixl]"))return saveIxl(t.dataset.ixl,t.dataset.field,t.value);
  if(t.matches("[data-spell-input]")){store.spelling=store.spelling||{};store.spelling[t.dataset.spellInput]=t.value;return save();}
 });
-document.addEventListener("change",async e=>{if(e.target.id!=="restore-file")return;const f=e.target.files[0];if(!f)return;try{const obj=JSON.parse(await f.text());const progressData=obj.progress||obj.legacy;if(!progressData||!progressData.answers||!Array.isArray(progressData.done))throw Error("invalid");store={...blank(),...progressData};save();if(obj.writingChecker&&typeof obj.writingChecker.responses==="object"){localStorage.setItem(window.SuchiChecker.saveKey,JSON.stringify(obj.writingChecker));window.SuchiChecker.reload();}render();notify("Progress and writing feedback restored successfully 🎉");}catch{notify("That is not a valid Aarav ELA backup file.");}});
+
 render();
