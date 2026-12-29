@@ -9,22 +9,19 @@
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='17' fill='%23287f67'/%3E%3Ctext x='32' y='44' font-size='36' text-anchor='middle'%3E📚%3C/text%3E%3C/svg%3E">
   <link rel="stylesheet" href="../style.css?v=3">
   <link rel="stylesheet" href="./word-bank.css?v=3">
+  <link rel="stylesheet" href="../grove.css?v=1">
   <script src="./context-clues-data.js?v=1" defer></script>
   <script src="./word-bank.js?v=3" defer></script>
   <script src="./context-clues-runtime.js?v=1" defer></script>
 </head>
 <body>
-  <header class="header word-header">
-    <a href="../" class="word-logo-link" aria-label="Back to Triambak's ELA Explorer"><span class="logo">T✦</span></a>
-    <div class="brand">Triambak's <em>ELA Explorer</em><small>Grade 5 · Chapter 3: Word Bank & Spelling Lab</small></div>
-    <div class="header-right"><span class="save-indicator" id="save-status">💾 Loading progress…</span><span class="stars" id="header-score">⭐ 0/30</span></div>
-  </header>
+  <header class="header grove-header"><a class="grove-brand" href="../" aria-label="Suchi-ed home"><span class="grove-logo" aria-hidden="true">📖</span><span>Suchi-<em>ed</em><small>Triambak · Grade 5 ELA</small></span></a><nav class="grove-topnav" aria-label="Main navigation"><a href="../">⌂ Home</a><a href="../#learn">▤ Reading</a><a href="#study" aria-current="page">▣ Word bank</a><a href="../#report">▥ My progress</a></nav><div class="header-right"><span class="save-indicator" id="save-status">💾 Loading progress…</span><span class="stars" id="header-score">⭐ 0/30</span><span class="grove-profile"><span aria-hidden="true">🦊</span>Triambak</span></div></header>
   <div class="layout">
     <aside class="sidebar word-sidebar" aria-label="Chapter navigation">
       <div class="student"><div class="avatar">📚</div><div><strong>Word Detective</strong><small>Chapter 3 · 21 December 2026</small></div></div>
       <p class="side-label">MY CHAPTERS</p>
       <a href="../" class="navbtn">🏠 Learning Map</a>
-      <a href="../" class="navbtn">🔎 Chapter 1: Main Idea</a>
+      <a href="../#learn" class="navbtn">🔎 Chapter 1: Main Idea</a>
       <a href="../novel-study/" class="navbtn">🎩 Chapter 2: Novel Study</a>
       <a href="#study" class="navbtn active" aria-current="page">📚 Chapter 3: Word Bank</a>
       <p class="side-label">CHAPTER 3 ACTIVITIES</p>
@@ -40,7 +37,7 @@
         <div class="side-locked">🔒 Chapter 4 is locked until another lesson is added.</div>
       </div>
     </aside>
-    <main class="main word-main">
+    <main class="main word-main"><a class="grove-back" href="../">‹ My lessons</a>
       <section class="word-hero" aria-label="Chapter 3 welcome">
         <div><span class="eyebrow">CHAPTER 03 · GRADE 5 · 21 DECEMBER 2026</span>
           <h1>Words are your <span>superpower.</span></h1>
@@ -50,7 +47,7 @@
         </div>
         <div class="hero-word-art" aria-hidden="true"><div>pre<span>dict</span></div><span class="art-book">📖</span><span class="art-star">✦</span></div>
       </section>
-      <section class="word-learning" id="study">
+      <section class="grove-activity-list" aria-label="Choose an activity"><h2>Activities</h2><p>Pick any step. Your answers stay saved when you come back.</p><div class="grove-activity-grid"><a class="grove-step" href="#study"><span>🌱</span><div><small>Step 1</small><b>Learn 15 vocabulary words</b></div><span>Open →</span></a><a class="grove-step" href="#spelling"><span>✍️</span><div><small>Step 2</small><b>Spelling challenge</b></div><span>Open →</span></a><a class="grove-step" href="#meaning"><span>💡</span><div><small>Step 3</small><b>Meaning challenge</b></div><span>Open →</span></a><a class="grove-step" href="#context-clues"><span>🔎</span><div><small>Step 4</small><b>The Honking BookBot: context clues</b></div><span>Open →</span></a><a class="grove-step" href="#report"><span>🏆</span><div><small>Step 5</small><b>Report and backup</b></div><span>Open →</span></a></div></section><section class="word-learning" id="study">
         <div class="word-title-row"><h2>✍️ Learn your 5 new words</h2><span id="study-counter">Word 1 of 5</span></div>
         <div class="thin-track"><div id="study-bar" style="width:0%"></div></div>
         <p class="word-guidance">Each set contains five words. Use the sound buttons, say the word aloud, then cover it and spell it from memory.</p>

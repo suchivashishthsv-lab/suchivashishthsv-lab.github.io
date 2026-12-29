@@ -1,0 +1,93 @@
+
+/* Story Grove classroom presentation. Content and saved-answer code are retained. */
+:root{--teal:#245bd9;--deep:#142c49;--mint:#e8f0ff;--sky:#eaf2fd;--bg:#f4f7fc;--muted:#596e85;--line:#dde6ef;--radius:20px;font-family:"Nunito","Segoe UI","Trebuchet MS",Arial,sans-serif;color:#142c49}
+body{background:#f4f7fc;color:var(--deep);line-height:1.65}
+body [hidden]{display:none!important}
+a{color:#245bd9}
+.header{height:auto;min-height:83px;padding:15px max(24px,calc((100vw - 1220px)/2));gap:24px;background:#fff;border-bottom:1px solid #dfe7f0;backdrop-filter:none;flex-wrap:wrap;position:sticky;top:0;z-index:100}
+.grove-brand{display:flex;align-items:center;gap:9px;text-decoration:none;flex-shrink:0;color:#16314f;font-size:24px;font-weight:900;letter-spacing:-1px}
+.grove-brand .grove-logo{font-size:34px;line-height:1;letter-spacing:0}.grove-brand em{font-style:normal;color:#245bd9}.grove-brand small{display:block;font-size:11px;color:#5f7287;letter-spacing:0;line-height:1.3;font-weight:650}
+.grove-topnav{display:flex;align-items:center;gap:9px;flex:1;justify-content:center;flex-wrap:wrap}
+.grove-topnav a,.grove-topnav button{font:inherit;font-size:14px;font-weight:800;line-height:1.3;border:0;background:transparent;padding:12px 13px;color:#3f536b;border-radius:13px;text-decoration:none;white-space:nowrap}
+.grove-topnav a:hover,.grove-topnav button:hover,.grove-topnav [aria-current]{background:#e7effe;color:#235bd5}
+body[data-grove-screen="home"] .grove-topnav .home-nav,body[data-grove-screen="learn"] .grove-topnav .lesson-nav,body[data-grove-screen="mission"] .grove-topnav .lesson-nav,body[data-grove-screen="report"] .grove-topnav .report-nav{background:#e7effe;color:#235bd5}
+.header-right{margin-left:0;gap:12px;flex:0 0 auto}.stars{background:#fff7d9;border:1px solid #f1e2ac;color:#895c13;padding:9px 15px;font-weight:850;font-size:14px}.save-indicator{color:#26724e;font-size:11px}
+.grove-profile{font-size:13px;font-weight:900;align-items:center;display:flex;gap:8px;color:#234565;white-space:nowrap}.grove-profile span{display:grid;place-items:center;background:#e8efff;width:38px;height:38px;border-radius:50%;font-size:23px}
+.layout{display:flex;flex-direction:column;max-width:1280px;width:100%;margin:0 auto;align-items:stretch}
+.sidebar,.novel-sidebar,.word-sidebar{width:100%;max-width:100%;flex:0 0 auto;min-height:0;position:relative;top:auto;display:flex!important;align-items:center;gap:8px;overflow-x:auto;white-space:nowrap;padding:10px 30px 6px;background:transparent;border:0;scrollbar-width:thin}
+.sidebar .student,.sidebar .side-label,.sidebar .side-progress,.sidebar>a[href="../"],.sidebar>a[href="../#learn"],.sidebar>a[href="../novel-study/"],.sidebar>a[href="../word-bank/"],.sidebar>button[data-screen="home"],.sidebar>button[data-screen="report"],.sidebar>button[data-screen="learn"],.sidebar>a[href="./novel-study/"],.sidebar>a[href="./word-bank/"]{display:none!important}
+body[data-grove-screen="home"] .sidebar,body[data-grove-screen="report"] .sidebar{display:none!important}
+.sidebar .navbtn{width:auto;flex:0 0 auto;min-height:39px;display:flex;align-items:center;padding:9px 13px;border:1px solid #e0e7f1;border-radius:11px;text-decoration:none;background:#fff;color:#37516a;gap:7px;font-weight:750;font-size:13px}
+.sidebar .navbtn.active,.sidebar .navbtn:hover{background:#e5edff;color:#245bd9;border-color:#ceddff}
+.sidebar .navbtn b{font-size:10px}
+.main,.novel-main,.word-main{width:100%;max-width:none;min-width:0;padding:27px 30px 55px}
+.grove-home-hero{display:grid;grid-template-columns:1.05fr 1fr;align-items:stretch;min-height:325px;border-radius:25px;overflow:hidden;background:#bce6f5;position:relative;box-shadow:0 5px 20px #243a5310;margin-bottom:28px}
+.grove-hero-copy{padding:42px 0 42px 50px;align-self:center;position:relative;z-index:1}
+.grove-grade{font-weight:800;font-size:13px;color:#245477;display:inline-block;margin-bottom:5px}
+.grove-home-hero h1{font-size:clamp(36px,5.1vw,65px);line-height:1.04;letter-spacing:-2px;margin:5px 0 13px;color:#143452;font-weight:900}
+.grove-home-hero p{font-size:clamp(17px,1.8vw,24px);font-weight:750;color:#204c69;margin:0 0 25px;max-width:440px}
+.grove-cta,.primary{background:#265bda;color:#fff;border:1px solid #2252be;box-shadow:0 3px 0 #173da4;border-radius:13px;padding:13px 22px;font-weight:850;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;min-height:48px}
+.grove-cta:hover,.primary:hover{background:#1e4ec7;color:white}
+.grove-hero-art{position:relative;background:radial-gradient(ellipse at 75% 72%,#c0e18d 0 16%,transparent 17%),linear-gradient(135deg,#bce6f5,#78bde1 50%,#9ccf9a);display:grid;place-items:center;overflow:hidden}
+.grove-hero-art span{font-size:120px;filter:drop-shadow(0 8px 13px #1b5a6b42);z-index:1}
+.grove-heading{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:24px 0 17px;flex-wrap:wrap}
+.grove-heading h2,.grove-overview h2{font-size:28px;line-height:1.25;letter-spacing:-.7px;font-weight:900;margin:0}
+.grove-filters{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.grove-filters button{background:#fff;border:1px solid #dfe6f0;color:#52647a;box-shadow:0 2px 3px #213f5810;padding:8px 16px;border-radius:99px;font-size:13px;font-weight:800}
+.grove-filters button[aria-pressed="true"]{background:#245bd9;border-color:#245bd9;color:white}
+.grove-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;align-items:stretch}
+.grove-card{display:flex;flex-direction:column;min-width:0;text-align:left;background:#fff;border:1px solid #dce5ee;border-radius:22px;overflow:hidden;box-shadow:0 3px 12px #213a5a0b;text-decoration:none;transition:transform .18s,box-shadow .18s;color:#162e4c;padding:0}
+.grove-card:hover{transform:translateY(-3px);box-shadow:0 9px 18px #30538a20}
+.grove-card-art{height:174px;display:grid;place-items:center;position:relative;overflow:hidden;background:#cee5f7}
+.grove-card-art.art-main{background:linear-gradient(135deg,#d3ecc4,#94cfd8)}
+.grove-card-art.art-novel{background:linear-gradient(135deg,#fce2af,#f5b9c3)}
+.grove-card-art.art-words{background:linear-gradient(135deg,#d9dcfd,#9bdce7)}
+.grove-art-fallback{font-size:69px;filter:drop-shadow(0 4px 5px #183a6050)}
+.grove-card-body{display:flex;flex-direction:column;flex:1;padding:16px 18px 14px}
+.grove-card-meta{display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:12px;color:#64748b;font-weight:800}
+.grove-card-meta span:first-child{color:#245bd9}.grove-card-meta span.is-homework{color:#8a43b7}
+.grove-card h3{margin:7px 0 4px;font-size:20px;font-weight:900;line-height:1.3;letter-spacing:-.35px;color:#172f4c}
+.grove-card p{font-size:13px;color:#5e7086;line-height:1.45;margin:0 0 17px;flex:1}
+.grove-progress-row{display:flex;align-items:center;gap:10px;font-size:12px;color:#495e75;line-height:1.2;min-width:0}
+.grove-track{height:8px;background:#e7edf5;border-radius:20px;overflow:hidden;flex:1;min-width:0}
+.grove-track i{display:block;height:100%;background:#3168e4;border-radius:20px}
+.grove-card-foot{display:flex;justify-content:space-between;align-items:center;gap:6px;font-size:12px;color:#255bd6;font-weight:800;margin-top:12px}
+.grove-status{font-weight:800;color:#6a7d94}.grove-status.done{color:#267a55}
+.grove-empty{grid-column:1/-1;margin:14px 0;color:#64748b}
+.grove-word-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}
+.grove-word-tile{display:flex;gap:14px;align-items:center;background:#fff;border:1px solid #dce5ee;border-radius:18px;padding:18px;text-decoration:none;box-shadow:0 3px 10px #203e5a0c;color:#142c49}
+.grove-word-tile>span{font-size:33px;flex-shrink:0;width:52px;height:52px;border-radius:13px;background:#e9f1ff;display:grid;place-items:center}
+.grove-word-tile>div{min-width:0;flex:1}.grove-word-tile h3{font-size:16px;margin:0;font-weight:850;line-height:1.3}.grove-word-tile p{font-size:12px;color:#60738a;margin:4px 0 8px}
+.grove-overview{margin:30px 0}.grove-overview h2{margin:0 0 16px}
+.grove-summary-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.grove-summary{background:#fff;border:1px solid #dfe7f0;border-radius:17px;padding:15px;display:flex;flex-direction:column;gap:8px;text-decoration:none;color:#18324f}
+.grove-summary small{color:#64748b;font-weight:750}.grove-summary strong{font-size:17px;line-height:1.3}.grove-summary>span{font-size:12px;font-weight:800;color:#275ad2}
+.grove-save-note{background:#eaf2ff;border:1px solid #d8e5f8;border-radius:18px;padding:20px;margin:24px 0;color:#244366}.grove-save-note p{margin:4px 0 12px;font-size:13px}
+.grove-back{display:inline-block;text-decoration:none;font-weight:850;color:#255bd6;font-size:14px;margin:0 0 14px}
+.grove-activity-list{background:#fff;border:1px solid #dce5ee;border-radius:20px;padding:23px;margin:18px 0 24px;box-shadow:0 3px 12px #26466c0a}
+.grove-activity-list h2{margin:0 0 4px;line-height:1.3;font-size:24px;letter-spacing:-.4px}
+.grove-activity-list>p{font-size:13px;color:#5c7189;margin:0 0 14px}
+.grove-activity-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.grove-step{display:flex;align-items:center;gap:12px;background:#f8faff;border:1px solid #e1e8f4;border-radius:12px;padding:12px;color:#16324f;text-decoration:none;min-width:0}
+.grove-step:hover{background:#e9f1ff;border-color:#c7d9fb}
+.grove-step>span:first-child{display:grid;place-items:center;width:38px;height:38px;border-radius:10px;background:#e6efff;flex-shrink:0;font-size:20px}.grove-step div{flex:1;min-width:0}.grove-step small{display:block;color:#63758b;font-size:11px;line-height:1.2;font-weight:750}.grove-step b{display:block;font-size:15px;line-height:1.35}.grove-step>span:last-child{color:#255bd6;font-size:12px;font-weight:850}
+.novel-hero,.word-hero{background:#e3efff;border:1px solid #d9e5f5;border-radius:24px;min-height:285px;padding:29px;grid-template-columns:1fr minmax(240px,.85fr)}
+.novel-hero h1,.word-hero h1{color:#163451;font-size:clamp(32px,4vw,51px);letter-spacing:-1.4px}.novel-hero h1 span,.word-hero h1 span{color:#245bd9}.novel-hero p,.word-hero p{color:#425e79;font-size:15px}
+.word-hero .word-start,.context-hero-link,.novel-start{background:#255bd6;color:white;border-color:#255bd6;box-shadow:0 3px 0 #173da4;text-decoration:none}
+.hero-word-art{background:linear-gradient(135deg,#cce4fd,#98c6f1);border-radius:18px;color:#265bd6;min-height:190px}
+.novel-goals>div,.question,.novel-question,.study-card,.test-panel,.context-q,.context-writing-card,.novel-writing-card,.note,.model,.grammar-panel,.word-tests,.word-learning,.context-reading,.writing-card{border-radius:18px;border-color:#dfe7ef;box-shadow:0 3px 12px #183d670a}
+.section-heading h2,.section-heading h3,.page-title h1{color:#18314f}.page-title h1{font-weight:900}
+.footer{color:#62758a;border-top:1px solid #e1e8f0}
+@media(max-width:1050px){.header{padding:13px 20px;gap:12px}.grove-topnav{gap:2px}.grove-topnav button,.grove-topnav a{padding:10px;font-size:13px}.grove-profile{display:none}.grove-card-art{height:150px}.grove-hero-copy{padding-left:33px}}
+@media(max-width:800px){.header{position:relative;justify-content:space-between;padding:12px 16px}.grove-topnav{order:3;flex:1 0 100%;justify-content:flex-start;overflow-x:auto;flex-wrap:nowrap}.header-right{margin-left:auto}.save-indicator{font-size:10px}.sidebar,.novel-sidebar,.word-sidebar{padding:6px 14px}.main,.novel-main,.word-main{padding:18px 16px 30px}.grove-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.grove-word-grid{grid-template-columns:1fr}.grove-summary-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.grove-home-hero{min-height:260px}.grove-hero-art span{font-size:80px}.grove-hero-copy{padding:25px 0 25px 23px}.grove-home-hero h1{font-size:44px}.grove-home-hero p{font-size:17px}.grove-grade{font-size:11px}.grove-activity-grid{grid-template-columns:1fr}.novel-hero,.word-hero{grid-template-columns:1fr}.hero-word-art{display:none}}
+@media(max-width:460px){.header{gap:7px;min-height:60px}.grove-brand{font-size:21px}.grove-brand .grove-logo{font-size:27px}.grove-brand small{font-size:10px}.header-right{gap:5px}.stars{font-size:12px;padding:7px 10px}.save-indicator{display:none}.grove-topnav{gap:1px}.grove-topnav a,.grove-topnav button{font-size:12px;padding:9px}.grove-home-hero{grid-template-columns:1fr;min-height:0}.grove-hero-copy{padding:24px}.grove-home-hero h1{font-size:39px}.grove-home-hero p{margin-bottom:18px}.grove-hero-art{height:135px}.grove-hero-art span{font-size:70px}.grove-grid{grid-template-columns:1fr}.grove-card-art{height:175px}.grove-heading h2,.grove-overview h2{font-size:24px}.grove-filters{gap:5px}.grove-filters button{padding:7px 12px;font-size:12px}.grove-activity-list{padding:16px}.grove-card-body{padding:14px}.novel-hero,.word-hero{padding:24px 19px}.grove-summary{padding:12px}.grove-summary strong{font-size:15px}}
+@media print{.grove-topnav,.grove-back,.grove-activity-list,.grove-home-hero,.grove-filters,.grove-save-note{display:none!important}.main,.novel-main,.word-main{padding:0}.grove-summary-grid{grid-template-columns:repeat(2,1fr)}}
+
+.grove-hero-art{background:#b7e1ed url("./grove-art/hero.webp") center 48% / cover no-repeat}
+.grove-hero-art span,.grove-art-fallback{display:none}
+.grove-card-art.art-main{background:#d3ecc4 url("./grove-art/reading.webp") center 46%/cover no-repeat}
+.grove-card-art.art-novel{background:#fce2af url("./grove-art/novel.webp") center 40%/cover no-repeat}
+.grove-card-art.art-words{background:#d9dcfd url("./grove-art/words.webp") center 54%/cover no-repeat}
+.grove-card[data-grove-kind="homework"] .grove-card-art{background-position:center 71%}
+.word-hero .hero-word-art{background:#b9dcf8 url("./grove-art/words.webp") center center/cover no-repeat;min-height:230px}
+.word-hero .hero-word-art>*{display:none}

@@ -87,7 +87,7 @@ function videoHTML(ref){
 
 const KEY="triambak-ela-main-idea-public-v1";
 let state={answers:{},attempts:{},writing:{},writingDone:{},writingChecks:{}};
-let screen="home";let storageOk=true;let hintOpen={};let toastTimeout;
+let screen=["learn","mission","report"].includes(location.hash.slice(1))?location.hash.slice(1):"home";let storageOk=true;let hintOpen={};let toastTimeout;
 const main=document.getElementById("main");
 const nav=document.getElementById("nav");
 const escaped=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -119,17 +119,48 @@ function navHTML(s){
  '<a class="navbtn" href="./word-bank/" style="text-decoration:none"><span>📚</span> Chapter 3: Word Bank <b>NEW</b></a>'+
  '<div class="side-progress"><p><span>Chapter 1 Progress</span><strong>'+s.percent+'%</strong></p><div class="progress-track" role="progressbar" aria-label="Chapter progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="'+s.percent+'"><div style="width:'+s.percent+'%"></div></div><small>'+s.points+'/39 stars across Mission 1</small><div class="side-locked">📚 Chapter 3: Word Bank is open.<br><b>Future chapters remain locked.</b></div></div>';
 }
+
+const groveKeys={"reading":[1,2,0,2,1,2,1,1,2,1,1,2],"vocab":[1,0,2,0,1,1,0,1,1,1,1,0],"grammar":[0,1,2,0,1,0,1,0,2,0,1,0,2,1,3],"writing":["w1","w2","w3","hw1"],"context":[1,2,0,3,1,2,0,3,1,2,0,3,1,0,2]};
+function readGroveState(key){try{return JSON.parse(localStorage.getItem(key)||"{}")||{}}catch{return {}}}
+function groveProgress(){
+ const n=readGroveState("triambak-ela-novel-study-2026-12-18-v1"),w=readGroveState("triambak-ela-chapter-3-word-bank-v1"),c=readGroveState("triambak-ela-ch3-context-v1");
+ const ncount=g=>groveKeys[g].filter((a,i)=>n.answers?.[g+"-"+i]===a).length;
+ const nw=groveKeys.writing.filter(id=>n.done?.[id]===true).length;
+ const wc=g=>Array.from({length:15},(_,i)=>w[g]?.[i]).filter(x=>x?.done===true&&x?.correct===true).length;
+ const learned=Array.from({length:15},(_,i)=>w.learned?.[i]).filter(x=>x===true).length;
+ const cc=groveKeys.context.filter((a,i)=>c.answers?.[i]===a).length+["w1","w2"].filter(id=>c.writingDone?.[id]===true).length;
+ return {one:score().points,two:ncount("reading")+ncount("vocab")+ncount("grammar")+nw,three:wc("spelling")+wc("meaning"),context:cc,learned,hw:(n.done?.hw1===true?1:0)+["read","vocab","grammar"].filter(k=>n.homework?.[k]===true).length,spelling:wc("spelling"),meaning:wc("meaning")};
+}
+function groveBar(n,total){return '<div class="grove-progress-row"><div class="grove-track" role="progressbar" aria-valuemin="0" aria-valuemax="'+total+'" aria-valuenow="'+n+'"><i style="width:'+Math.round(n/total*100)+'%"></i></div><b>'+n+'/'+total+'</b></div>'}
+function groveCard(o){
+ const status=o.n===o.total?"Complete":o.n>0?"In progress":"Start";
+ const tag=o.screen?'button type="button" data-screen="'+o.screen+'"':'a href="'+o.url+'"';
+ const end=o.screen?'button':'a';
+ return '<'+tag+' class="grove-card" data-grove-kind="'+o.kind+'" data-grove-done="'+(o.n===o.total)+'"><div class="grove-card-art art-'+o.art+'" aria-hidden="true"><span class="grove-art-fallback">'+o.icon+'</span></div><div class="grove-card-body"><div class="grove-card-meta"><span class="'+(o.kind==="homework"?"is-homework":"")+'">'+(o.kind==="homework"?"✎ Homework":"▤ Classwork")+'</span><span>'+o.date+'</span></div><h3>'+o.title+'</h3><p>'+o.desc+'</p>'+groveBar(o.n,o.total)+'<div class="grove-card-foot"><span class="grove-status '+(status==="Complete"?"done":"")+'">'+status+'</span><span>Open →</span></div></div></'+end+'>';
+}
+function groveCards(){
+ const p=groveProgress();
+ return [
+ {screen:"learn",art:"main",icon:"🔎",kind:"classwork",date:"Chapter 1",title:"Main Idea & Supporting Details",desc:"Three reading passages, vocabulary, grammar and writing.",n:p.one,total:39},
+ {url:"./novel-study/",art:"novel",icon:"🫖",kind:"classwork",date:"18 Dec · Ch 2",title:"A Mad Tea-Party",desc:"Novel study, read-aloud, comprehension and more.",n:p.two,total:43},
+ {url:"./word-bank/#study",art:"words",icon:"📚",kind:"classwork",date:"21 Dec · Ch 3",title:"Word Bank & Spelling Lab",desc:"15 words to learn; spelling and meaning tests.",n:p.three,total:30},
+ {url:"./word-bank/#context-clues",art:"words",icon:"🤖",kind:"classwork",date:"Ch 3 · Extension",title:"The Honking BookBot",desc:"A long mystery, 15 context-clue questions and 2 written answers.",n:p.context,total:17},
+ {url:"./novel-study/#homework",art:"novel",icon:"✏️",kind:"homework",date:"18 Dec · Ch 2",title:"A Ridiculous Tea-Party",desc:"Write a funny dialogue, review vocabulary and try IXL.",n:p.hw,total:4}
+ ];
+}
+function groveOverview(){
+ const p=groveProgress();
+ return '<section class="grove-overview"><h2>All chapter progress</h2><div class="grove-summary-grid">'+[
+ ["Chapter 1","Main Idea",p.one,39,"#report"],["Chapter 2","Novel Study",p.two,43,"./novel-study/#progress"],["Chapter 3","Word Bank",p.three,30,"./word-bank/#report"],["Chapter 3","Context Clues",p.context,17,"./word-bank/#context-clues"]].map(x=>'<a class="grove-summary" href="'+x[4]+'"><small>'+x[0]+'</small><strong>'+x[1]+'</strong>'+groveBar(x[2],x[3])+'<span>View report →</span></a>').join("")+'</div></section>';
+}
 function homeHTML(){
- const s=score();
- return '<section class="hero"><div class="hero-copy"><span class="eyebrow">GRADE 5 · CHAPTER 1 IS OPEN</span><h1>Main Idea <span>& Details</span></h1><p>Learn to find the big idea of a passage, then use text clues to prove your answer.</p><button class="primary" data-screen="learn">Open Chapter 1 →</button><div class="mini-note">📚 1 chapter · 1 mission · 3 passages · All questions together</div></div><div class="hero-scene"><span class="spark">✦</span><span class="book">📖</span><span class="glass">🔎</span></div></section>'+
- '<div class="section-heading"><h2>Chapter 1: Main Idea & Supporting Details</h2><span>'+s.percent+'% completed</span></div>'+
- '<div class="chapter-path"><button class="chapter-step" data-screen="learn"><span class="chapter-number">1</span><span><small>CHAPTER 1 · LEARN FIRST</small><b>What is a main idea?</b><em>Notes, examples, and a simple detective trick</em></span><span>›</span></button>'+
- '<button class="chapter-step featured" data-screen="mission"><span class="chapter-number">🕵️</span><span><small>MISSION 1 · ALL CONTENT INSIDE</small><b>The Main Idea Detective</b><em>3 passages · 12 reading questions · 3 written answers · vocabulary · grammar · 12 grammar questions</em></span><span>›</span></button></div>'+
- '<div class="mission-summary"><h3>Inside Mission 1</h3><div class="mission-items"><div>🌱 <strong>Passage A</strong><span>A Garden That Gives Back</span></div><div>🐙 <strong>Passage B</strong><span>The Ocean’s Clever Escape Artist</span></div><div>📚 <strong>Passage C</strong><span>The Library on Wheels</span></div></div><p>Each passage has its questions right below it. All writing tasks and the 12-word vocabulary challenge are inside the same mission.</p></div>'+
- '<section class="chapter-two-highlight" style="margin:23px 0 15px"><div class="section-heading"><h2>🎩 New for December 18: Novel Study</h2><span>Chapter 2</span></div><a class="chapter-step featured" href="./novel-study/" style="text-decoration:none"><span class="chapter-number">🍵</span><span><small>DECEMBER 18, 2026 · NEW LESSON</small><b>Alice’s Adventures in Wonderland</b><em>Chapter VII: A Mad Tea-Party · Free novel PDF · YouTube read-aloud · 12 vocab words · 3 grammar topics · Writing & homework</em></span><span>›</span></a></section>'+
- '<section class="chapter-three-highlight" style="margin:23px 0 15px"><div class="section-heading"><h2>📚 New for December 21: Word Bank & Spelling Lab</h2><span>Chapter 3</span></div><a class="chapter-step featured" href="./word-bank/" style="text-decoration:none"><span class="chapter-number">✍️</span><span><small>GRADE 5 VOCABULARY · 15 WORDS</small><b>Look · Hear · Say · Cover · Recall</b><em>3 sets of five words · 15 spelling questions · 15 meaning questions · Saved progress & homework-style practice</em></span><span>›</span></a></section>'+
- '<div class="lock-note">📚 Chapters 1, 2 and 3 are open. Earlier lessons and saved progress remain unchanged; future chapters are locked.</div>'+
- '<section class="practice-intro"><h3>💾 Your answers stay saved</h3><p>Learning progress automatically saves in this browser. Keep using the same device to continue later, or use the backup tool under My Report Card.</p><button class="ghost" data-screen="report">My Report Card</button></section>';
+ const p=groveProgress(),cards=groveCards(),next=cards.find(c=>c.title==="The Honking BookBot"&&c.n<c.total)||cards.find(c=>c.kind==="classwork"&&c.n<c.total)||cards[0];
+ const start=next.screen?'<button type="button" data-screen="'+next.screen+'" class="grove-cta">▶ Continue learning</button>':'<a href="'+next.url+'" class="grove-cta">▶ Continue learning</a>';
+ return '<section class="grove-home-hero"><div class="grove-hero-copy"><span class="grove-grade">Grade 5 · ELA</span><h1>Hi, Triambak!</h1><p>Ready for your next reading adventure?</p>'+start+'</div><div class="grove-hero-art" aria-hidden="true"><span>🦊📖</span></div></section>'+
+ '<div class="grove-heading"><h2>My lessons</h2><div class="grove-filters" role="group" aria-label="Filter lessons">'+["All","Classwork","Homework","Unfinished"].map((x,i)=>'<button type="button" data-grove-filter="'+x.toLowerCase()+'" aria-pressed="'+(i===0)+'">'+x+'</button>').join("")+'</div></div>'+
+ '<section class="grove-grid" aria-label="Lessons">'+cards.map(groveCard).join("")+'<p class="grove-empty" hidden>No lessons match this filter.</p></section>'+
+ '<div class="grove-heading"><h2>Word practice</h2></div><div class="grove-word-grid"><a href="./word-bank/#study" class="grove-word-tile"><span>🌱</span><div><h3>Word Garden</h3><p>'+p.learned+' of 15 words learned</p>'+groveBar(p.learned,15)+'</div><b>→</b></a><a href="./word-bank/#spelling" class="grove-word-tile"><span>✍️</span><div><h3>Spelling challenge</h3><p>'+p.spelling+' of 15 correct</p>'+groveBar(p.spelling,15)+'</div><b>→</b></a><a href="./word-bank/#meaning" class="grove-word-tile"><span>💡</span><div><h3>Meaning challenge</h3><p>'+p.meaning+' of 15 correct</p>'+groveBar(p.meaning,15)+'</div><b>→</b></a></div>'+
+ groveOverview()+'<section class="grove-save-note"><b>💾 Your work is saved on this device.</b><p>Use the same browser to continue, or download a backup from the chapter report before switching devices.</p><button type="button" data-screen="report" class="ghost">My progress & backups →</button></section>';
 }
 function learnHTML(){return pageTitle("📘 CHAPTER 1 · MAIN IDEA","Main Idea & Supporting Details","Learn the skill, then complete all three passages and every question inside Mission 1.")+videoHTML("main")+'<section class="notes-hero"><div><span class="eyebrow">THE SECRET FORMULA</span><h2>MAIN IDEA <strong>+</strong> DETAILS</h2><p>The main idea is what the entire passage is mostly about. Supporting details are facts, examples, or reasons that explain and prove it.</p></div><div class="bubbles"><div class="big-bubble">💡<small>MAIN IDEA</small></div><span class="bubble b1">Clue 1</span><span class="bubble b2">Clue 2</span><span class="bubble b3">Clue 3</span></div></section><div class="notes-grid"><article class="note"><span>🎯</span><h3>Main Idea</h3><p>The overall message that explains the whole passage.</p><strong>Ask: What is this mostly about?</strong></article><article class="note"><span>🔍</span><h3>Supporting Details</h3><p>Important facts and examples that explain the big idea.</p><strong>Ask: How do I know?</strong></article><article class="note"><span>🚫</span><h3>Too Narrow?</h3><p>A tiny fact from one sentence is usually not the main idea.</p><strong>Ask: Does it fit the whole text?</strong></article></div><section class="model"><span class="eyebrow">✨ FULLY SOLVED EXAMPLE</span><p>“Bees help flowering plants grow. As bees move between flowers, they carry pollen. Many fruits and vegetables depend on this process. Without pollinators, some plants would produce fewer seeds and fruits.”</p><dl><div><dt>🎯 Main idea</dt><dd>Bees play an important role in helping plants reproduce.</dd></div><div><dt>🧩 Detail 1</dt><dd>Bees carry pollen between flowers.</dd></div><div><dt>🧩 Detail 2</dt><dd>Many fruits and vegetables depend on pollination.</dd></div></dl></section><section class="practice-intro"><h3>🕵️ The three-step detective trick</h3><ol><li><b>Read:</b> Notice what all the paragraphs have in common.</li><li><b>Say:</b> Explain the whole passage in one clear sentence.</li><li><b>Prove:</b> Find at least two details that support your sentence.</li></ol><button class="primary" data-screen="mission">I’m ready for Mission 1 →</button></section>'}
 function questionHTML(q,id,index,count,eyebrow){const choice=state.answers[id];const answered=choice!==undefined;return '<article class="question"><div class="qtop"><span>'+eyebrow+' '+(index+1)+' OF '+count+'</span><span>'+(choice===q.a?"⭐ EARNED":"⭐ 1 STAR")+'</span></div><h3>'+escaped(q.q)+'</h3><div class="choices">'+q.o.map((o,j)=>'<button type="button" data-question="'+id+'" data-choice="'+j+'" class="choice '+(choice===j?(j===q.a?"good":"bad"):"")+'" aria-pressed="'+(choice===j)+'"><span class="letter">'+String.fromCharCode(65+j)+'</span><span>'+escaped(o)+'</span></button>').join("")+'</div>'+(answered?'<div class="feedback '+(choice===q.a?"success":"try")+'"><b>'+(choice===q.a?"🎉 Excellent detective work!":"💪 Not quite. You can try another answer!")+'</b><p>'+(choice===q.a?escaped(q.why):"Look for an answer that fits the entire passage. The right choice should include all the important details.")+'</p></div>':"")+'<button class="hint-button" data-hint="'+id+'">💡 '+(hintOpen[id]?"Hide hint":"Need a hint?")+'</button>'+(hintOpen[id]?'<div class="hint">Remember: the main idea is the big message. Try to eliminate answers that mention just one small fact.</div>':"")+'</article>'}
@@ -248,7 +279,7 @@ function grammarHTML(){
 function reportHTML(){
  const s=score();
  const next=s.reading<12?"Retry any reading questions you missed. All passages are inside Mission 1.":s.writing<3?"Finish your written responses within Mission 1.":s.vocab<12?"Review your 12 vocabulary words inside Mission 1.":s.grammar<12?"Finish Grammar Corner in Mission 1.":"Fantastic work! Ask your teacher to review your explanations before beginning the next chapter.";
- return pageTitle("🏆 CHAPTER 1 · REPORT CARD","Look how far you have come!","All your questions are in Mission 1. Your saved results appear below.")+
+ return groveOverview()+pageTitle("🏆 CHAPTER 1 · REPORT CARD","Look how far you have come!","All your questions are in Mission 1. Your saved results appear below.")+
  '<div class="report-hero"><span class="emoji">🏆</span><div><span class="eyebrow">CHAPTER 1 · MISSION 1</span><h2>Main Idea & Supporting Details</h2><p>'+s.points+'/39 stars earned</p></div><span class="percent">'+s.percent+'%</span></div>'+
  PASSAGES.map(p=>'<button class="report-row" data-jump="passage-'+p.id+'"><span>'+p.icon+' '+p.title+'</span><b>'+p.questions.filter((q,i)=>state.answers[p.id+"-"+i]===q.a).length+'/4 ⭐</b></button>').join("")+
  '<button class="report-row" data-jump="mission-writing"><span>✍️ Written Responses</span><b>'+s.writing+'/3 ⭐</b></button>'+
@@ -261,15 +292,16 @@ function reportHTML(){
 function backupHTML(){return '<section class="backup-box"><h3>💾 Save and restore your progress</h3><p><b>Automatic saving:</b> Your answers and written work save in this browser as you work. Close the website and reopen it on the same device to continue.</p><p><b>Using a different device?</b> Download a progress backup and transfer the file privately. Open this same website on the other device and choose “Import progress.”</p><div class="backup-actions no-print"><button data-backup>⬇ Download progress backup</button><label class="backuplabel" for="import-file">⬆ Import progress<input id="import-file" type="file" accept=".json,application/json"></label></div><p class="privacy">🔐 Your backup contains your answers and writing. Keep it private. Progress does not automatically sync between different devices. Clearing browser data can erase the saved copy, so keep a backup.</p></section>'}
 function render(){
  const s=score();
+ document.body.dataset.groveScreen=screen;
  nav.innerHTML=navHTML(s);
- document.getElementById("header-stars").textContent="⭐ "+s.points+"/39 stars";
+ const all=groveProgress(); document.getElementById("header-stars").textContent=screen==="home"||screen==="report"?"⭐ "+(all.one+all.two+all.three+all.context)+"/129":"⭐ "+s.points+"/39";
  document.getElementById("save-status").textContent=storageOk?"✓ Saved on this device":"⚠ Saving blocked";
  main.innerHTML=(screen==="home"?homeHTML():screen==="learn"?learnHTML():screen==="mission"?missionHTML():reportHTML())+
  '<footer class="footer"><span>📚 Triambak’s ELA Explorer · Chapter 1: Main Idea</span><span>💾 Same-browser saving · No sign-in required</span></footer>';
 }
 function go(s,target){
  if(!["home","learn","mission","report"].includes(s))return;
- screen=s;render();
+ screen=s;history.replaceState(null,"",s==="home"?location.pathname+location.search:"#"+s);render();
  if(target){
    const section=document.getElementById(target);
    if(section)section.scrollIntoView({behavior:"smooth",block:"start"});
@@ -303,4 +335,4 @@ if(e.hasAttribute("data-backup")){downloadBackup();return}if(e.hasAttribute("dat
 document.addEventListener("input",ev=>{const el=ev.target;if(!el.matches("textarea[data-writing]"))return;const id=el.dataset.writing;state.writing[id]=el.value;state.writingDone[id]=false;delete state.writingChecks[id];save();const w=WRITING.find(w=>w.id===id);const words=el.value.trim()?el.value.trim().split(/\s+/).length:0;const counter=document.getElementById("count-"+id);if(counter&&w)counter.textContent=words+" words · Aim for "+w.min+"+"});
 document.addEventListener("change",async ev=>{const input=ev.target;if(input.id!=="import-file"||!input.files?.length)return;const file=input.files[0];if(file.size>100000){toast("That backup is too large.");return}try{const parsed=JSON.parse(await file.text());if(parsed.format!=="triambak-ela-progress"||parsed.version!==1||!parsed.progress)throw new Error("Wrong file format");const replacement=importState(parsed.progress);if(!replacement)throw new Error("Wrong backup data");if(!window.confirm("Import this backup? It will replace the progress currently saved in this browser."))return;state=replacement;save();go("report");toast("✅ Progress restored successfully!")}catch(err){toast("Couldn't import the backup. Choose a Triambak ELA progress file.")}finally{input.value=""}});
 window.addEventListener("storage",ev=>{if(ev.key===KEY&&ev.newValue){try{const updated=importState(JSON.parse(ev.newValue));if(updated){state=updated;render()}}catch{}}});
-render();})();
+document.addEventListener("click",ev=>{const b=ev.target.closest("[data-grove-filter]");if(!b)return;const f=b.dataset.groveFilter;document.querySelectorAll("[data-grove-filter]").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));let shown=0;document.querySelectorAll("[data-grove-kind]").forEach(c=>{const yes=f==="all"||f===c.dataset.groveKind||(f==="unfinished"&&c.dataset.groveDone!=="true");c.hidden=!yes;if(yes)shown++;});const empty=document.querySelector(".grove-empty");if(empty)empty.hidden=shown!==0;});window.addEventListener("hashchange",()=>{const h=location.hash.slice(1);if(["home","learn","mission","report"].includes(h)){screen=h;render();window.scrollTo(0,0);}});render();})();
