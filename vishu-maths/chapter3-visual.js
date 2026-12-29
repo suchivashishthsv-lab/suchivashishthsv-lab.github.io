@@ -12,7 +12,7 @@ function dial(hour,minute,settings={}){
  for(let i=1;i<=12;i++){let a=i*Math.PI/6;labels+='<text x="'+(x+Math.sin(a)*93).toFixed(2)+'" y="'+(y-Math.cos(a)*93+7).toFixed(2)+'" text-anchor="middle" font-size="20" fill="#405976" font-weight="900">'+i+'</text>';}
  for(let i=0;i<60;i++){let a=i*Math.PI/30,start=110-(i%5?0:5);ticks+='<line x1="'+(x+Math.sin(a)*start).toFixed(1)+'" y1="'+(y-Math.cos(a)*start).toFixed(1)+'" x2="'+(x+Math.sin(a)*114).toFixed(1)+'" y2="'+(y-Math.cos(a)*114).toFixed(1)+'" stroke="'+(i%5?"#a9c8de":"#a584b2")+'" stroke-width="'+(i%5?1.4:3)+'" stroke-linecap="round"/>';}
  const id=settings.id||"clock";
- const colorH=settings.highlight==="hour"?"#e86d9d":"#3d6d99",colorM=settings.highlight==="minute"?"#e86d9d":"#65abc6";
+ const colorH=settings.highlight==="minute"?"#2473c7":"#e65b8e",colorM=settings.highlight==="minute"?"#e65b8e":"#2473c7";
  return '<svg class="'+(settings.small?"clockmini":"clock-svg")+'" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 260" role="img" aria-label="Analog clock showing '+hour+':'+pad(minute)+'" data-clock-svg="'+esc(id)+'">'+
  '<circle cx="130" cy="130" r="124" fill="#fff" stroke="#d8e6ef" stroke-width="7"/><circle cx="130" cy="130" r="115" fill="#fff9fe" stroke="#e9d5e4" stroke-width="3"/>'+
  ticks+labels+
@@ -49,8 +49,8 @@ function elapsedView(q){
  '<div class="coin-info">'+(q.mode==="end"?q.duration+" minutes later":"Count minutes between the clocks")+'</div></div>';
 }
 function ampmView(q){
- const e=q.event||"the day";
- return '<div class="digital-wrap"><div style="font-size:58px" aria-hidden="true">☀️ 🌙</div><div class="digital-display">'+esc(q.hour+":"+pad(q.minute))+'</div><div class="clock-caption">Think about when people usually '+esc(e)+'.</div></div>';
+
+ return '<div class="digital-wrap"><div style="font-size:58px" aria-hidden="true">☀️ 🌙</div><div class="digital-display">'+esc(q.hour+":"+pad(q.minute))+'</div><div class="clock-caption">Is it before noon or later in the day?</div></div>';
 }
 function coinsView(q){
  const coins=q.coins||[];

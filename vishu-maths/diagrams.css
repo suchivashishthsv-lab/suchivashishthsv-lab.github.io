@@ -1,0 +1,30 @@
+.question-label{font-size:10px;letter-spacing:1px;font-weight:900;color:#b35d8b}
+.clock-card{max-width:700px;margin:0 auto;padding:7px}
+.clock-svg{display:block;width:min(100%,310px);max-height:265px;margin:0 auto;filter:drop-shadow(0 12px 12px #9baacb24)}
+.clock-play-visual{background:linear-gradient(140deg,#fef7fc,#edfbff)}
+.digital-display{display:inline-flex;align-items:center;justify-content:center;background:#263854;border:5px solid #6c86a7;border-radius:22px;color:#b5f5d9;padding:15px 28px;font-size:clamp(35px,6vw,62px);font-family:monospace;letter-spacing:3px;box-shadow:inset 0 4px 11px #12293f;min-width:170px}
+.digital-wrap{display:grid;place-items:center;gap:14px;min-height:230px}
+.digital-wrap small{color:#8395ab;font-size:11px;font-weight:900}
+.clock-and-label{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:12px}
+.clock-caption{text-align:center;color:#617f99;font-size:12px;font-weight:900}
+.coin-rack{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:12px;padding:15px 4px}
+.coin-svg{width:clamp(54px,11vw,94px);height:auto;filter:drop-shadow(0 6px 7px #53678330);flex-shrink:0}
+.coin-rack.large .coin-svg{width:min(130px,27vw)}
+.coin-caption{text-align:center;color:#647c91;font-size:12px;font-weight:900;margin-top:8px}
+.coin-ledger{display:flex;align-items:center;justify-content:space-around;gap:15px;border-radius:18px;background:#fff;border:1px dashed #e9d7aa;padding:17px}
+.coin-ledger strong{color:#be9354;font-size:28px}
+.coin-ledger b{color:#557c92;font-size:12px}
+.money-progress{height:18px;border:2px solid #dce3ed;border-radius:99px;overflow:hidden;background:#fff}
+.money-progress>div{height:100%;background:linear-gradient(90deg,#89d9bc,#e9c575)}
+.coin-info{background:#f0faff;border-radius:16px;padding:12px 17px;text-align:center;font-size:12px;color:#6a849b;font-weight:800}
+.time-line{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;margin:8px auto}
+.time-stamp{min-width:100px;padding:14px;background:#fff;border:1.8px solid #dce8f4;border-radius:16px;text-align:center}
+.time-stamp span{display:block;font-size:12px;color:#8b9bb1;font-weight:900}
+.time-stamp strong{display:block;font-size:25px;color:#42698d}
+.time-arrow{font-size:28px;color:#e46c9e;font-weight:900}
+.clockmini{width:100px;max-width:100%;height:auto}
+.digital-display{font-size:40px}
+.coin-rack{gap:4px}
+.coin-svg{width:54px}
+.time-stamp{min-width:80px;padding:9px}
+.time-stamp strong{font-size:20px}

@@ -1,0 +1,45 @@
+@font-face{font-family:Nunito;src:url('art/nunito.woff2') format('woff2');font-weight:200 1000;font-display:swap}
+@font-face{font-family:Baloo;src:url('art/baloo-2.woff2') format('woff2');font-weight:400 800;font-display:swap}
+body.report{background:#f6f9fe;color:#142f55;font:650 1rem/1.5 Nunito,system-ui,sans-serif;margin:0;--ink:#142f55;--muted:#526985;--pink:#6043cc}
+.report :is(h1,h2,h3){font-family:Baloo,Nunito,sans-serif;font-weight:800;letter-spacing:-.02em;line-height:1.14}
+.grove-top,.grove-top>div,.grove-brand{display:flex;align-items:center}
+.grove-top{padding:13px max(5%,(100% - 1120px)/2);gap:30px;background:white;border-bottom:1px solid #e5ebf4}
+.grove-top>div{gap:10px;margin-left:auto;flex-wrap:wrap}
+.grove-top b{color:#4c6183}
+.grove-top .grove-brand{color:#163868;text-decoration:none;font:800 1.9rem/1 Baloo;letter-spacing:-.045em}
+.grove-brand img{margin-right:10px}
+.grove-brand span{color:#2668e7}
+.grove-top>div :is(a,button){color:#225bc9;font:800 .96rem Nunito;background:#edf5ff;border-radius:13px;text-decoration:none;border:none;padding:10px 15px;cursor:pointer}
+.grove-top>div :is(a,button):hover{background:#deeafe}
+.report main,.report main.wrap{width:min(90%,1120px);padding:26px 0 60px;margin:0 auto}
+.report :is(.hero,.banner){display:block;color:white;min-height:194px;isolation:isolate;padding:28px 36px;border-radius:22px;position:relative;overflow:hidden;background:#232360;margin-bottom:22px}
+.report :is(.hero,.banner)::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#172056 1%,#242261f0 42%,#27246e33 75%,transparent),url('art/winter-card.webp') right 43%/cover no-repeat}
+.report :is(.hero,.banner)>div:first-child{max-width:62%}
+.report :is(.illustration,.header-art){display:none}
+.report :is(.hero,.banner) h1{color:white;font-size:clamp(2rem,3.5vw,2.75rem);margin:11px 0}
+.report :is(.hero,.banner) :is(em,.sub,.lede){color:white;font-style:normal}
+.report :is(.hero,.banner) .eyebrow{font-size:.86rem;color:#ffda70;background:transparent;letter-spacing:.07em;padding:0}
+.report :is(.hero,.banner) p{font-size:1rem;line-height:1.5}
+.report .lockicon{background:url('art/adventures.webp') 68% 45%/520%;width:68px;height:68px;margin:0 auto 15px;border-radius:50%;border:3px solid #ffe18f}
+.report .lock{border:1px solid #dfe8f3;border-radius:22px;box-shadow:0 6px 18px #243d6209}
+.report .lock>p,.report .smallnote,.report .panel>p,.report .panel .sub,.report .empty>p,.report .instructions,.report .steps,.report .inputgroup label,.report .cinfo small{font-size:.97rem;line-height:1.5;color:#4c6482}
+.report .lock .legal{font-size:.88rem}
+.report .lock .error{color:#9c3239}
+.report .primary,.report button.btn.primary{background:#245fe5;box-shadow:0 3px 0 #194bbe;font:850 1rem Nunito}
+.report .panel,.report .empty{box-shadow:0 3px 9px #18357008;border-radius:19px}
+.report input{font-family:Nunito,sans-serif;font-size:1rem}
+.report .ctrack>div{background:#6146cb}
+.report .source-note{color:#ffe9a8;background:#14174a66;max-width:max-content;padding:6px 10px;border-radius:10px}
+@media(max-width:900px){.grove-top>b{display:none}.report :is(.hero,.banner)>div:first-child{max-width:73%}}
+@media(max-width:690px){
+ .report main,.report main.wrap{width:calc(100% - 28px);padding-top:16px}
+ .grove-top{gap:7px;padding:12px 14px;flex-wrap:wrap}
+ .grove-top .grove-brand{font-size:1.5rem}.grove-brand img{width:31px;height:auto;margin-right:5px}
+ .grove-top>div{gap:4px}.grove-top>div :is(button,a){font-size:.87rem;padding:9px}
+ .report :is(.hero,.banner){padding:94px 17px 20px}
+ .report :is(.hero,.banner)::before{background:linear-gradient(0deg,#1d235a 0%,#212660 56%,transparent 91%),url('art/winter-card.webp') right top/auto 55% no-repeat}
+ .report :is(.hero,.banner)>div:first-child{max-width:none}
+ .report .lock,.report .empty,.report .panel{padding:18px}
+ .report .lockicon{width:50px;height:50px}
+}
+@media print{.grove-top{display:none}.report :is(.hero,.banner) *{color:#142f55!important}}

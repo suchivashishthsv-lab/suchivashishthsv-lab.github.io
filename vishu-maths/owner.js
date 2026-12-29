@@ -193,7 +193,7 @@ function draw(){
  $('todo').innerHTML=todo.length?'<ol class="todo">'+todo.slice(0,18).map(x=>'<li>'+esc(x)+'</li>').join("")+'</ol>':'<p class="sub">No pending work appears in the reported activities.</p>';
  $('mistakes').innerHTML=mistakes.length?'<ul class="errors">'+mistakes.slice(0,18).map(x=>'<li><strong>Ch '+x.chapter+':</strong> '+esc(x.prompt)+'</li>').join("")+'</ul>':'<p class="sub">No unresolved wrong attempts were included in the latest reports. Unattempted questions may remain.</p>';
  const summary=reports.length?reports.map(c=>c.title).join(" and ")+" imported.":"No student progress reports imported yet.";
- $('vaultMessage').textContent="🔐 "+summary+" Encrypted on this browser; the report is a snapshot, not a live feed.";
+ $('vaultMessage').textContent="🔐 "+summary+" Encrypted on this browser. Each report shows progress when it was shared.";
 }
 function extractSnapshot(link){
  let v=String(link||"").trim();if(!v||v.length>16000)throw Error("Please paste a complete progress report link.");
@@ -203,7 +203,7 @@ function extractSnapshot(link){
  const bytes=b64ToBytes(h);
  const d=JSON.parse(dec.decode(bytes));
  const c=DATA.chapters.find(c=>valid(c,d));
- if(!c)throw Error("The report must come from Vishu’s Chapter 1 or Chapter 2.");
+ if(!c)throw Error("Choose a report link from Vishu’s math site.");
  return {chapter:c,report:clean(c,d)};
 }
 async function importReport(link){
