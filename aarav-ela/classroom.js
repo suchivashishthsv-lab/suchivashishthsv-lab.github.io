@@ -1,82 +1,87 @@
-/* Each classroom opens from its personal link once per browser. The fragment never
-   goes to GitHub. Only encrypted lesson JSON is unpacked, never executable code. */
+/* All student lessons open directly, including bookmarked pages and links
+   forwarded without a fragment. Keep the separate report's existing controls. */
 (async () => {
   'use strict';
   const page=document.body.dataset.lesson;
   const msg=document.getElementById('class-entry');
-  const fallback='aarav-ela-class-access-v1';
-  const source={portal:'AARAV_PORTAL_DATA',dec28:'AARAV_DEC28',app:'AARAV_DATA',chapter2:'AARAV_CH2_DATA'};
+  const sources={
+    portal:['AARAV_PORTAL_DATA','portal-data'],
+    app:['AARAV_DATA','curriculum'],
+    chapter2:['AARAV_CH2_DATA','chapter2-data'],
+    dec28:['AARAV_DEC28','dec28-data']
+  };
   const code=new URLSearchParams(location.hash.slice(1)).get('class');
-  const bytes=s=>Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));
-  const makeKey=s=>crypto.subtle.importKey('raw',bytes(s),'AES-GCM',false,['decrypt']);
-  const tell=(title,body)=>{
+  function tell(title,body) {
     msg.querySelector('h1').textContent=title;
     msg.querySelector('p').textContent=body;
     msg.hidden=false;
-  };
-  function loadScript(url){
+  }
+  function load(name) {
     return new Promise((resolve,reject)=>{
       const el=document.createElement('script');
-      el.src='./'+url+'.js?v=grade5-1229b';
-      el.onload=resolve;el.onerror=reject;document.body.append(el);
+      el.src='./'+name+'.js?v=grade5-open3';
+      el.onload=resolve;
+      el.onerror=reject;
+      document.body.append(el);
     });
   }
-  addEventListener('hashchange',()=>{ if(location.hash.startsWith('#class='))location.reload(); });
+  async function reportPermission() {
+    // The original teacher proof and local passphrase remain separate
+    // from lesson access. An old or incomplete link cannot block a student.
+    const bytes=s=>Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));
+    const makeKey=s=>crypto.subtle.importKey('raw',bytes(s),'AES-GCM',false,['decrypt']);
+    try {
+      const incoming=code && /^[a-zA-Z0-9_-]{43}$/.test(code);
+      let key=incoming?await makeKey(code):await ELADevice.remembered();
+      if(!key){
+        const old=localStorage.getItem('aarav-ela-class-access-v1')||sessionStorage.getItem('aarav-ela-class-access-v1');
+        if(old)key=await makeKey(old);
+      }
+      if(!key)return false;
+      if(!window.ELAPacks?.SuchiRubrics)await load('teacher-proof');
+      const proof=bytes(window.ELAPacks.SuchiRubrics);
+      await crypto.subtle.decrypt({name:'AES-GCM',iv:proof.subarray(0,12),additionalData:new TextEncoder().encode('SuchiRubrics')},key,proof.subarray(12));
+      if(incoming)await ELADevice.remember(key).catch(()=>{});
+      return true;
+    }catch{return false;}
+  }
   try {
-    if(!window.ELADevice||!window.ELAPacks)throw Error('not ready');
+    if(code!==null){
+      try{history.replaceState(null,'',location.pathname+location.search);}catch{}
+    }
+    if(!window.ELADevice)await load('persistence');
     await ELADevice.connect();
-    const grant=code&&/^[a-zA-Z0-9_-]{43}$/.test(code);
-    let key=grant?await makeKey(code):await ELADevice.remembered();
-    if(!key){
-      try {const local=localStorage.getItem(fallback)||sessionStorage.getItem(fallback);if(local)key=await makeKey(local);}catch{}
-    }
-    if(!key){
-      tell('Open your class link','Use the full link your teacher sent you. Open it in your usual browser to continue your work. You won’t need a password.');
-      return;
-    }
-    const sections=['SuchiRubrics'];
-    if(source[page])sections.push(source[page]);
-    for(const name of sections) {
-      if(!window.ELAPacks[name])throw Error('missing page');
-      const packed=bytes(window.ELAPacks[name]);
-      let plain;
-      try{
-        plain=await crypto.subtle.decrypt({name:'AES-GCM',iv:packed.subarray(0,12),additionalData:new TextEncoder().encode(name)},key,packed.subarray(12));
-      }catch{
-        tell('Check your class link','Open the complete link from your teacher. Your saved work has not been deleted.');
+    if(page==='teacher'){
+      if(!await reportPermission()){
+        tell('Teacher report','Open your teacher link on the device you use to review writing.');
+        const back=document.createElement('a');
+        back.href='./';back.textContent='Open student lessons';
+        msg.append(back);
         return;
       }
-      if(page!=='teacher')window[name]=JSON.parse(new TextDecoder().decode(plain));
-    }
-    let saved=!grant;
-    if(grant){
-      try {await ELADevice.remember(key);saved=true;} catch {
-        try{localStorage.setItem(fallback,code);saved=true;}catch{
-          try{sessionStorage.setItem(fallback,code);saved=true;}catch{}
-        }
-      }
-    }
-    if(saved&&code)history.replaceState(null,'',location.pathname+location.search);
-    if(!saved&&code) {
-      // With every browser storage option disabled, keep the link only on internal navigation.
-      document.addEventListener('click',e=>{
-        const a=e.target.closest('a[href]');if(!a)return;
-        const url=new URL(a.href);
-        if(url.origin===location.origin&&url.pathname.startsWith(new URL('./',location.href).pathname))a.hash='class='+code;
-      },true);
+    }else{
+      // Older bookmarks can briefly serve cached bundles. Fetch the public
+      // version if the browser did not receive the current lesson scripts.
+      const [globalName,script]=sources[page];
+      if(!window[globalName])await load(script);
+      if(!window.SuchiRubrics)await load('suchi-rubrics');
+      if(!window[globalName]||!window.SuchiRubrics)throw Error('Lesson unavailable');
+      if(code)void reportPermission();
     }
     await ELADevice.init();
     if(page!=='teacher'){
       ELADevice.mount();
-      await loadScript('suchi-checker');
+      await load('suchi-checker');
     }
-    await loadScript(page);
+    await load(page);
     document.title=document.body.dataset.lessonTitle;
     msg.hidden=true;
-    const main=document.getElementById('class-content');
-    main.hidden=false;
+    document.getElementById('class-content').hidden=false;
     ELADevice.refresh();
-  }catch(e){
-    tell('Let’s try again','Refresh the page to load your lesson. Keep this browser’s site data so you can return to your saved work.');
+  }catch{
+    tell('The lesson couldn’t load','Check your connection and try again. Keep your browser data so you can continue your saved work.');
+    const retry=document.createElement('button');
+    retry.type='button';retry.textContent='Try again';retry.onclick=()=>location.reload();
+    msg.append(retry);
   }
 })();
